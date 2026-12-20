@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.reznicek.xyz/sitemap.xml
+
+Disallow: /admin/
+Disallow: /admin/login
+Disallow: /api/
+Disallow: /klient

@@ -1,0 +1,56 @@
+{
+  // Lowkey Studio: one Worker serves the API (/api/*) and the built React app (./dist).
+  // Local development needs no Cloudflare account: `npm run dev:all` (see README.md).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lwkstudio",
+  "main": "api/worker.ts",
+  "compatibility_date": "2026-12-01",
+  // no nodejs_compat: the code only uses Web APIs
+
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // The Worker runs first for everything except the hashed bundle and brand images, so it
+    // can answer /api/* and put each page's own <title>/meta/H1 into index.html.
+    "run_worker_first": ["/*", "!/assets/*", "!/brand/*", "!/og/*", "!/ukazky/*", "!/work/*"]
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "lwkstudio",
+      // placeholder: `npx wrangler d1 create lwkstudio` prints the real id (only needed to deploy)
+      "database_id": "REPLACE_WITH_D1_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  "r2_buckets": [
+    {
+      "binding": "IMAGES",
+      // placeholder name until the bucket is created with `npx wrangler r2 bucket create lwkstudio-images`
+      "bucket_name": "lwkstudio-images"
+    }
+  ],
+
+  // Non-secret settings. Secrets (SESSION_SECRET, RESEND_API_KEY, PAGESPEED_API_KEY) go in
+  // .dev.vars locally and `wrangler secret put` in production.
+  "vars": {
+    "SITE_URL": "https://lwkstudio.com",
+    "MAIL_DRIVER": "resend",
+    "RESEND_FROM": "Lowkey Studio <studio@lwkstudio.com>",
+    "CONTACT_TO": "studio@lwkstudio.com",
+    "BOOKING_HOURS": "9-17",
+    "BOOKING_WEEKDAYS": "1-5",
+    "BOOKING_DAYS": "21",
+    "BOOKING_LEAD_HOURS": "12"
+  },
+
+  "routes": [
+    { "pattern": "lwkstudio.com", "custom_domain": true },
+    { "pattern": "www.lwkstudio.com", "custom_domain": true }
+  ],
+
+  "observability": { "enabled": true }
+}

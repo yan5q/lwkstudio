@@ -1,0 +1,22 @@
+# Local settings for `wrangler dev`. Copy to .dev.vars (git-ignored): cp .dev.vars.example .dev.vars
+# Values here override "vars" in wrangler.jsonc during local development only.
+
+ENVIRONMENT="development"
+SITE_URL="http://localhost:5173"
+
+# Signs admin and client-zone sessions. At least 32 random characters (openssl rand -hex 32).
+# In development a built-in secret is used when this is missing.
+SESSION_SECRET="change-me-to-at-least-32-random-characters-xxxxxxxx"
+
+# Email. "outbox" (default for local work) sends nothing: every email is stored in the local
+# D1 table mail_outbox and shown in the admin under "Outbox". "resend" sends for real.
+MAIL_DRIVER="outbox"
+# RESEND_API_KEY="re_..."   # only with MAIL_DRIVER="resend"
+# RESEND_FROM="Lowkey Studio <studio@lwkstudio.com>"
+CONTACT_TO="studio@lwkstudio.com"
+
+# Optional: Google PageSpeed Insights key for the free web audit (/audit-webu).
+# PAGESPEED_API_KEY=""
+
+# Optional: let anyone book a call in the next hour while testing (default 12).
+# BOOKING_LEAD_HOURS="0"

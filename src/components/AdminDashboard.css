@@ -1,0 +1,23 @@
+/* Admin: brand tokens from src/index.css, square corners, 1px lines. Scoped to .admin. */
+
+.admin input:focus-visible,
+.admin textarea:focus-visible,
+.admin select:focus-visible,
+.admin button:focus-visible,
+.admin a:focus-visible {
+  outline: 1px solid var(--ring);
+  outline-offset: 1px;
+}
+
+.admin input[type="checkbox"] {
+  accent-color: var(--charcoal);
+  width: 15px;
+  height: 15px;
+}
+
+.admin input[type="file"] { cursor: pointer; }
+
+.admin table th { white-space: nowrap; }
+
+.admin .overflow-x-auto::-webkit-scrollbar { height: 6px; }
+.admin .overflow-x-auto::-webkit-scrollbar-thumb { background: var(--line); }
