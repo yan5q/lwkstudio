@@ -255,7 +255,7 @@ function CaseStudy({ w, all, shot, setShot }: { w: Work; all: Work[]; shot: numb
               </div>
             </div>
 
-            <div className="-mx-6 sm:mx-0 lg:col-span-7">
+            <div className="-mx-(--gutter) sm:mx-0 lg:col-span-7">
               <CaseScene3D image={w.image} extra={cs?.extra} accent={w.accent} />
             </div>
           </header>

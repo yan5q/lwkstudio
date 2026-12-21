@@ -11,7 +11,7 @@ export function About() {
   const en = lang === "en";
   return (
     <section id="about" className="border-t border-border py-16 sm:py-[104px] lg:py-[136px]">
-      <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-16">
+      <div className="mx-auto w-full max-w-(--page-max) px-(--gutter)">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-5">
             <SectionHeader

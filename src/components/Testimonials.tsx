@@ -62,7 +62,7 @@ export function Testimonials() {
 
   return (
     <section id="testimonials" className="border-t border-border py-16 sm:py-[104px] lg:py-[136px]">
-      <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-16">
+      <div className="mx-auto w-full max-w-(--page-max) px-(--gutter)">
         <SectionHeader n="05" label={en ? "References" : "Reference"} title={en ? "What clients say" : "Co říkají klienti"} />
 
         <div className={single ? "" : "grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"}>

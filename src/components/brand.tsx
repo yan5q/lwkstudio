@@ -19,8 +19,8 @@ import type { Accent } from "@/data/site";
 
 /* ------------------------------------------------------------------ layout */
 
-/** 12 columns, 24px gutters, 1440px max, generous margins. */
-export const container = "mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-16";
+/** 12 columns, 24px gutters, --page-max wide, --gutter margins. */
+export const container = "mx-auto w-full max-w-(--page-max) px-(--gutter)";
 /** Section rhythm on the 8px scale (64 / 104 / 168). */
 export const sectionY = "py-16 sm:py-[104px] lg:py-[168px]";
 
@@ -129,30 +129,33 @@ export function Blinds({
   className?: string;
   style?: CSSProperties;
 }) {
-  const shifts = [0, -14, 8, -6, 16, -10, 4, -16, 10, -4, 12, -8];
   const fadeClass = fade === "left" ? "blinds-fade-left" : fade === "bottom" ? "blinds-fade-bottom" : "";
   return (
     <div className={`blinds blinds-grain ${fadeClass} ${animate ? "blinds-animate" : ""} ${className}`} style={style} aria-hidden="true">
-      {Array.from({ length: bands }, (_, i) => (
-        <div
-          key={i}
-          className="blinds-band"
-          style={{
-            top: `${(i / bands) * 100}%`,
-            height: `${100 / bands + 0.2}%`,
-            ["--shift" as string]: `${shifts[i % shifts.length]}px`,
-            ["--i" as string]: i,
-          }}
-        >
-          <div
-            className="blinds-light"
-            style={{ top: `${-i * 100}%`, bottom: "auto", height: `${bands * 100}%` }}
-          />
-        </div>
-      ))}
+      <BlindsBands bands={bands} />
     </div>
   );
 }
+
+/** The slats: the same light in every band, each band shifted a little sideways. */
+function BlindsBands({ bands }: { bands: number }) {
+  return Array.from({ length: bands }, (_, i) => (
+    <div
+      key={i}
+      className="blinds-band"
+      style={{
+        top: `${(i / bands) * 100}%`,
+        height: `${100 / bands + 0.2}%`,
+        ["--shift" as string]: `${bandShifts[i % bandShifts.length]}px`,
+        ["--i" as string]: i,
+      }}
+    >
+      <div className="blinds-light" style={{ top: `${-i * 100}%`, bottom: "auto", height: `${bands * 100}%` }} />
+    </div>
+  ));
+}
+const bandShifts = [0, -14, 8, -6, 16, -10, 4, -16, 10, -4, 12, -8];
+
 
 /* ----------------------------------------------------------------- buttons */
 

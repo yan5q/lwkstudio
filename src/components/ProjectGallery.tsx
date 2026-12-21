@@ -143,7 +143,7 @@ export function ProjectGallery({
         if (e.key === "ArrowRight") go(active + 1);
       }}
     >
-      <div ref={wrap} className="relative -mx-6 h-60 sm:mx-0 sm:h-[24rem] lg:h-[28rem]">
+      <div ref={wrap} className="relative -mx-(--gutter) h-60 sm:mx-0 sm:h-[24rem] lg:h-[28rem]">
         <canvas
           ref={canvas}
           aria-hidden="true"

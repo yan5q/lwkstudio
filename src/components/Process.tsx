@@ -97,7 +97,7 @@ export function Process({ n = "03" }: { n?: string }) {
 
   return (
     <section id="process" className="border-t border-border py-16 sm:py-[104px] lg:py-[136px]">
-      <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-16">
+      <div className="mx-auto w-full max-w-(--page-max) px-(--gutter)">
         <div className="grid grid-cols-1 items-end gap-4 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
           <SectionHeader
             n={n}

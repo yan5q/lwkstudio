@@ -237,7 +237,7 @@ export function ProjectStream({ projects, fallback }: { projects: StreamProject[
 
         {/* text for each project; only the one in focus is visible */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 top-24">
-          <div className="relative mx-auto h-full w-full max-w-[1440px] px-6 sm:px-10 lg:px-16">
+          <div className="relative mx-auto h-full w-full max-w-(--page-max) px-(--gutter)">
             {projects.map((p, i) => {
               return (
                 <div

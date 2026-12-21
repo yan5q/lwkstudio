@@ -1,12 +1,12 @@
 /**
  * Navigation (brand manual 04.6–04.9).
- * Desktop: a floating grid bar 24–36px off the edges, logo on its own layer with
- * mix-blend-mode: difference. Past the hero every cell folds into its square tile (same
- * height, so it stays level with the logo); hovering or focusing a square opens it again.
+ * Desktop: logo and link grid sit in the page container (--page-max wide, --gutter sides), so
+ * they line up with the body's edges. A progressive blur sits behind the bar. The logo is
+ * its own fixed layer with mix-blend-mode: difference (a shared wrapper would isolate it).
  * Phones: a dock at the bottom within thumb reach, same links, same order.
  * Max five links; the Tomato cell / arrow tile is the one contact action.
  */
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Mail, Menu, Moon, Sun, X } from "lucide-react";
 import { lp, switchPath, useLang } from "@/lib/i18n";
@@ -68,25 +68,6 @@ const copy: Record<"cs" | "en", {
   },
 };
 
-/** Scroll state: past the hero the bar stays put, just smaller (compact). */
-function useScrollState() {
-  const [compact, setCompact] = useState(false);
-  useEffect(() => {
-    let raf = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => setCompact(window.scrollY > 80));
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-  return { compact };
-}
-
 function ThemeCell({ className = "" }: { className?: string }) {
   const { theme, toggleTheme } = useTheme();
   const t = copy[useLang()];
@@ -115,11 +96,13 @@ function LangCell({ className = "" }: { className?: string }) {
   );
 }
 
+/** One row of the fixed top bar, laid out exactly like the page container. */
+const barRow = "pointer-events-none fixed inset-x-0 top-(--nav-top) z-50 mx-auto flex h-11 w-full max-w-(--page-max) items-center px-(--gutter)";
+
 export function Navbar() {
   const lang = useLang();
   const t = copy[lang];
   const { pathname } = useLocation();
-  const { compact } = useScrollState();
   const [sheet, setSheet] = useState(false);
   const contactHref = lp("/contact", lang);
 
@@ -140,43 +123,36 @@ export function Navbar() {
 
   return (
     <>
-      {/* Logo: its own layer, blends against whatever is under it */}
-      <Link
-        to={lp("/", lang)}
-        aria-label={t.home}
-        className="fixed left-6 top-6 z-50 inline-flex min-h-11 items-center text-paper mix-blend-difference sm:left-9 sm:top-8"
-      >
-        <Logo variant="wordmark" height={30} title="" />
-      </Link>
+      {/* Progressive blur under the top bar */}
+      <div className="nav-blur" aria-hidden="true"><i /><i /><i /><i /><i /></div>
 
-      {/* Desktop: floating grid. Past the hero every cell folds into its square; hover opens it. */}
-      <nav aria-label={t.nav} data-compact={compact || undefined} className="nav-grid fixed right-6 z-50 hidden sm:right-9 lg:block">
-        <ul className="flex gap-px border border-line bg-line">
-          {t.links.map((item, i) => {
+      {/* Logo: its own fixed layer so it blends against whatever is under it */}
+      <div className={`${barRow} mix-blend-difference`}>
+        <Link to={lp("/", lang)} aria-label={t.home} className="pointer-events-auto inline-flex min-h-11 items-center text-paper">
+          <Logo variant="wordmark" height={30} title="" />
+        </Link>
+      </div>
+
+      {/* Desktop: the link grid, right edge on the container's right edge */}
+      <nav aria-label={t.nav} className={`${barRow} hidden justify-end lg:flex`}>
+        <ul className="nav-grid pointer-events-auto flex gap-px border border-line bg-line">
+          {t.links.map((item) => {
             const current = isCurrent(item.href);
             return (
-              <li key={item.href} style={{ "--i": t.links.length + 2 - i } as CSSProperties}>
-                <NavLink to={item.href} aria-current={current ? "page" : undefined} className="nav-cell nav-fold">
+              <li key={item.href}>
+                <NavLink to={item.href} aria-current={current ? "page" : undefined} className="nav-cell">
                   {item.tile && <Tile accent={item.tile.accent} icon={item.tile.icon} />}
-                  <span className="nav-reveal">
-                    <span className="nav-reveal-in">
-                      <span className="nav-label">{item.name}</span>
-                      {!current && <kit.arrow size={12} {...iconProps} className="nav-arrow" aria-hidden="true" />}
-                    </span>
-                  </span>
+                  {item.name}
+                  {!current && <kit.arrow size={12} {...iconProps} className="nav-arrow" aria-hidden="true" />}
                 </NavLink>
               </li>
             );
           })}
-          <li style={{ "--i": 2 } as CSSProperties}><ThemeCell /></li>
-          <li style={{ "--i": 1 } as CSSProperties}><LangCell /></li>
-          <li className="nav-contact-li" style={{ "--i": 0 } as CSSProperties}>
-            <Link to={contactHref} aria-current={isCurrent(contactHref) ? "page" : undefined} className="nav-cell nav-fold nav-cell-contact">
-              <span className="nav-reveal">
-                <span className="nav-reveal-in nav-reveal-end">
-                  <span className="nav-label">{t.contact}</span>
-                </span>
-              </span>
+          <li><ThemeCell /></li>
+          <li><LangCell /></li>
+          <li className="nav-contact-li">
+            <Link to={contactHref} aria-current={isCurrent(contactHref) ? "page" : undefined} className="nav-cell nav-cell-contact">
+              {t.contact}
               <Mail size={16} {...iconProps} aria-hidden="true" />
             </Link>
           </li>

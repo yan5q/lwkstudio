@@ -386,7 +386,7 @@ export function InquiryPage() {
 
               {/* On phones the estimate card sits below the form, so the price rides along at the bottom. */}
               {range && status !== "success" && (
-                <div className="sticky bottom-[5.5rem] z-10 -mx-6 mt-4 border-y border-line bg-background/95 px-6 py-3 backdrop-blur sm:-mx-10 sm:px-10 lg:hidden">
+                <div className="sticky bottom-[5.5rem] z-10 -mx-(--gutter) mt-4 border-y border-line bg-background/95 px-(--gutter) py-3 backdrop-blur lg:hidden">
                   <p className="flex items-baseline justify-between gap-3">
                     <span className="label">Orientačně</span>
                     <span className="font-mono text-[15px] tabular text-foreground">{formatRange(range)}</span>

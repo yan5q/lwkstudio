@@ -217,7 +217,7 @@ export function Projects() {
       aria-labelledby="projects-heading"
       aria-busy={loading}
     >
-      <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-16">
+      <div className="mx-auto w-full max-w-(--page-max) px-(--gutter)">
         <SectionHeader
           id="projects-heading"
           n="02"

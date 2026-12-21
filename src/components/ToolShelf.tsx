@@ -129,7 +129,7 @@ export function ToolShelf({ items, layout = "grid", label, className = "" }: Pro
     : "border-t border-line";
 
   return (
-    <div ref={wrap} className={`relative ${grid ? "-mx-6 sm:mx-0" : ""} ${className}`}>
+    <div ref={wrap} className={`relative ${grid ? "-mx-(--gutter) sm:mx-0" : ""} ${className}`}>
       <ul ref={row} className={rowClass} aria-label={label}>
         {list.map((t, i) => {
           const Icon = icons[t.id];

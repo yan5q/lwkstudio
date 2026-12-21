@@ -61,7 +61,7 @@ const copy = {
   },
 };
 
-const container = "mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-16";
+const container = "mx-auto w-full max-w-(--page-max) px-(--gutter)";
 const section = "border-t border-border py-16 sm:py-[104px] lg:py-[136px]";
 
 /** Studio / O nás: why the studio exists, the two founders side by side, how we work, Prague. */

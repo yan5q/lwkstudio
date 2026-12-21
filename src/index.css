@@ -95,6 +95,11 @@
   --ease: var(--ease-out);
 }
 
+/* Page width and gutter: shared by the body container and the nav, so their edges line up. */
+:root { --page-max: 1680px; --gutter: 1.5rem; --nav-top: 1.5rem; }
+@media (min-width: 640px) { :root { --gutter: 2.5rem; } }
+@media (min-width: 1024px) { :root { --gutter: 4rem; } }
+
 .dark {
   --bg: #1C1B1A;
   --surface: #262523;
@@ -553,13 +558,15 @@ h3.font-sans, h2.font-sans { font-family: var(--font-sans); letter-spacing: 0; }
 .chip-tag.bg-tile-cobalt, .chip-tag.bg-tile-charcoal { color: var(--paper); }
 
 /* Rebus inserts (04.2): cap height, on the line, two or three per line max */
-/* Rebus (04.2): exactly cap height, its bottom edge on the text baseline, icon centred.
-   inline-block with no text inside takes its baseline from its bottom edge, so it can't sag. */
+/* Rebus (04.2): cap height, centred on the middle of the text line (half the x-height),
+   so it sits level with lowercase and capitals alike. An empty inline-block's baseline is
+   its bottom edge, so vertical-align moves that edge to (0.5ex - 0.5cap) off the baseline. */
 .rebus {
   display: inline-block; position: relative; overflow: hidden;
   width: .75em; height: .75em;
   width: 1cap; height: 1cap;
-  vertical-align: baseline;
+  vertical-align: -.1em;
+  vertical-align: calc(.5ex - .5cap);
   margin: 0 .14em;
   color: var(--charcoal);
 }
@@ -582,8 +589,7 @@ h3.font-sans, h2.font-sans { font-family: var(--font-sans); letter-spacing: 0; }
   color: var(--charcoal);
 }
 
-/* Navigation cells (04.6/04.7): square cells, 1px lines, Funnel Sans 500.
-   Size comes from variables so the desktop grid can shrink as one piece past the hero. */
+/* Navigation cells (04.6/04.7): square cells, 1px lines, Funnel Sans 500. */
 .nav-cell {
   --nav-h: 2.75rem; --nav-px: 1rem; --nav-fs: .9375rem; --nav-gap: .625rem;
   position: relative;
@@ -608,56 +614,36 @@ h3.font-sans, h2.font-sans { font-family: var(--font-sans); letter-spacing: 0; }
   .dark .nav-cell-contact:hover { background: var(--paper) !important; color: var(--charcoal); }
 }
 
-/* Desktop grid: fixed 32px from the top, level with the logo, always 44px tall.
-   Each cell is tile + label. Past the hero (data-compact) the label column folds to 0
-   so every cell becomes its square tile; hover or keyboard focus opens one square again.
-   The fold ripples from the contact end; opening is immediate on hover. */
-.nav-grid { top: 2rem; }
-.nav-grid .nav-fold { gap: 0; transition: padding 560ms var(--ease-drawer), background-color 160ms var(--ease-out), color 160ms var(--ease-out); transition-delay: 0ms; }
-.nav-reveal {
-  display: grid; grid-template-columns: 1fr;
-  transition: grid-template-columns 560ms var(--ease-drawer);
-}
-.nav-reveal-in {
-  display: flex; align-items: center; gap: .625rem;
-  min-width: 0; overflow: hidden;
-  padding-left: var(--nav-gap);
-  transition: opacity 320ms var(--ease-out), transform 560ms var(--ease-drawer), filter 320ms var(--ease-out), padding 560ms var(--ease-drawer);
-}
-.nav-reveal-end { padding-left: 0; padding-right: 1.5rem; }
-.nav-grid[data-compact] .nav-fold { --nav-px: .6875rem; }
-.nav-grid[data-compact] .nav-cell-contact { --nav-px: .875rem; }
-.nav-grid[data-compact] .nav-reveal { grid-template-columns: 0fr; }
-.nav-grid[data-compact] .nav-reveal-in { opacity: 0; transform: translateX(-6px); filter: blur(3px); padding-left: 0; padding-right: 0; }
-.nav-grid[data-compact] .nav-reveal-end { transform: translateX(6px); }
-/* folding: a short ripple from the contact end */
-.nav-grid[data-compact] .nav-fold,
-.nav-grid[data-compact] .nav-reveal,
-.nav-grid[data-compact] .nav-reveal-in { transition-delay: calc(var(--i, 0) * 28ms); }
-/* open one square: hover (real pointers) or keyboard focus */
-.nav-grid[data-compact] li:focus-within .nav-fold { --nav-px: 1rem; transition-delay: 0ms; }
-.nav-grid[data-compact] li:focus-within .nav-reveal { grid-template-columns: 1fr; transition-delay: 0ms; }
-.nav-grid[data-compact] li:focus-within .nav-reveal-in { opacity: 1; transform: none; filter: none; padding-left: var(--nav-gap); transition-delay: 60ms, 0ms, 60ms, 0ms; }
-.nav-grid[data-compact] li:focus-within .nav-reveal-end { padding-left: 0; padding-right: 1.5rem; }
-@media (hover: hover) and (pointer: fine) {
-  .nav-grid[data-compact] li:hover .nav-fold { --nav-px: 1rem; transition-delay: 0ms; }
-  .nav-grid[data-compact] li:hover .nav-reveal { grid-template-columns: 1fr; transition-delay: 0ms; }
-  .nav-grid[data-compact] li:hover .nav-reveal-in { opacity: 1; transform: none; filter: none; padding-left: var(--nav-gap); transition-delay: 60ms, 0ms, 60ms, 0ms; }
-  .nav-grid[data-compact] li:hover .nav-reveal-end { padding-left: 0; padding-right: 1.5rem; }
-}
 /* Kontakt: no line around it; it covers the grid's 1px border on every side */
-.nav-contact-li { margin: -1px -1px -1px -1px; position: relative; z-index: 1; }
+.nav-contact-li { margin: -1px; position: relative; z-index: 1; }
 .nav-contact-li .nav-cell-contact { height: calc(var(--nav-h) + 2px); }
 /* small laptops (1024–1279px): the full grid would run into the logo */
 @media (min-width: 1024px) and (max-width: 1279px) {
   .nav-grid .nav-cell { --nav-px: .75rem; --nav-gap: .5rem; }
   .nav-grid .nav-arrow { display: none; }
-  .nav-grid .nav-reveal-end { padding-right: .75rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .nav-grid .nav-fold, .nav-reveal, .nav-reveal-in { transition: opacity 160ms, background-color 160ms, color 160ms !important; transition-delay: 0ms !important; }
+
+/* Progressive blur behind the bar: stacked backdrop blurs, each masked to a band that
+   reaches further down at lower strength, plus a light wash of the page colour, so
+   content softens into the bar instead of sliding under a hard edge. */
+.nav-blur {
+  position: fixed; inset: 0 0 auto 0; z-index: 40;
+  height: calc(var(--nav-top) + 2.75rem + 3rem);
+  pointer-events: none;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 70%, transparent), transparent);
 }
-.nav-label { transition: opacity 240ms var(--ease-out); }
+.nav-blur > i { position: absolute; inset: 0; }
+.nav-blur > i:nth-child(1) { backdrop-filter: blur(1px);  -webkit-backdrop-filter: blur(1px);  mask: linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%); }
+.nav-blur > i:nth-child(2) { backdrop-filter: blur(2px);  -webkit-backdrop-filter: blur(2px);  mask: linear-gradient(to bottom, #000 0%, #000 55%, transparent 85%); }
+.nav-blur > i:nth-child(3) { backdrop-filter: blur(4px);  -webkit-backdrop-filter: blur(4px);  mask: linear-gradient(to bottom, #000 0%, #000 40%, transparent 70%); }
+.nav-blur > i:nth-child(4) { backdrop-filter: blur(8px);  -webkit-backdrop-filter: blur(8px);  mask: linear-gradient(to bottom, #000 0%, #000 25%, transparent 55%); }
+.nav-blur > i:nth-child(5) { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); mask: linear-gradient(to bottom, #000 0%, transparent 40%); }
+
+/* SplitText line masks: room for overhanging glyphs while a title rises in. The padding is
+   cancelled by negative margins; the title becomes a flex column while split because
+   sibling margins collapse in normal flow, which would open up the line spacing. */
+.split-line-mask { padding-block: .16em; margin-block: -.16em; }
+:has(> .split-line-mask) { display: flex; flex-direction: column; }
 
 /* The Fade (04.1): the wordmark repeated, Tomato → Cobalt in OKLCH. A pattern, not the logo. */
 .fade-row { color: var(--c); line-height: .78; }

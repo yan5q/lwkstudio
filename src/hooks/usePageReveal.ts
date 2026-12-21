@@ -20,8 +20,11 @@ export function usePageReveal(scope: RefObject<HTMLElement | null>) {
           ? SplitText.create(title, {
               type: "lines",
               mask: "lines",
+              linesClass: "split-line",
               autoSplit: true,
-              onSplit: (self) => gsap.from(self.lines, { yPercent: 105, duration: 0.9, stagger: 0.08, ease: "expo.out" }),
+              // undo the split once played: the masks would clip descenders and accents
+              onSplit: (self) =>
+                gsap.from(self.lines, { yPercent: 120, duration: 0.9, stagger: 0.08, ease: "expo.out", onComplete: () => self.revert() }),
             })
           : null;
         if (scope.current?.querySelector("[data-reveal-photo]")) {

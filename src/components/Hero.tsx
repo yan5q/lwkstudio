@@ -53,8 +53,12 @@ export function Hero() {
         const split = SplitText.create("[data-hero-title]", {
           type: "lines",
           mask: "lines",
+          linesClass: "split-line",
           autoSplit: true,
-          onSplit: (self) => gsap.from(self.lines, { yPercent: 105, duration: 0.9, stagger: 0.12, ease: "expo.out" }),
+          // masks clip glyphs that overhang the tight line box (y, j, háčky), so the split
+          // is undone as soon as the lines are in place
+          onSplit: (self) =>
+            gsap.from(self.lines, { yPercent: 120, duration: 0.9, stagger: 0.12, ease: "expo.out", onComplete: () => self.revert() }),
         });
         gsap.from("[data-hero-fade]", { autoAlpha: 0, y: 12, duration: 0.7, stagger: 0.12, delay: 0.35, ease: "expo.out" });
         gsap.from("[data-hero-lockup]", { autoAlpha: 0, scale: 0.95, duration: 0.9, delay: 0.5, ease: "expo.out", transformOrigin: "0% 100%" });
@@ -83,7 +87,7 @@ export function Hero() {
       {/* Light from the right, fading into Paper (desktop). */}
       <Blinds animate fade="left" className="absolute inset-y-0 right-0 hidden w-[60%] lg:block" />
 
-      <div className="relative mx-auto grid w-full max-w-[1440px] grid-cols-1 px-6 pt-32 pb-12 sm:px-10 lg:min-h-[100svh] lg:grid-cols-12 lg:gap-6 lg:px-16 lg:pt-44 lg:pb-20">
+      <div className="relative mx-auto grid w-full max-w-(--page-max) grid-cols-1 px-(--gutter) pt-32 pb-12 lg:min-h-[100svh] lg:grid-cols-12 lg:gap-6 lg:pt-44 lg:pb-20">
         <div className="flex flex-col justify-center lg:col-span-7">
           <h1
             data-hero-title
