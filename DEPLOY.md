@@ -1,23 +1,18 @@
 # Deploying to Cloudflare
 
 > Local development comes first and needs none of this (see README.md). These steps are for
-> when the site goes live. Nothing below has been run yet; `wrangler.jsonc` still holds
-> placeholders.
+> when the site goes live.
 
 One Worker named `lwkstudio` serves everything: `/api/*` (Hono), HTML pages (index.html with
 each page's own meta tags) and the static files from `./dist`. Data is in D1 (`DB`), uploads in
 R2 (`IMAGES`), email goes through Resend.
 
-## 1. Log in and create the resources
+## 1. Resources
 
-```bash
-npx wrangler login
-npx wrangler d1 create lwkstudio                 # prints database_id
-npx wrangler r2 bucket create lwkstudio-images
-```
-
-Put the printed `database_id` into `wrangler.jsonc` in place of `REPLACE_WITH_D1_ID` (and the
-bucket name if you chose another one).
+Nothing to create by hand. `wrangler.jsonc` names the D1 database (`lwkstudio`) and the R2 bucket
+(`lwkstudio-images`) without ids: on deploy Wrangler binds the existing ones with those names, or
+creates them on the first deploy. Don't put a placeholder `database_id` back in; the deploy
+rejects it.
 
 ## 2. Secrets
 

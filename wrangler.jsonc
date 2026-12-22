@@ -20,8 +20,8 @@
     {
       "binding": "DB",
       "database_name": "lwkstudio",
-      // placeholder: `npx wrangler d1 create lwkstudio` prints the real id (only needed to deploy)
-      "database_id": "REPLACE_WITH_D1_ID",
+      // no database_id: on deploy Wrangler binds the existing D1 database named "lwkstudio",
+      // or creates it on the first deploy. A placeholder id here fails the deploy.
       "migrations_dir": "migrations"
     }
   ],
@@ -29,7 +29,7 @@
   "r2_buckets": [
     {
       "binding": "IMAGES",
-      // placeholder name until the bucket is created with `npx wrangler r2 bucket create lwkstudio-images`
+      // created on the first deploy if it does not exist yet
       "bucket_name": "lwkstudio-images"
     }
   ],
