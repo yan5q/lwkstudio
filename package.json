@@ -23,6 +23,8 @@
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
+    "@hugeicons/core-free-icons": "^4.5.1",
+    "@hugeicons/react": "^1.1.11",
     "@types/three": "^0.187.0",
     "drizzle-orm": "^0.45.1",
     "gsap": "^3.15.1",

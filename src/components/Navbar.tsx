@@ -1,24 +1,40 @@
 /**
  * Navigation (brand manual 04.6–04.9).
  * Desktop: logo and link grid sit in the page container (--page-max wide, --gutter sides), so
- * they line up with the body's edges. A progressive blur sits behind the bar. The logo is
+ * they line up with the body's edges. The logo is
  * its own fixed layer with mix-blend-mode: difference (a shared wrapper would isolate it).
  * Phones: a dock at the bottom within thumb reach, same links, same order.
  * Max five links; the Tomato cell / arrow tile is the one contact action.
  */
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { Mail, Menu, Moon, Sun, X } from "lucide-react";
+import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
+import {
+  ArrowUpRight01Icon, Cancel01Icon, Cursor02Icon, Mail01Icon, Menu01Icon, Moon02Icon, PackageIcon,
+  SourceCodeIcon, Store01Icon, Sun03Icon, UserMultipleIcon,
+} from "@hugeicons/core-free-icons";
 import { lp, switchPath, useLang } from "@/lib/i18n";
 import { useTheme } from "./themeContext";
 import { Logo } from "./Logo";
-import { Tile, iconProps, kit, type KitIcon } from "./brand";
 import type { Accent } from "@/data/site";
 
 interface NavItem {
   name: string;
   href: string;
-  tile?: { accent: Accent; icon: KitIcon };
+  tile?: { accent: Accent; icon: IconSvgElement };
+}
+
+/** Nav icons: Hugeicons outlines, stroke 1.75 so the line weight matches the 500-weight labels. */
+function Icon({ icon, size = 16 }: { icon: IconSvgElement; size?: number }) {
+  return <HugeiconsIcon icon={icon} size={size} strokeWidth={1.75} aria-hidden="true" />;
+}
+
+function NavTile({ accent, icon }: { accent: Accent; icon: IconSvgElement }) {
+  return (
+    <span className={`tile nav-tile bg-tile-${accent}`} aria-hidden="true">
+      <Icon icon={icon} />
+    </span>
+  );
 }
 
 const copy: Record<"cs" | "en", {
@@ -33,11 +49,11 @@ const copy: Record<"cs" | "en", {
 }> = {
   cs: {
     links: [
-      { name: "Služby", href: "/services", tile: { accent: "tomato", icon: "code" } },
-      { name: "Projekty", href: "/projects", tile: { accent: "apricot", icon: "sparkle" } },
-      { name: "Ukázky", href: "/ukazky", tile: { accent: "cobalt", icon: "cursor" } },
-      { name: "Obory", href: "/obory", tile: { accent: "pool", icon: "globe" } },
-      { name: "Studio", href: "/about", tile: { accent: "butter", icon: "asterisk" } },
+      { name: "Služby", href: "/services", tile: { accent: "tomato", icon: SourceCodeIcon } },
+      { name: "Projekty", href: "/projects", tile: { accent: "apricot", icon: PackageIcon } },
+      { name: "Ukázky", href: "/ukazky", tile: { accent: "cobalt", icon: Cursor02Icon } },
+      { name: "Obory", href: "/obory", tile: { accent: "pool", icon: Store01Icon } },
+      { name: "Studio", href: "/about", tile: { accent: "butter", icon: UserMultipleIcon } },
     ],
     more: [
       { name: "Blog", href: "/blog" },
@@ -54,9 +70,9 @@ const copy: Record<"cs" | "en", {
   },
   en: {
     links: [
-      { name: "Services", href: "/en/services", tile: { accent: "tomato", icon: "code" } },
-      { name: "Work", href: "/en/projects", tile: { accent: "apricot", icon: "sparkle" } },
-      { name: "Studio", href: "/en/about", tile: { accent: "butter", icon: "asterisk" } },
+      { name: "Services", href: "/en/services", tile: { accent: "tomato", icon: SourceCodeIcon } },
+      { name: "Work", href: "/en/projects", tile: { accent: "apricot", icon: PackageIcon } },
+      { name: "Studio", href: "/en/about", tile: { accent: "butter", icon: UserMultipleIcon } },
     ],
     more: [{ name: "Česky", href: "/" }],
     contact: "Contact",
@@ -68,31 +84,30 @@ const copy: Record<"cs" | "en", {
   },
 };
 
-function ThemeCell({ className = "" }: { className?: string }) {
+/** Theme and language share one cell: two controls split by a short hairline. */
+function UtilCell() {
   const { theme, toggleTheme } = useTheme();
-  const t = copy[useLang()];
-  const dark = theme === "dark";
-  return (
-    <button type="button" onClick={toggleTheme} className={`nav-cell nav-cell-square ${className}`} aria-label={dark ? t.theme[1] : t.theme[0]}>
-      {dark ? <Sun size={16} {...iconProps} aria-hidden="true" /> : <Moon size={16} {...iconProps} aria-hidden="true" />}
-    </button>
-  );
-}
-
-function LangCell({ className = "" }: { className?: string }) {
   const lang = useLang();
+  const t = copy[lang];
   const { pathname } = useLocation();
+  const dark = theme === "dark";
   const other = lang === "cs" ? "en" : "cs";
   return (
-    <Link
-      to={switchPath(pathname, other)}
-      hrefLang={other}
-      lang={other}
-      className={`nav-cell nav-cell-square font-mono !text-xs ${className}`}
-      aria-label={other === "en" ? "English version" : "Česká verze"}
-    >
-      {other.toUpperCase()}
-    </Link>
+    <div className="nav-util">
+      <button type="button" onClick={toggleTheme} className="nav-util-btn" aria-label={dark ? t.theme[1] : t.theme[0]}>
+        <Icon icon={dark ? Sun03Icon : Moon02Icon} />
+      </button>
+      <span className="nav-util-sep" aria-hidden="true" />
+      <Link
+        to={switchPath(pathname, other)}
+        hrefLang={other}
+        lang={other}
+        className="nav-util-btn font-mono text-xs"
+        aria-label={other === "en" ? "English version" : "Česká verze"}
+      >
+        {other.toUpperCase()}
+      </Link>
+    </div>
   );
 }
 
@@ -123,9 +138,6 @@ export function Navbar() {
 
   return (
     <>
-      {/* Progressive blur under the top bar */}
-      <div className="nav-blur" aria-hidden="true"><i /><i /><i /><i /><i /></div>
-
       {/* Logo: its own fixed layer so it blends against whatever is under it */}
       <div className={`${barRow} mix-blend-difference`}>
         <Link to={lp("/", lang)} aria-label={t.home} className="pointer-events-auto inline-flex min-h-11 items-center text-paper">
@@ -135,25 +147,24 @@ export function Navbar() {
 
       {/* Desktop: the link grid, right edge on the container's right edge */}
       <nav aria-label={t.nav} className={`${barRow} hidden justify-end lg:flex`}>
-        <ul className="nav-grid pointer-events-auto flex gap-px border border-line bg-line">
+        <ul className="nav-grid pointer-events-auto flex">
           {t.links.map((item) => {
             const current = isCurrent(item.href);
             return (
               <li key={item.href}>
                 <NavLink to={item.href} aria-current={current ? "page" : undefined} className="nav-cell">
-                  {item.tile && <Tile accent={item.tile.accent} icon={item.tile.icon} />}
+                  {item.tile && <NavTile accent={item.tile.accent} icon={item.tile.icon} />}
                   {item.name}
-                  {!current && <kit.arrow size={12} {...iconProps} className="nav-arrow" aria-hidden="true" />}
+                  {!current && <span className="nav-arrow inline-flex"><Icon icon={ArrowUpRight01Icon} size={13} /></span>}
                 </NavLink>
               </li>
             );
           })}
-          <li><ThemeCell /></li>
-          <li><LangCell /></li>
-          <li className="nav-contact-li">
+          <li><UtilCell /></li>
+          <li>
             <Link to={contactHref} aria-current={isCurrent(contactHref) ? "page" : undefined} className="nav-cell nav-cell-contact">
               {t.contact}
-              <Mail size={16} {...iconProps} aria-hidden="true" />
+              <Icon icon={Mail01Icon} />
             </Link>
           </li>
         </ul>
@@ -175,15 +186,14 @@ export function Navbar() {
                       aria-current={isCurrent(item.href) ? "page" : undefined}
                       className="nav-cell w-full"
                     >
-                      {item.tile ? <Tile accent={item.tile.accent} icon={item.tile.icon} /> : <span className="w-[22px]" aria-hidden="true" />}
+                      {item.tile ? <NavTile accent={item.tile.accent} icon={item.tile.icon} /> : <span className="w-6" aria-hidden="true" />}
                       {item.name}
                     </NavLink>
                   </li>
                 ))}
               </ul>
-              <div className="mt-2 flex gap-px border-t border-line pt-2">
-                <ThemeCell />
-                <LangCell />
+              <div className="mt-2 flex border-t border-line pt-2">
+                <UtilCell />
               </div>
             </div>
           )}
@@ -204,11 +214,11 @@ export function Navbar() {
               aria-label={sheet ? t.close : t.menu}
               className="nav-cell !px-3"
             >
-              {sheet ? <X size={18} {...iconProps} aria-hidden="true" /> : <Menu size={18} {...iconProps} aria-hidden="true" />}
+              <Icon icon={sheet ? Cancel01Icon : Menu01Icon} size={18} />
             </button>
           </div>
           <Link to={contactHref} aria-label={t.contact} className="nav-cell nav-cell-contact w-12 justify-center !px-0">
-            <kit.arrow size={18} {...iconProps} aria-hidden="true" />
+            <Icon icon={ArrowUpRight01Icon} size={18} />
           </Link>
         </div>
       </nav>

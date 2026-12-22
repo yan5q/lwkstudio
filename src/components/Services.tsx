@@ -1,8 +1,14 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
+import { ArrowUpRight01Icon, FlowConnectionIcon, SmartPhone01Icon, SourceCodeIcon } from "@hugeicons/core-free-icons";
 import { SectionHeader } from "./SectionHeader";
 import { Scene3D } from "./Scene3D";
 import { ToolShelf } from "./ToolShelf";
-import { IndexLink, Tag, TicksButton, Tile, type KitIcon } from "./brand";
+import { Tile, type KitIcon } from "./brand";
 import { useLang } from "@/lib/i18n";
 import { enPricing, usd } from "@/data/pricing.en";
 import { tools, type ToolId } from "@/data/tools";
@@ -17,43 +23,49 @@ interface Offer {
   link: string;
   page: string;
   accent: Accent;
-  icon: KitIcon;
+  icon: IconSvgElement;
+  /** shipped work of this kind, by name, as on the service page (src/data/pages.ts) */
+  projects?: string[];
 }
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 // Most-chosen first. Prices are the site's existing starting prices.
 const services: Offer[] = [
   {
     title: "Web a webová aplikace",
-    description: "Responzivní weby a webové aplikace na míru",
-    features: ["Responzivní design", "React a TypeScript", "Správa obsahu (CMS)", "SEO optimalizace", "Rychlé načítání", "Podpora a údržba"],
+    description: "Prezentační web, web s katalogem nebo webová aplikace s přihlášením. Rychle se načte a na telefonu vypadá dobře.",
+    features: ["React a TypeScript", "Správa obsahu, texty měníte sami", "Technické SEO a rychlé načítání", "Formuláře s upozorněním e-mailem"],
     price: "od 8 000 Kč",
     popular: true,
     link: "/poptavka?typ=web",
     page: "/sluzby/weby",
     accent: "tomato",
-    icon: "code",
+    icon: SourceCodeIcon,
+    projects: ["Hodinový manžel", "Vojta Tuturil", "Autíčkadíly"],
   },
   {
     title: "Mobilní aplikace",
-    description: "Nativní a multiplatformní mobilní aplikace",
-    features: ["iOS a Android", "Nativní výkon", "Offline režim", "Push notifikace", "Integrace API", "Publikování v App Store"],
+    description: "Pro vaše zákazníky nebo tým v terénu. Jeden kód pro iOS i Android a napojení na vaše data.",
+    features: ["Jedna aplikace pro iOS i Android", "Offline režim tam, kde chybí signál", "Push notifikace", "Vydání v App Store a Google Play"],
     price: "od 25 000 Kč",
     popular: false,
     link: "/poptavka?typ=app",
     page: "/sluzby/mobilni-aplikace",
     accent: "cobalt",
-    icon: "globe",
+    icon: SmartPhone01Icon,
   },
   {
     title: "Individuální projekt",
-    description: "Automatizace, interní systémy a nástroje podle toho, jak pracujete",
-    features: ["Analýza potřeb", "Návrh na míru", "Automatizace a napojení", "Dlouhodobá spolupráce", "Technická podpora", "Rozšiřování funkcí"],
+    description: "Docházka, plánování směn, evidence zakázek nebo fakturace. Aplikace pro váš postup místo tabulek a ručního přepisování.",
+    features: ["Přihlášení a role pro různé uživatele", "Exporty do Excelu a CSV", "Automatizace faktur a opakované práce", "Napojení na systémy, které už máte"],
     price: "Cena na míru",
     popular: false,
     link: "/poptavka?typ=system",
     page: "/sluzby/interni-systemy",
     accent: "pool",
-    icon: "cursor",
+    icon: FlowConnectionIcon,
+    projects: ["Šichtovnice", "Sládek", "JPN Faktury"],
   },
 ];
 
@@ -62,88 +74,132 @@ const services: Offer[] = [
 const servicesEn: Offer[] = [
   {
     title: "Website or web app",
-    description: "Custom, responsive websites and web apps",
-    features: ["Mobile-first design", "React and TypeScript", "Content management (CMS)", "SEO basics", "Fast loading", "Support and maintenance"],
+    description: "A company site, a catalogue or a web app with sign-in. It loads fast and works well on a phone.",
+    features: ["React and TypeScript", "Content you edit yourself", "Technical SEO and fast loading", "Forms with email alerts"],
     price: `from ${usd(enPricing.website)}`,
     popular: true,
     link: "/en/contact?topic=website",
     page: "/en/contact?topic=website",
     accent: "tomato",
-    icon: "code",
+    icon: SourceCodeIcon,
+    projects: ["Hodinový manžel", "Vojta Tuturil", "Autíčkadíly"],
   },
   {
     title: "Mobile app",
-    description: "Native and cross-platform mobile apps",
-    features: ["iOS and Android", "Native performance", "Offline mode", "Push notifications", "API integration", "App Store publishing"],
+    description: "For your customers or your team out in the field. One codebase for iOS and Android, connected to your data.",
+    features: ["One app for iOS and Android", "Offline mode where signal drops", "Push notifications", "Release on the App Store and Google Play"],
     price: `from ${usd(enPricing.mobileApp)}`,
     popular: false,
     link: "/en/contact?topic=app",
     page: "/en/contact?topic=app",
     accent: "cobalt",
-    icon: "globe",
+    icon: SmartPhone01Icon,
   },
   {
     title: "Custom project",
-    description: "Automations, internal tools and systems built around how you work",
-    features: ["Needs analysis", "Custom design", "Automation and integrations", "Long-term partnership", "Technical support", "New features over time"],
+    description: "Timesheets, shift planning, job tracking or invoicing. An app built around how you work, instead of spreadsheets and retyping.",
+    features: ["Sign-in and roles for different users", "Exports to Excel and CSV", "Automated invoices and repeat work", "Connected to the tools you already use"],
     price: enPricing.custom ? `from ${usd(enPricing.custom)}` : "Custom quote",
     popular: false,
     link: "/en/contact?topic=custom",
     page: "/en/contact?topic=custom",
     accent: "pool",
-    icon: "cursor",
+    icon: FlowConnectionIcon,
+    projects: ["Šichtovnice", "Sládek", "JPN Faktury"],
   },
 ];
 
-/** A ruled price list: one row per offer, its service colour as a tile, price in mono. */
+/**
+ * The offers as a deck of colour panes. On desktop each pane sticks under the nav, a little
+ * lower than the one before, and the next slides over it; the covered pane settles back
+ * (smaller, darker) so its top edge stays visible as a tab. Phones get a plain stack.
+ */
 export function ServiceCards() {
   const en = useLang() === "en";
+  const list = en ? servicesEn : services;
+  const deck = useRef<HTMLOListElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+        const panes = gsap.utils.toArray<HTMLElement>(".svc-pane", deck.current);
+        panes.slice(0, -1).forEach((pane, i) => {
+          const next = panes[i + 1];
+          gsap.timeline({
+            // from the next pane entering the viewport to it parking at its sticky offset
+            scrollTrigger: { trigger: next, start: "top bottom", end: () => `top ${parseFloat(getComputedStyle(next).top)}px`, scrub: true },
+          })
+            .to(pane.querySelector(".svc-pane-body"), { scale: 0.94, ease: "none" }, 0)
+            .to(pane.querySelector(".svc-pane-shade"), { opacity: 0.28, ease: "none" }, 0);
+        });
+      });
+    },
+    { scope: deck },
+  );
+
   return (
-    <ul className="border-t border-border">
-      {(en ? servicesEn : services).map((service) => (
+    <ol ref={deck} className="svc-deck">
+      {list.map((service, i) => (
         <li
           key={service.title}
-          className="grid grid-cols-1 gap-6 border-b border-border py-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1.3fr)_auto] lg:gap-12"
+          className={`svc-pane svc-${service.accent}`}
+          style={{ "--i": i } as React.CSSProperties}
         >
-          <div>
-            <div className="flex items-start gap-4">
-              <Tile accent={service.accent} icon={service.icon} size={36} className="mt-0.5" />
-              <div className="min-w-0">
-                <h3 className="t-h3 text-foreground">
-                  <Link to={service.page} className="underline-offset-[6px] decoration-1 hover:underline">{service.title}</Link>
+          <div className="svc-pane-body">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-6">
+              <div className="lg:col-span-8">
+                <h3 className="svc-title">
+                  <Link to={service.page} className="svc-title-link">{service.title}</Link>
                 </h3>
-                <p className="mt-2 text-muted-foreground">{service.description}</p>
+                <p className="mt-4 max-w-[44ch] text-lg leading-[1.45] sm:text-xl">{service.description}</p>
+                {service.projects && (
+                  <p className="mt-6 text-[0.9375rem]">
+                    <span className="opacity-75">{en ? "Built so far: " : "Postavili jsme: "}</span>
+                    {service.projects.join(", ")}
+                  </p>
+                )}
+              </div>
+              <div className="order-first flex items-start lg:order-none lg:col-span-4 lg:justify-end">
+                <span className="svc-icon" aria-hidden="true">
+                  <HugeiconsIcon icon={service.icon} size="50%" strokeWidth={1.5} />
+                </span>
               </div>
             </div>
-            <div className="mt-6 flex flex-wrap items-center gap-3 sm:pl-[52px]">
-              <p className="font-mono text-xl tabular-nums text-foreground sm:text-2xl">{service.price}</p>
-              {service.popular && <Tag accent="tomato">{en ? "Most popular" : "Nejčastější volba"}</Tag>}
+
+            <div className="mt-10 grid grid-cols-1 gap-8 border-t border-(--on)/25 pt-8 lg:mt-12 lg:grid-cols-12 lg:gap-6">
+              <div className="lg:col-span-4">
+                {/* figures in mono, a quote in words stays in the text face */}
+                <p className={/\d/.test(service.price) ? "font-mono text-2xl tabular-nums sm:text-3xl" : "text-2xl font-medium sm:text-3xl"}>
+                  {service.price}
+                </p>
+                {service.popular && <p className="svc-badge mt-3">{en ? "Most popular" : "Nejčastější volba"}</p>}
+              </div>
+              <div className="lg:col-span-5">
+                <ul className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-1" aria-label={`${en ? "What’s included" : "Co obsahuje"}: ${service.title}`}>
+                  {service.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-3 text-[0.9375rem] leading-6">
+                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-(--on)" aria-hidden="true" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3 lg:col-span-3 lg:flex-col lg:items-stretch lg:justify-end">
+                <Link to={service.link} className="svc-cta">
+                  {en ? "Get a quote" : "Spočítat cenu"}
+                  <HugeiconsIcon icon={ArrowUpRight01Icon} size={18} strokeWidth={1.75} aria-hidden="true" />
+                </Link>
+                {!en && (
+                  <Link to={service.page} className="svc-more">Postup, ceny a otázky</Link>
+                )}
+              </div>
             </div>
-          </div>
-
-          <ul
-            className="grid grid-cols-1 content-start gap-x-8 gap-y-3 sm:grid-cols-2 lg:pt-2"
-            aria-label={`${en ? "What’s included" : "Co obsahuje"}: ${service.title}`}
-          >
-            {service.features.map((feature) => (
-              <li key={feature} className="flex items-center gap-3 text-[0.9375rem] text-foreground">
-                <span className="h-2 w-2 shrink-0" style={{ background: `var(--${service.accent})` }} aria-hidden="true" />
-                {feature}
-              </li>
-            ))}
-          </ul>
-
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center lg:flex-col lg:items-stretch">
-            <TicksButton to={service.link}>{en ? "Get a quote" : "Spočítat cenu"}</TicksButton>
-            {!en && (
-              <IndexLink to={service.page} className="justify-center text-[0.9375rem] text-muted-foreground">
-                Postup, ceny a otázky
-              </IndexLink>
-            )}
+            <span className="svc-pane-shade" aria-hidden="true" />
           </div>
         </li>
       ))}
-    </ul>
+    </ol>
   );
 }
 
@@ -217,7 +273,7 @@ export function Services() {
           </div>
         </div>
         <ServiceCards />
-        <ServiceExtras />
+        <ServiceExtras className="mt-20 lg:mt-32" />
       </div>
     </section>
   );
