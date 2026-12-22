@@ -6,7 +6,7 @@ import { SEO } from "@/components/SEO";
 import { Process } from "@/components/Process";
 import { SectionHeader } from "@/components/SectionHeader";
 import { FounderCard } from "@/components/home/FounderCard";
-import { Blinds, Rebus, Tag } from "@/components/brand";
+import { Blinds, Rebus } from "@/components/brand";
 import { ClosingCta } from "@/components/landing";
 import { Logo } from "@/components/Logo";
 import { company, people } from "@/data/site";
@@ -15,9 +15,9 @@ import { lp, useLang } from "@/lib/i18n";
 
 const copy = {
   cs: {
-    seoTitle: "O nás | Lowkey Studio",
+    seoTitle: "Denis Řezníček a Ondřej Jansa | Lowkey Studio",
     seoDescription:
-      "Lowkey Studio založili Denis Řezníček a Ondřej Jansa, dva vývojáři z Prahy a jednatelé se stejným podílem. Weby, aplikace, design a automatizace pro malé firmy.",
+      "Lowkey Studio založili Denis Řezníček a Ondřej Jansa, dva vývojáři z Prahy. Navrhujeme a programujeme weby, aplikace a automatizace pro malé firmy.",
     seoKeywords: "Lowkey Studio, lwk studio, Denis Řezníček, Ondřej Jansa, tvorba webů Praha, webové studio",
     eyebrow: "Studio",
     title: ["Dva vývojáři,", "jedna firma."],
@@ -26,20 +26,19 @@ const copy = {
     whyTitle: "Proč jsme se dali dohromady",
     foundersLabel: "Zakladatelé",
     foundersTitle: "Dva jednatelé, stejný hlas",
-    foundersText: "Firmu vedeme spolu, rovným dílem. Napište nebo zavolejte tomu, kdo je vám oborem blíž, nebo na společný e-mail.",
+    foundersText: "Firmu vedeme spolu, rovným dílem. Napište nebo zavolejte tomu, kdo je vám oborem blíž.",
     principlesLabel: "Na čem stavíme",
     principlesTitle: "Jak pracujeme",
     placeTitle: "Potkáme se v\u00a0Praze nebo online",
     placeText:
       "Sídlíme v Praze. Schůzku domluvíme osobně nebo přes videohovor, s klienty mimo Prahu pracujeme na dálku: písemné shrnutí po každém kroku, hovor, kdykoli je potřeba.",
     studioEmail: "Společný e-mail",
-    soon: "doplníme",
     cta: { primary: "Spočítat cenu", primaryTo: "/poptavka", secondary: "Ukázat práci" },
   },
   en: {
-    seoTitle: "About us | Lowkey Studio",
+    seoTitle: "Denis Řezníček and Ondřej Jansa | Lowkey Studio",
     seoDescription:
-      "Lowkey Studio was founded by Denis Řezníček and Ondřej Jansa, two developers in Prague and equal managing directors. Websites, apps, design and automation for small businesses.",
+      "Lowkey Studio was founded by Denis Řezníček and Ondřej Jansa, two developers in Prague. We build websites, apps and automations for small businesses.",
     seoKeywords: "Lowkey Studio, lwk studio, Denis Řezníček, Ondřej Jansa, web studio Prague, web developers",
     eyebrow: "Studio",
     title: ["Two developers,", "one company."],
@@ -48,14 +47,13 @@ const copy = {
     whyTitle: "Why we teamed up",
     foundersLabel: "Founders",
     foundersTitle: "Two directors, one voice",
-    foundersText: "We run the company together, as equals. Write to or call whoever's field is closer to your project, or use the shared email.",
+    foundersText: "We run the company together, as equals. Write to or call whoever's field is closer to your project.",
     principlesLabel: "What we build on",
     principlesTitle: "How we work",
     placeTitle: "Meet us in Prague or online",
     placeText:
       "We're based in Prague, six hours ahead of New York and nine ahead of Los Angeles. We talk in English, by email or video call, and your mornings overlap with our afternoons. Every project gets a fixed price in US dollars before any work starts, and you own all the code and accounts when we're done.",
     studioEmail: "Shared email",
-    soon: "coming soon",
     cta: { primary: "Get in touch", primaryTo: "/en/contact", secondary: "See our work" },
   },
 };
@@ -122,19 +120,14 @@ export function AboutPage() {
                 </li>
               ))}
             </ul>
-            <div className="mt-6 flex min-h-14 flex-wrap items-center gap-x-6 gap-y-2 border border-border bg-card px-6 py-3">
-              <span className="label">{t.studioEmail}</span>
-              {company.emailIsPlaceholder ? (
-                <span className="inline-flex items-center gap-2">
-                  {company.email}
-                  <Tag accent="line">{t.soon}</Tag>
-                </span>
-              ) : (
+            {!company.emailIsPlaceholder && (
+              <div className="mt-6 flex min-h-14 flex-wrap items-center gap-x-6 gap-y-2 border border-border bg-card px-6 py-3">
+                <span className="label">{t.studioEmail}</span>
                 <a href={`mailto:${company.email}`} className="font-medium text-foreground underline-offset-4 hover:underline">
                   {company.email}
                 </a>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </section>
 

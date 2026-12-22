@@ -8,7 +8,7 @@
     "dev:api": "node scripts/ensure-dist.mjs && wrangler dev --local --port 8787 --var ENVIRONMENT:development --var MAIL_DRIVER:outbox --var SITE_URL:http://localhost:5173",
     "dev:all": "npm run db:migrate:local && concurrently -k -n api,web -c yellow,cyan \"npm:dev:api\" \"npm:dev\"",
     "dev:worker": "npm run build && npm run db:migrate:local && wrangler dev --local --port 8787 --var ENVIRONMENT:development --var MAIL_DRIVER:outbox --var SITE_URL:http://localhost:8787",
-    "build": "tsx scripts/sitemap.ts && tsc -b && vite build",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir .ssr && node scripts/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "deploy": "npm run build && wrangler deploy",

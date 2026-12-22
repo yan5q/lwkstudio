@@ -3,10 +3,9 @@
  * site (web from 8 000 Kč, mobile app from 25 000 Kč); the rest are rough adders so
  * the visitor gets an honest range before the first call, not a binding offer.
  */
-import type { EstimateKind } from "@/components/three/scenes";
 import type { Accent } from "@/data/site";
 
-export type Kind = EstimateKind;
+export type Kind = "web" | "eshop" | "app" | "system";
 
 export interface Option {
   id: string;

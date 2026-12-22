@@ -25,6 +25,7 @@ const copy = {
       { label: "Kontakt", href: "/contact" },
     ],
     toolLinks: [
+      { label: "Ceník", href: "/cenik" },
       { label: "Kalkulačka ceny", href: "/poptavka" },
       { label: "Rezervace hovoru", href: "/rezervace" },
       { label: "Audit webu zdarma", href: "/audit-webu" },
@@ -57,10 +58,10 @@ const copy = {
 };
 
 const legalLinks = [
-  { href: "/zasady-ochrany-osobnich-udaju.html", cs: "Ochrana osobních údajů", en: "Privacy (CZ)" },
-  { href: "/obchodni-podminky.html", cs: "Obchodní podmínky", en: "Terms (CZ)" },
-  { href: "/zasady-pouzivani-cookies.html", cs: "Cookies", en: "Cookies (CZ)" },
-  { href: "/gdpr-informace.html", cs: "GDPR", en: "GDPR (CZ)" },
+  { href: "/zasady-ochrany-osobnich-udaju", cs: "Ochrana osobních údajů", en: "Privacy (CZ)" },
+  { href: "/obchodni-podminky", cs: "Obchodní podmínky", en: "Terms (CZ)" },
+  { href: "/zasady-pouzivani-cookies", cs: "Cookies", en: "Cookies (CZ)" },
+  { href: "/gdpr-informace", cs: "GDPR", en: "GDPR (CZ)" },
 ];
 
 export function Footer() {
@@ -84,7 +85,7 @@ export function Footer() {
                   <p className="footer-head">{group.title}</p>
                   <ul>
                     {group.links.map((l) => (
-                      <li key={l.href}>
+                      <li key={l.href} data-blog-link={l.href.endsWith("/blog") ? "" : undefined}>
                         <Link to={l.href} className="footer-link">{l.label}</Link>
                       </li>
                     ))}

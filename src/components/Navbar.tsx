@@ -58,6 +58,7 @@ const copy: Record<"cs" | "en", {
     ],
     more: [
       { name: "Blog", href: "/blog" },
+      { name: "Ceník", href: "/cenik" },
       { name: "Kalkulačka ceny", href: "/poptavka" },
       { name: "Rezervace hovoru", href: "/rezervace" },
       { name: "Klientská zóna", href: "/klient" },

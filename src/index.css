@@ -108,6 +108,19 @@
   --line: #3A3836;
   --accent-text: #FF4F2B;
 
+  /* repeated from :root so a dark block inside a light page (the footer) gets its own colours */
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --card: var(--surface);
+  --card-foreground: var(--fg);
+  --secondary-foreground: var(--fg);
+  --muted-foreground: var(--muted-text);
+  --subtle-foreground: var(--muted-text);
+  --accent-ink: var(--accent-text);
+  --border: var(--line);
+  --input: var(--surface);
+  --ring: var(--accent-text);
+
   --primary: var(--paper);
   --primary-foreground: var(--charcoal);
   --secondary: #2E2D2A;
@@ -465,6 +478,23 @@ h3.font-sans, h2.font-sans { font-family: var(--font-sans); letter-spacing: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .blinds-animate .blinds-band { animation: blinds-in 700ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 60ms); }
 }
+/* First page, sent as finished HTML: the text is readable at once and only settles into place. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-server] [data-reveal-title] { animation: settle 800ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  html[data-server] [data-reveal] { animation: settle 900ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  @media (max-width: 1023px) {
+    html[data-server] :is([data-hero-title], [data-hero-lead], [data-hero-actions]) { animation: settle 800ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  }
+  /* Desktop home: wait for the hero timeline, so the finished text does not flash first.
+     Without scripts nothing is held back; if they fail, it shows after 4 s. */
+  @media (min-width: 1024px) and (scripting: enabled) {
+    html[data-server]:not([data-hero-on]) :is([data-hero-title], [data-hero-lead], [data-hero-actions], [data-hero-lockup], .hero-light) { visibility: hidden; animation: hero-show 1ms 4s forwards; }
+  }
+}
+@keyframes hero-show { to { visibility: visible; } }
+@keyframes settle { from { transform: translateY(14px); } }
+/* No published posts yet: the links to the empty blog stay hidden (the Worker sets data-blog). */
+html[data-blog="empty"] [data-blog-link] { display: none; }
 @keyframes blinds-in { from { opacity: 0; transform: translateX(-24px); } }
 
 /* ---------------------------------------------------------------------

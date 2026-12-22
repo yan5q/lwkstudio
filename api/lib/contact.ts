@@ -1,6 +1,7 @@
 import { eq } from 'drizzle-orm'
 import { db, schema } from './db'
-import { STUDIO_EMAIL, STUDIO_NAME, emailShell, esc, ownerAddress, row, siteUrl } from './brand'
+import { contactEmail } from '../../src/data/site'
+import { STUDIO_NAME, emailShell, esc, ownerAddress, row, siteUrl } from './brand'
 import { BookingError, createBooking, icsAttachment, parsePerson, personLabel } from './booking'
 import { sendMail } from './mail'
 
@@ -122,14 +123,14 @@ export const handleContactForm = async (raw: Record<string, unknown>) => {
         ? `Hi ${name},\n\nthanks for getting in touch. One of us will reply within one working day (we are in Prague, CET).\n${detailsText(rows)}\nDenis Řezníček and Ondřej Jansa\n${STUDIO_NAME}\n${siteUrl()}/en`
         : `Dobrý den ${name},\n\nděkujeme, vaši zprávu máme. Ozveme se vám nejpozději do jednoho pracovního dne.\n${detailsText(rows)}\nPokud budete chtít něco doplnit, stačí odpovědět na tento e-mail.\n\nDenis Řezníček a Ondřej Jansa\n${STUDIO_NAME}\n${siteUrl()}`,
       attachments: booked ? [icsAttachment(booked.booking, false)] : undefined,
-      headers: { 'List-Unsubscribe': `<mailto:${STUDIO_EMAIL}?subject=${en ? 'Unsubscribe' : 'Odhl%C3%A1sit'}>` },
+      headers: { 'List-Unsubscribe': `<mailto:${contactEmail}?subject=${en ? 'Unsubscribe' : 'Odhl%C3%A1sit'}>` },
     })
   } catch (err) {
     console.error('Contact email failed:', err)
     // Free the slot again so the visitor can retry with the same time.
     if (booked) await db.delete(schema.bookings).where(eq(schema.bookings.id, booked.id)).catch(() => {})
     throw new ContactError(
-      en ? `Your message could not be sent. Please email us at ${STUDIO_EMAIL}.` : `Zprávu se nepodařilo odeslat. Napište nám prosím na ${STUDIO_EMAIL}.`,
+      en ? `Your message could not be sent. Please email us at ${contactEmail}.` : `Zprávu se nepodařilo odeslat. Napište nám prosím na ${contactEmail}.`,
       503,
     )
   }

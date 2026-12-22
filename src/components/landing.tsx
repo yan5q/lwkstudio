@@ -6,10 +6,10 @@
  * Each page sets its lead accent on its root (`leadStyle("cobalt")` from services/accents); the Split button's
  * tile, list bullets and the hero light follow it.
  */
-import { type CSSProperties, useEffect, useRef, useState, type ReactNode } from "react";
+import { type CSSProperties, useRef, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Plus } from "lucide-react";
-import { fetchWithCache } from "@/lib/api";
+import { useWork } from "./projects/useWork";
 import { usePageReveal } from "@/hooks/usePageReveal";
 import type { Faq, Step } from "@/data/pages";
 import type { Accent } from "@/data/site";
@@ -237,42 +237,21 @@ export function PriceBlock({ label = "Cena", price, note, className = "" }: { la
 
 /* --------------------------------------------------------------- projects */
 
-interface Project {
-  id: string;
-  title: string;
-  category: string;
-  description: string;
-  technologies: string[];
-}
-
 /** Real portfolio projects, picked by the start of their title. Nothing shows until they load. */
 export function ExampleProjects({ titles, note }: { titles: string[]; note?: string }) {
-  const [projects, setProjects] = useState<Project[] | null>(null);
-
-  useEffect(() => {
-    if (!titles.length) return;
-    let alive = true;
-    fetchWithCache<{ success: boolean; data: Project[] }>("/api/projects")
-      .then((res) => {
-        if (!alive) return;
-        const all = res.data ?? [];
-        setProjects(titles.map((t) => all.find((p) => p.title.startsWith(t))).filter((p): p is Project => !!p));
-      })
-      .catch(() => alive && setProjects([]));
-    return () => {
-      alive = false;
-    };
-  }, [titles]);
+  const { work, state } = useWork("cs");
+  const loading = state === "loading";
+  const projects = titles.map((t) => work.find((p) => p.title.startsWith(t)));
 
   return (
     <div>
       {note && <p className="mb-10 max-w-2xl text-lg leading-[1.55]">{note}</p>}
       {titles.length > 0 && (
-        <ul className="grid grid-cols-1 gap-6 md:grid-cols-3" aria-busy={projects === null}>
-          {(projects ?? titles.map(() => null)).map((p, i) =>
+        <ul className="grid grid-cols-1 gap-6 md:grid-cols-3" aria-busy={loading}>
+          {projects.map((p, i) =>
             p ? (
               <li key={p.id}>
-                <Link to={`/project/${p.id}`} className="group flex h-full flex-col border border-line bg-card p-6 transition-colors duration-150 hover:border-foreground">
+                <Link to={`/project/${p.key}`} className="group flex h-full flex-col border border-line bg-card p-6 transition-colors duration-150 hover:border-foreground">
                   <p className="label">{p.category}</p>
                   <h3 className="mt-4 font-sans text-xl font-semibold text-foreground">{p.title}</h3>
                   <p className="mt-2 line-clamp-3 flex-1 leading-[1.55]">{p.description}</p>
@@ -282,9 +261,9 @@ export function ExampleProjects({ titles, note }: { titles: string[]; note?: str
                   </span>
                 </Link>
               </li>
-            ) : (
+            ) : loading ? (
               <li key={`s${i}`} className="h-56 border border-line bg-card" aria-hidden="true" />
-            ),
+            ) : null,
           )}
         </ul>
       )}

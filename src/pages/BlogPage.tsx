@@ -3,10 +3,11 @@
  * Data: GET /api/blog?lang=… and GET /api/blog/:slug?lang=… (ApiBlogPost in contract.ts).
  * Post bodies are Markdown, rendered by our own safe renderer (no raw HTML).
  */
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { ServerSlot } from "@/components/ServerSlot";
 import { SEO } from "@/components/SEO";
 import { IndexLink, SplitButton, TicksButton, container } from "@/components/brand";
 import { Markdown } from "@/components/blog/Markdown";
@@ -21,7 +22,7 @@ import { parseMarkdown, plainText, readingMinutes } from "@/lib/markdown";
 const copy = {
   cs: {
     seoTitle: "Blog",
-    seoDesc: "Poznámky z dílny Lowkey Studia: co jsme se naučili při stavbě webů, aplikací a automatizací pro malé firmy.",
+    seoDesc: "Poznámky z dílny Lowkey Studia: co jsme se naučili při stavbě webů, aplikací a automatizací pro malé firmy. Krátce, k věci a bez technické hantýrky.",
     eyebrow: "Blog",
     title: "Poznámky z dílny.",
     lead: "Co jsme se naučili při stavbě webů, aplikací a automatizací pro malé firmy. Krátce a k věci.",
@@ -132,18 +133,20 @@ export function BlogPage() {
         </header>
 
         {state.kind === "loading" ? (
-          <div aria-hidden="true" className="border-t border-line">
-            {[0, 1, 2].map((i) => (
-              <div key={i} className="grid grid-cols-1 gap-4 border-b border-line py-10 lg:grid-cols-12">
-                <div className="h-4 w-32 bg-secondary lg:col-span-3" />
-                <div className="space-y-3 lg:col-span-6">
-                  <div className="h-7 w-3/4 bg-secondary" />
-                  <div className="h-4 w-full bg-secondary" />
+          <ServerSlot name="posts">
+            <div aria-hidden="true" className="border-t border-line">
+              {[0, 1, 2].map((i) => (
+                <div key={i} className="grid grid-cols-1 gap-4 border-b border-line py-10 lg:grid-cols-12">
+                  <div className="h-4 w-32 bg-secondary lg:col-span-3" />
+                  <div className="space-y-3 lg:col-span-6">
+                    <div className="h-7 w-3/4 bg-secondary" />
+                    <div className="h-4 w-full bg-secondary" />
+                  </div>
                 </div>
-              </div>
-            ))}
-            <p className="sr-only">{t.loading}</p>
-          </div>
+              ))}
+              <p className="sr-only">{t.loading}</p>
+            </div>
+          </ServerSlot>
         ) : state.kind === "offline" ? (
           <Quiet title={t.offlineTitle} text={t.offlineText}>
             <TicksButton onClick={() => setAttempt((a) => a + 1)}>{t.retry}</TicksButton>
@@ -205,10 +208,6 @@ export function BlogPostPage() {
   const [attempt, setAttempt] = useState(0);
   const state = useJson<ApiBlogPost>(slug ? `/api/blog/${encodeURIComponent(slug)}?lang=${lang}` : null, attempt);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [slug]);
-
   const post = state.kind === "ready" ? state.data : null;
   const headings = useMemo(
     () => (post ? parseMarkdown(post.body ?? "").filter((b) => b.t === "h" && b.level <= 2) : []).map((b) => (b.t === "h" ? { id: b.id, text: plainText(b.c) } : null)).filter(Boolean) as { id: string; text: string }[],
@@ -224,14 +223,16 @@ export function BlogPostPage() {
           <IndexLink n="←" to={lp("/blog", lang)}>
             {t.back}
           </IndexLink>
-          <div className="mt-10 max-w-[40rem]">
+          <div className={state.kind === "loading" ? "" : "mt-10 max-w-[40rem]"}>
             {state.kind === "loading" ? (
-              <div aria-hidden="true" className="space-y-4">
-                <div className="h-4 w-40 bg-secondary" />
-                <div className="h-14 w-full bg-secondary" />
-                <div className="h-14 w-2/3 bg-secondary" />
-                <p className="sr-only">{t.loading}</p>
-              </div>
+              <ServerSlot name="post">
+                <div aria-hidden="true" className="space-y-4">
+                  <div className="h-4 w-40 bg-secondary" />
+                  <div className="h-14 w-full bg-secondary" />
+                  <div className="h-14 w-2/3 bg-secondary" />
+                  <p className="sr-only">{t.loading}</p>
+                </div>
+              </ServerSlot>
             ) : state.kind === "notFound" ? (
               <div className="border-t border-line pt-10">
                 <h1 className="t-h2 text-foreground">{t.notFoundTitle}</h1>

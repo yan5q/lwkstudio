@@ -72,6 +72,9 @@ export const people: Person[] = [
   },
 ];
 
+/** The address to show and link: the studio's own once its mailbox exists, Denis's until then. */
+export const contactEmail: string = company.emailIsPlaceholder ? people[0].email : company.email;
+
 export const personById = (id: Person["id"]) => people.find((p) => p.id === id)!;
 
 /**

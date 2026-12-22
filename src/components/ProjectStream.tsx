@@ -10,6 +10,8 @@ import { OwnerBadge } from "./projects/OwnerBadge";
 import { loadBrandFonts } from "./projects/brand3d";
 import type { StreamHandle } from "./three/projectStream";
 import { scrollToY, shiftScroll } from "@/lib/smoothScroll";
+import { prefersReducedMotion } from "@/lib/firstPage";
+import { whenQuiet } from "@/lib/whenQuiet";
 
 export interface StreamProject {
   id: string;
@@ -73,7 +75,7 @@ export function ProjectStream({ projects, fallback }: { projects: StreamProject[
   const en = lang === "en";
   const [ready, setReady] = useState(false);
   const [failed] = useState(() => !hasWebGL());
-  const [still, setStill] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [still, setStill] = useState(prefersReducedMotion);
   const n = projects.length;
 
   useEffect(() => {
@@ -174,7 +176,9 @@ export function ProjectStream({ projects, fallback }: { projects: StreamProject[
     shown = target;
     apply(shown);
 
-    import("./three/projectStream")
+    whenQuiet()
+
+      .then(() => import("./three/projectStream"))
       .then(async ({ mountStream }) => {
         await loadBrandFonts();
         if (cancelled || !canvas.current) return;

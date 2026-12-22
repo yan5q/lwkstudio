@@ -3,8 +3,8 @@ import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { prefetch } from "@/lib/api";
 import { SectionHeader } from "./SectionHeader";
-import { ProjectGallery, type GalleryProject } from "./ProjectGallery";
-import { imageOf, kindOf, kindAccent, type Project, type Work } from "@/lib/projects";
+import { ProjectGallery } from "./ProjectGallery";
+import { imageOf, kindOf, kindAccent, type GalleryProject, type Project, type Work } from "@/lib/projects";
 import { lp, useLang } from "@/lib/i18n";
 import { localizeProject } from "@/data/caseStudies.en";
 import { Blinds, IndexLink, Tag, TicksButton, iconProps } from "./brand";
@@ -12,6 +12,7 @@ import { MonogramTile } from "./Logo";
 import { people, personById } from "@/data/site";
 import type { Owner } from "@/lib/contract";
 import { useWork } from "./projects/useWork";
+import { ServerSlot } from "./ServerSlot";
 import { OwnerBadge } from "./projects/OwnerBadge";
 
 const copy = {
@@ -59,7 +60,7 @@ export function ProjectCard({ project: raw }: { project: Project & { owner?: Own
   const lang = useLang();
   const t = copy[lang];
   const project = localizeProject(raw, lang);
-  const href = lp(`/project/${project.id}`, lang);
+  const href = lp(`/project/${project.id}`, lang); // toCard() passes the slug as id
   const displayImage = imageOf(project, 720);
   const hasWebsite = project.websiteUrl && project.websiteUrl !== "#";
   const accent = kindAccent[kindOf(project.category)];
@@ -239,15 +240,17 @@ export function Projects() {
         )}
 
         {loading ? (
-          <div aria-hidden="true">
-            <div className="flex h-60 items-center justify-center sm:h-[24rem] lg:h-[28rem]">
-              <div className="relative aspect-[16/10] w-[78%] overflow-hidden border border-border bg-card sm:w-[52%] lg:w-[44%]">
-                <Blinds bands={8} fade="left" className="absolute inset-0 opacity-40" />
+          <ServerSlot name="projects">
+            <div aria-hidden="true">
+              <div className="flex h-60 items-center justify-center sm:h-[24rem] lg:h-[28rem]">
+                <div className="relative aspect-[16/10] w-[78%] overflow-hidden border border-border bg-card sm:w-[52%] lg:w-[44%]">
+                  <Blinds bands={8} fade="left" className="absolute inset-0 opacity-40" />
+                </div>
               </div>
+              <div className="mt-6 h-11" />
+              <div className="mx-auto mt-8 h-48 max-w-2xl" />
             </div>
-            <div className="mt-6 h-11" />
-            <div className="mx-auto mt-8 h-48 max-w-2xl" />
-          </div>
+          </ServerSlot>
         ) : empty ? (
           <EmptyWork offline={state === "offline"} onRetry={retry} />
         ) : (

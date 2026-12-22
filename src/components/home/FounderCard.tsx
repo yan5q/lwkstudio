@@ -43,7 +43,6 @@ export function FounderCard({ person, lang }: { person: Person; lang: Lang }) {
             target="_blank"
             rel="noopener noreferrer"
             className="idx-link"
-            aria-label={`${t.site}: ${person.site.label}`}
           >
             <span className="idx-num">{t.site}</span>
             <span className="font-medium">{person.site.label}</span>
