@@ -29,7 +29,7 @@ export function PersonCard({ person, lang, headingLevel = 2 }: { person: Person;
           <p className="label mt-2">{person.role[lang]}</p>
         </div>
       </div>
-      <p className="mt-6 max-w-[36ch] text-[17px] leading-[1.5] text-muted-foreground">{person.focus[lang]}</p>
+      <p className="mt-6 max-w-[36ch] text-[17px] leading-[1.5]">{person.focus[lang]}</p>
 
       <dl className="mt-6 border-t border-line">
         <div className="grid grid-cols-[5rem_1fr] sm:grid-cols-[7rem_1fr] items-center gap-3 border-b border-line py-1">
@@ -45,7 +45,7 @@ export function PersonCard({ person, lang, headingLevel = 2 }: { person: Person;
           <dt className="label">{t.phone}</dt>
           <dd>
             {person.phoneIsPlaceholder || !person.phoneHref ? (
-              <span className="inline-flex min-h-11 items-center gap-2 text-[17px] text-muted-foreground">
+              <span className="inline-flex min-h-11 items-center gap-2 text-[17px]">
                 <Phone size={16} {...iconProps} aria-hidden="true" />
                 <span className="label border border-dashed border-line px-2 py-0.5">{t.soon}</span>
               </span>

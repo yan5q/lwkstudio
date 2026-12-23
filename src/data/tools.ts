@@ -12,7 +12,7 @@ export interface Tool {
   to: string;
   title: string;
   text: string;
-  /** small meta line above the title */
+  /** what it costs or covers, the last line of the cell */
   tag: string;
 }
 

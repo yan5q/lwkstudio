@@ -1,6 +1,6 @@
 import { SectionHeader } from "./SectionHeader";
 import { IndexLink } from "./brand";
-import { FounderCard } from "./home/FounderCard";
+import { FounderPortrait } from "./home/FounderPortrait";
 import { people } from "@/data/site";
 import { studioWhy } from "@/data/home";
 import { lp, useLang } from "@/lib/i18n";
@@ -19,7 +19,7 @@ export function About() {
               label={en ? "Studio" : "Kdo jsme"}
               title={en ? "Two developers, one company" : "Dva vývojáři, jedna firma"}
             />
-            <div className="-mt-4 max-w-xl space-y-4 text-lg leading-[1.5] text-muted-foreground">
+            <div className="-mt-4 max-w-xl space-y-4 text-lg leading-[1.5]">
               <p>{studioWhy[lang][0]}</p>
               <p>{studioWhy[lang][2]}</p>
             </div>
@@ -28,10 +28,10 @@ export function About() {
             </div>
           </div>
 
-          <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7 lg:pt-2" aria-label={en ? "Founders" : "Zakladatelé"}>
-            {people.map((p) => (
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7" aria-label={en ? "Founders" : "Zakladatelé"}>
+            {people.map((p, i) => (
               <li key={p.id}>
-                <FounderCard person={p} lang={lang} />
+                <FounderPortrait person={p} lang={lang} delay={i * 0.12} />
               </li>
             ))}
           </ul>

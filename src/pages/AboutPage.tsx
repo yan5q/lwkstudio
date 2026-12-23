@@ -88,7 +88,7 @@ export function AboutPage() {
               >
                 {t.title[0]} <Rebus fill="tomato" icon="code" /> {t.title[1]}
               </h1>
-              <p data-reveal className="mt-8 max-w-2xl text-lg leading-[1.5] text-foreground/80 sm:text-xl">
+              <p data-reveal className="mt-8 max-w-2xl text-lg leading-[1.5] text-foreground sm:text-xl">
                 {t.lead}
               </p>
             </div>
@@ -104,7 +104,7 @@ export function AboutPage() {
             <div className="lg:col-span-5">
               <SectionHeader n="01" label={t.whyLabel} title={t.whyTitle} />
             </div>
-            <div className="space-y-5 text-lg leading-[1.55] text-foreground/85 lg:col-span-6 lg:col-start-7 lg:pt-12">
+            <div className="space-y-5 text-lg leading-[1.55] text-foreground lg:col-span-6 lg:col-start-7 lg:pt-12">
               {studioWhy[lang].map((p) => (
                 <p key={p.slice(0, 24)}>{p}</p>
               ))}
@@ -119,14 +119,14 @@ export function AboutPage() {
             <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {people.map((p) => (
                 <li key={p.id}>
-                  <FounderCard person={p} lang={lang} full />
+                  <FounderCard person={p} lang={lang} />
                 </li>
               ))}
             </ul>
             <div className="mt-6 flex min-h-14 flex-wrap items-center gap-x-6 gap-y-2 border border-border bg-card px-6 py-3">
               <span className="label">{t.studioEmail}</span>
               {company.emailIsPlaceholder ? (
-                <span className="inline-flex items-center gap-2 text-muted-foreground">
+                <span className="inline-flex items-center gap-2">
                   {company.email}
                   <Tag accent="line">{t.soon}</Tag>
                 </span>
@@ -148,7 +148,7 @@ export function AboutPage() {
               {principles[lang].map((item) => (
                 <li key={item.title} className="border-t border-border py-6">
                   <h3 className="font-sans text-lg font-semibold text-foreground">{item.title}</h3>
-                  <p className="mt-2 leading-[1.5] text-muted-foreground">{item.text}</p>
+                  <p className="mt-2 leading-[1.5]">{item.text}</p>
                 </li>
               ))}
             </ul>
@@ -160,7 +160,7 @@ export function AboutPage() {
           <div className={`${container} relative grid grid-cols-1 gap-10 py-16 sm:py-[104px] lg:grid-cols-12 lg:gap-6`}>
             <div className="lg:col-span-6">
               <SectionHeader n="04" label={t.placeLabel} title={t.placeTitle} />
-              <p className="-mt-4 max-w-xl text-lg leading-[1.55] text-muted-foreground">{t.placeText}</p>
+              <p className="-mt-4 max-w-xl text-lg leading-[1.55]">{t.placeText}</p>
               <div className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5">
                 <SplitButton to={t.cta.primaryTo}>{t.cta.primary}</SplitButton>
                 <TicksButton to={lp("/projects", lang)}>{t.cta.secondary}</TicksButton>

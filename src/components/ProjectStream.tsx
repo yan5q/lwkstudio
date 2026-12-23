@@ -257,7 +257,7 @@ export function ProjectStream({ projects, fallback }: { projects: StreamProject[
                   <h2 className="mt-3 text-balance font-display text-[1.75rem] font-semibold leading-[1.08] tracking-[-0.03em] text-foreground lg:text-[2.5rem]">
                     {p.title.split(" - ")[0]}
                   </h2>
-                  <p className="mt-3 line-clamp-2 text-pretty text-[17px] leading-[1.5] text-muted-foreground sm:line-clamp-3 lg:line-clamp-none">
+                  <p className="mt-3 line-clamp-2 text-pretty text-[17px] leading-[1.5] sm:line-clamp-3 lg:line-clamp-none">
                     {p.summary}
                   </p>
                   <OwnerBadge owner={p.owner} link className="mt-2 text-[15px]" />

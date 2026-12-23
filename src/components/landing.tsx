@@ -83,7 +83,7 @@ export function PageHero({
           <h1 id="page-title" data-reveal-title className="t-h1 max-w-[18ch] text-foreground">
             {title}
           </h1>
-          {intro && <p data-reveal className="t-body t-body-lg mt-6 max-w-xl text-muted-foreground">{intro}</p>}
+          {intro && <p data-reveal className="t-body t-body-lg mt-6 max-w-xl">{intro}</p>}
           {actions && <div data-reveal className="mt-10 flex flex-wrap items-center gap-4">{actions}</div>}
           {children}
         </div>
@@ -100,7 +100,7 @@ export function SectionHead({ id, title, text, className = "" }: { id: string; n
   return (
     <div className={className}>
       <H2 id={id}>{title}</H2>
-      {text && <p className="mt-5 max-w-xl text-lg leading-[1.55] text-muted-foreground">{text}</p>}
+      {text && <p className="mt-5 max-w-xl text-lg leading-[1.55]">{text}</p>}
     </div>
   );
 }
@@ -142,7 +142,7 @@ export function Steps({ steps, numbered = true }: { steps: Step[]; numbered?: bo
             <LeadSquare />
           )}
           <h3 className="mt-4 font-sans text-xl font-semibold text-foreground">{s.title}</h3>
-          <p className="mt-2 leading-[1.55] text-muted-foreground">{s.text}</p>
+          <p className="mt-2 leading-[1.55]">{s.text}</p>
         </li>
       ))}
     </ol>
@@ -160,7 +160,7 @@ export function FaqList({ faq }: { faq: Faq[] }) {
               <Plus size={16} {...iconProps} className="transition-transform duration-200 ease-[var(--ease-out)] group-open:rotate-45 motion-reduce:transition-none" />
             </span>
           </summary>
-          <p className="max-w-3xl pb-6 leading-[1.6] text-muted-foreground">{f.a}</p>
+          <p className="max-w-3xl pb-6 leading-[1.6]">{f.a}</p>
         </details>
       ))}
     </div>
@@ -188,7 +188,7 @@ export function IndexRows({
                 {it.lead}
                 {it.title}
               </span>
-              {it.text && <span className="mt-1 block leading-[1.5] text-muted-foreground">{it.text}</span>}
+              {it.text && <span className="mt-1 block leading-[1.5]">{it.text}</span>}
               {it.meta && <span className="mt-1 block font-mono text-sm tabular-nums text-foreground sm:hidden">{it.meta}</span>}
             </span>
             <span className="flex items-center gap-3 self-center">
@@ -208,7 +208,7 @@ export function PriceBlock({ label = "Cena", price, note, className = "" }: { la
     <div className={`border-t border-line pt-5 ${className}`}>
       <p className="label">{label}</p>
       <p className="mt-2 font-mono text-3xl font-medium tracking-[-0.02em] tabular-nums text-foreground sm:text-4xl">{price}</p>
-      {note && <p className="mt-3 max-w-md leading-[1.55] text-muted-foreground">{note}</p>}
+      {note && <p className="mt-3 max-w-md leading-[1.55]">{note}</p>}
     </div>
   );
 }
@@ -244,7 +244,7 @@ export function ExampleProjects({ titles, note }: { titles: string[]; note?: str
 
   return (
     <div>
-      {note && <p className="mb-10 max-w-2xl text-lg leading-[1.55] text-muted-foreground">{note}</p>}
+      {note && <p className="mb-10 max-w-2xl text-lg leading-[1.55]">{note}</p>}
       {titles.length > 0 && (
         <ul className="grid grid-cols-1 gap-6 md:grid-cols-3" aria-busy={projects === null}>
           {(projects ?? titles.map(() => null)).map((p, i) =>
@@ -253,7 +253,7 @@ export function ExampleProjects({ titles, note }: { titles: string[]; note?: str
                 <Link to={`/project/${p.id}`} className="group flex h-full flex-col border border-line bg-card p-6 transition-colors duration-150 hover:border-foreground">
                   <p className="label">{p.category}</p>
                   <h3 className="mt-4 font-sans text-xl font-semibold text-foreground">{p.title}</h3>
-                  <p className="mt-2 line-clamp-3 flex-1 leading-[1.55] text-muted-foreground">{p.description}</p>
+                  <p className="mt-2 line-clamp-3 flex-1 leading-[1.55]">{p.description}</p>
                   <span className="mt-6 inline-flex items-center gap-1.5 font-medium text-foreground">
                     Detail projektu
                     <ArrowUpRight size={16} {...iconProps} aria-hidden="true" />
@@ -304,7 +304,7 @@ export function ClosingCta({
           <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <h2 id="cta-title" className="t-h2 max-w-2xl">{title}</h2>
-              <p className="mt-5 max-w-xl text-lg leading-[1.55] text-charcoal/80">{text}</p>
+              <p className="mt-5 max-w-xl text-lg leading-[1.55] text-charcoal">{text}</p>
             </div>
             <div className="flex flex-wrap gap-4 lg:col-span-5 lg:justify-end">
               <SplitButton to={to}>{label}</SplitButton>

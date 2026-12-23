@@ -72,11 +72,7 @@ export function Process({ n = "03" }: { n?: string }) {
           scrollTrigger: { trigger: list.current, start: "top 85%", end: "bottom 55%", scrub: 0.6 },
         });
         gsap.utils.toArray<HTMLElement>("[data-step]").forEach((step) => {
-          tl.from(step.querySelector("[data-step-bar]"), { scaleX: 0, duration: 1 }).from(
-            step.querySelector("[data-step-num]"),
-            { color: "var(--subtle-foreground)", duration: 0.2 },
-            "<0.1",
-          );
+          tl.from(step.querySelector("[data-step-bar]"), { scaleX: 0, duration: 1 });
         });
 
         // Content above (projects) loads async and changes the page height; keep trigger positions true.
@@ -103,7 +99,6 @@ export function Process({ n = "03" }: { n?: string }) {
             n={n}
             label={en ? "How we work" : "Jak spolupráce probíhá"}
             title={en ? "From the first call to launch" : "Od prvního hovoru po spuštění"}
-            description={en ? "Four steps. At each one you know what's happening and what comes next." : "Čtyři kroky. V každém víte, co se děje a co vás čeká dál."}
           />
           <div className="mb-8 lg:mb-16">
             <Scene3D variant="process" progressTarget={list} />
@@ -111,18 +106,15 @@ export function Process({ n = "03" }: { n?: string }) {
         </div>
 
         <ol ref={list} className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
-          {(en ? stepsEn : steps).map((step, index) => (
+          {(en ? stepsEn : steps).map((step) => (
             <li key={step.title} data-step className="relative border-t border-border pt-6 pb-8 sm:pr-4">
               <span
                 data-step-bar
                 aria-hidden="true"
                 className="absolute -top-px left-0 h-[3px] w-full origin-left bg-lead"
               />
-              <span data-step-num className="font-mono text-sm tabular-nums text-accent-text">
-                [{String(index + 1).padStart(2, "0")}]
-              </span>
-              <h3 className="t-h3 mt-5 text-foreground">{step.title}</h3>
-              <p className="mt-3 leading-[1.5] text-muted-foreground">{step.description}</p>
+              <h3 className="t-h3 text-foreground">{step.title}</h3>
+              <p className="mt-3 leading-[1.5]">{step.description}</p>
             </li>
           ))}
         </ol>

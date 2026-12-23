@@ -253,7 +253,7 @@ export function ContactBrief({ lang, idPrefix = "brief", headingLevel = 2 }: { l
         <FormStyles />
         <h2 ref={doneRef} tabIndex={-1} className="t-h2 max-w-[22ch] no-ring">{t.doneTitle}</h2>
         {sent.slot && <p className="mt-4 max-w-[52ch] text-[17px] first-letter:uppercase">{t.doneCall(slotLabel(sent.slot, lang), sent.phone)}</p>}
-        {sent.email && <p className="mt-2 text-[17px] text-muted-foreground">{t.doneMail(sent.email)}</p>}
+        {sent.email && <p className="mt-2 text-[17px]">{t.doneMail(sent.email)}</p>}
         <div className="mt-8">
           <TicksButton onClick={() => setStatus("idle")}>{t.another}</TicksButton>
         </div>
@@ -311,7 +311,7 @@ export function ContactBrief({ lang, idPrefix = "brief", headingLevel = 2 }: { l
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <H id={`${idPrefix}-call`} className="t-h3">{t.callTitle}</H>
-            <p className="mt-2 max-w-[48ch] text-[17px] text-muted-foreground">{t.callText}</p>
+            <p className="mt-2 max-w-[48ch] text-[17px]">{t.callText}</p>
           </div>
           <button
             type="button"
@@ -372,7 +372,7 @@ export function ContactBrief({ lang, idPrefix = "brief", headingLevel = 2 }: { l
       )}
 
       <div className="mt-10 flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-muted-foreground">{t.note}</p>
+        <p className="text-sm">{t.note}</p>
         <SplitButton type="submit" disabled={status === "sending"}>
           {status === "sending" ? t.sending : slot ? t.sendCall : t.send}
         </SplitButton>

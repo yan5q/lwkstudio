@@ -163,7 +163,7 @@ export function SlotPicker({
             {t.retry}
           </button>
         </p>
-        <p className="mt-1 text-muted-foreground">{t.orCall}</p>
+        <p className="mt-1">{t.orCall}</p>
         <DirectContacts />
       </Notice>
     );
@@ -184,7 +184,7 @@ export function SlotPicker({
     return (
       <Notice tone="info">
         <p>{t.none}</p>
-        <p className="mt-1 text-muted-foreground">{t.orCall}</p>
+        <p className="mt-1">{t.orCall}</p>
         <DirectContacts />
       </Notice>
     );
@@ -211,7 +211,7 @@ export function SlotPicker({
             const showMonth = wi === 0 || weeks[wi - 1][0].getUTCMonth() !== week[0].getUTCMonth();
             return (
               <div key={isoOf(week[0])}>
-                {showMonth && <p className="mb-1 mt-3 text-sm font-medium text-muted-foreground first-letter:uppercase">{f.month.format(week[0])}</p>}
+                {showMonth && <p className="mb-1 mt-3 text-sm font-medium first-letter:uppercase">{f.month.format(week[0])}</p>}
                 <div className="grid grid-cols-7 gap-1">
                   {week.map((d) => {
                     const iso = isoOf(d);
@@ -243,7 +243,7 @@ export function SlotPicker({
             );
           })}
         </div>
-        <p className="mt-3 text-sm text-muted-foreground">{t.tz}</p>
+        <p className="mt-3 text-sm">{t.tz}</p>
       </div>
 
       <div>
@@ -252,7 +252,7 @@ export function SlotPicker({
           {date && <span className="ml-2 normal-case text-foreground">· {f.long.format(new Date(`${date}T11:00:00Z`))}</span>}
         </H>
         {!date ? (
-          <p className="border border-dashed border-line px-4 py-6 text-[15px] text-muted-foreground">
+          <p className="border border-dashed border-line px-4 py-6 text-[15px]">
             {lang === "en" ? "Pick a day first. Days with a dot have free times." : "Nejdřív vyberte den. Dny s tečkou mají volné časy."}
           </p>
         ) : (
@@ -260,7 +260,7 @@ export function SlotPicker({
             {groups.map(([label, list]) =>
               list.length ? (
                 <div key={label}>
-                  <p className="mb-2 text-sm text-muted-foreground">{label}</p>
+                  <p className="mb-2 text-sm">{label}</p>
                   <div className="grid grid-cols-3 gap-1 sm:grid-cols-4">
                     {list.map((s) => (
                       <button

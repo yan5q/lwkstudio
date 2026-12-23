@@ -139,7 +139,7 @@ export function ProjectsPage() {
       <main className="min-h-screen" role="main" aria-busy={state === "loading"}>
         <header className={`${container} pt-36 pb-10 lg:pt-44 lg:pb-14`}>
           <h1 className="t-h1 max-w-[16ch] text-foreground">{t.title}</h1>
-          <p className="t-body t-body-lg mt-6 max-w-[56ch] text-muted-foreground">{t.lead}</p>
+          <p className="t-body t-body-lg mt-6 max-w-[56ch]">{t.lead}</p>
 
           {/* the sentence filter */}
           <div className="mt-10 flex flex-col gap-4 border border-line bg-card px-5 py-5 sm:px-8 sm:py-7 lg:mt-14 lg:flex-row lg:items-end lg:justify-between">
@@ -202,7 +202,7 @@ function Quiet({ title, text, action }: { title: string; text: string; action?: 
     <div className={`${container} pb-24 lg:pb-[104px]`}>
       <div className="border-t border-line pt-10">
         <p className="t-h3 text-foreground">{title}</p>
-        <p className="mt-3 max-w-[52ch] text-muted-foreground">{text}</p>
+        <p className="mt-3 max-w-[52ch]">{text}</p>
         {action && <div className="mt-6">{action}</div>}
       </div>
     </div>

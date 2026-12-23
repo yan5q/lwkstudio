@@ -155,7 +155,8 @@ export function Navbar() {
                 <NavLink to={item.href} aria-current={current ? "page" : undefined} className="nav-cell">
                   {item.tile && <NavTile accent={item.tile.accent} icon={item.tile.icon} />}
                   {item.name}
-                  {!current && <span className="nav-arrow inline-flex"><Icon icon={ArrowUpRight01Icon} size={13} /></span>}
+                  {/* always rendered so every cell keeps its width when it becomes the current page */}
+                  <span className="nav-arrow inline-flex"><Icon icon={ArrowUpRight01Icon} size={13} /></span>
                 </NavLink>
               </li>
             );

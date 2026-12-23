@@ -67,7 +67,7 @@ function ToolCard({
         <Tile accent={accent} icon={icon} size={28} />
         <h3 className="text-[19px] font-medium leading-tight font-sans">{title}</h3>
       </div>
-      <p className="mt-3 text-[16px] leading-[1.5] text-muted-foreground">{text}</p>
+      <p className="mt-3 text-[16px] leading-[1.5]">{text}</p>
       {children}
       {to ? <Link to={to} className={linkClass}>{inner}</Link> : <a href={href} className={linkClass}>{inner}</a>}
     </article>
@@ -116,7 +116,7 @@ export function ContactTools({ lang, briefAnchor = "#brief" }: { lang: Lang; bri
         <ToolCard num="03" accent="cobalt" icon="globe" title={t.zone.title} text={t.zone.text} cta={t.zone.cta + t.czech} to="/klient" />
         <ToolCard num="04" accent="pool" icon="arrow" title={t.brief.title} text={t.brief.text} cta={t.brief.cta} href={briefAnchor} />
       </div>
-      <p className="mt-4 text-sm text-muted-foreground">{t.note}</p>
+      <p className="mt-4 text-sm">{t.note}</p>
     </div>
   );
 }

@@ -35,7 +35,7 @@ export function WorkCard({ work, index }: { work: Work; index?: number }) {
             {work.name}
           </Link>
         </h3>
-        <p className="mt-3 line-clamp-3 text-muted-foreground">{work.summary}</p>
+        <p className="mt-3 line-clamp-3">{work.summary}</p>
         <div className="mt-auto pt-6">
           <OwnerBadge owner={work.owner} size={22} className="text-[15px]" />
         </div>

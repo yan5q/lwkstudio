@@ -74,7 +74,7 @@ function NumberField({ id, label, hint, value, onChange, min, max, step, suffix 
         style={{ "--fill": `${((Math.min(value, max) - min) / (max - min)) * 100}%` } as React.CSSProperties}
         onChange={(e) => set(Number(e.target.value))}
       />
-      {hint && <p id={`${id}-hint`} className="mt-1 text-[15px] text-muted-foreground">{hint}</p>}
+      {hint && <p id={`${id}-hint`} className="mt-1 text-[15px]">{hint}</p>}
     </div>
   );
 }
@@ -127,7 +127,7 @@ export function LostLeadsPage() {
               <h1 id="page-title" data-reveal-title className="t-h1 max-w-[14ch] text-foreground">
                 Kolik <Rebus fill="tomato" icon="arrow" /> vás stojí starý web?
               </h1>
-              <p data-reveal className="t-body t-body-lg mt-6 max-w-lg text-muted-foreground">
+              <p data-reveal className="t-body t-body-lg mt-6 max-w-lg">
                 Zadejte pár čísel ze svého webu a zaškrtněte, co ho trápí. Spočítáme, kolik poptávek a peněz vám odhadem utíká.
               </p>
               <div data-reveal>
@@ -176,14 +176,14 @@ export function LostLeadsPage() {
                         </span>
                         <span>
                           <span className="block font-medium text-foreground">{p.label}</span>
-                          <span className="block text-[15px] text-muted-foreground">{p.hint}</span>
+                          <span className="block text-[15px]">{p.hint}</span>
                         </span>
                       </label>
                     );
                   })}
                 </div>
               </fieldset>
-              <p className="text-[15px] text-muted-foreground">
+              <p className="text-[15px]">
                 Nevíte, co web trápí?{" "}
                 <Link to="/audit-webu" className="text-foreground underline underline-offset-4">Nechte si ho zdarma změřit</Link>.
               </p>
@@ -191,13 +191,13 @@ export function LostLeadsPage() {
 
             <section ref={resultRef} id="vysledek" aria-live="polite" aria-label="Výsledek" className="scroll-mt-28 lg:col-span-6 lg:col-start-1 lg:row-start-2">
               {tooFew ? (
-                <p className="border border-line bg-card px-5 py-4 text-muted-foreground">
+                <p className="border border-line bg-card px-5 py-4">
                   Poptávek je víc než návštěvníků. Zkontrolujte prosím čísla.
                 </p>
               ) : nothing ? (
                 <div className="border-t border-foreground pt-6">
                   <p className="t-h3 text-foreground">Vypadá to, že moc neztrácíte.</p>
-                  <p className="mt-3 max-w-lg text-muted-foreground">
+                  <p className="mt-3 max-w-lg">
                     {problems.length
                       ? "S tak malým počtem poptávek je odhad blízko nule. Víc řekne audit webu."
                       : "Když web nic netrápí, nový nepotřebujete. Jestli si nejste jistí, ověřte to bezplatným auditem."}
@@ -223,7 +223,7 @@ export function LostLeadsPage() {
                       <dd className="mt-2 font-mono text-2xl font-medium tabular-nums text-foreground">{pct(est.conversion)}</dd>
                     </div>
                   </dl>
-                  <p className="mt-6 max-w-lg text-muted-foreground">
+                  <p className="mt-6 max-w-lg">
                     Pro srovnání: nový prezentační web stojí od <span className="font-mono tabular-nums text-foreground">8&nbsp;000&nbsp;Kč</span> a cenu znáte předem.
                   </p>
                   <div className="mt-8 flex flex-wrap gap-4">
@@ -238,7 +238,7 @@ export function LostLeadsPage() {
                   Jak to počítáme
                   <span aria-hidden="true" className="font-mono text-muted-foreground transition-transform duration-200 group-open:rotate-45">+</span>
                 </summary>
-                <div className="mt-3 space-y-3 text-[15px] leading-[1.6] text-muted-foreground">
+                <div className="mt-3 space-y-3 text-[15px] leading-[1.6]">
                   <p>
                     Je to odhad, ne slib. Vychází z vašich čísel: dnes vám poptá <span className="font-mono tabular-nums">{pct(est.conversion)}</span> návštěvníků.
                     Ke každému zaškrtnutému problému počítáme, o kolik víc lidí by se ozvalo, kdyby byl vyřešený:

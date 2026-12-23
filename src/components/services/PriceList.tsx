@@ -124,7 +124,7 @@ export function PriceList({ en = false }: { en?: boolean }) {
                 o.title
               )}
             </h3>
-            <p className="mt-3 max-w-sm leading-[1.55] text-muted-foreground">{o.description}</p>
+            <p className="mt-3 max-w-sm leading-[1.55]">{o.description}</p>
           </div>
 
           <ul className="grid grid-cols-1 content-start gap-x-6 gap-y-3 sm:grid-cols-2 lg:col-span-5 lg:pt-12" aria-label={`${en ? "What’s included" : "Co obsahuje"}: ${o.title}`}>

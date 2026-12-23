@@ -184,7 +184,7 @@ export function ProjectGallery({
         <Heading className="mt-4 text-balance font-display text-2xl font-semibold leading-[1.15] tracking-[-0.025em] text-foreground">
           {p.title}
         </Heading>
-        <p className="mt-3 line-clamp-4 text-pretty leading-[1.5] text-muted-foreground sm:line-clamp-none">{p.description}</p>
+        <p className="mt-3 line-clamp-4 text-pretty leading-[1.5] sm:line-clamp-none">{p.description}</p>
         {p.technologies.length > 0 && (
           <p className="label mt-4" aria-label={en ? "Technologies used" : "Použité technologie"}>
             {p.technologies.join(" · ")}

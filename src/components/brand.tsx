@@ -191,7 +191,7 @@ function Action({
 export function SplitButton({ children, className = "", ...rest }: LinkLike & { children: ReactNode; className?: string }) {
   return (
     <Action {...rest} className={`btn-split ${className}`}>
-      <span className="btn-split-label">{children}</span>
+      <span className="btn-split-label"><span className="btn-text">{children}</span></span>
       <span className="btn-split-tile" aria-hidden="true">
         <ArrowUpRight size={18} {...iconProps} className="btn-split-arrow" />
       </span>
@@ -203,7 +203,7 @@ export function SplitButton({ children, className = "", ...rest }: LinkLike & { 
 export function TicksButton({ children, className = "", ...rest }: LinkLike & { children: ReactNode; className?: string }) {
   return (
     <Action {...rest} className={`btn-ticks ${className}`}>
-      {children}
+      <span className="btn-text">{children}</span>
     </Action>
   );
 }

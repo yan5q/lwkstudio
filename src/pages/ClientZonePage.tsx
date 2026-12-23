@@ -70,7 +70,7 @@ function LoginForm({ notice }: { notice?: string }) {
     <div className="grid gap-12 lg:grid-cols-12 lg:gap-6">
       <div className="lg:col-span-6">
         <h1 className="t-h1">Váš projekt na jednom místě.</h1>
-        <p className="t-body mt-6 max-w-[46ch] text-muted-foreground">
+        <p className="t-body mt-6 max-w-[46ch]">
           Stav projektu, co je na řadě, faktury a podklady. Bez hesla: pošleme vám odkaz na e-mail.
         </p>
       </div>
@@ -83,7 +83,7 @@ function LoginForm({ notice }: { notice?: string }) {
         {state === "sent" ? (
           <div className="enter border border-line bg-card p-6 sm:p-10" role="status">
             <h2 className="t-h3">Zkontrolujte e-mail.</h2>
-            <p className="mt-3 text-[17px] text-muted-foreground">
+            <p className="mt-3 text-[17px]">
               Pokud je <span className="font-medium text-foreground break-all">{email}</span> u nás vedený jako klient, právě vám přišel
               odkaz pro přihlášení. Platí 30 minut. Nic nepřišlo? Mrkněte do spamu, nebo napište na{" "}
               <a href={`mailto:${helpEmail}`} className="text-foreground underline underline-offset-4">{helpEmail}</a>.
@@ -107,7 +107,7 @@ function LoginForm({ notice }: { notice?: string }) {
                 {state === "sending" ? "Posíláme odkaz" : "Poslat přihlašovací odkaz"}
               </SplitButton>
             </div>
-            <p className="mt-8 border-t border-line pt-6 text-[15px] text-muted-foreground">
+            <p className="mt-8 border-t border-line pt-6 text-[15px]">
               Ještě spolu nespolupracujeme?{" "}
               <Link to="/poptavka" className="text-foreground underline underline-offset-4">Začněte poptávkou</Link>
               {" "}nebo <Link to="/contact" className="text-foreground underline underline-offset-4">nám napište</Link>.
@@ -139,7 +139,7 @@ function StageTrack({ stage }: { stage: ClientProject["stage"] }) {
           );
         })}
       </ol>
-      {stage === "paused" && <p className="mt-3 text-sm text-muted-foreground">Projekt je teď pozastavený.</p>}
+      {stage === "paused" && <p className="mt-3 text-sm">Projekt je teď pozastavený.</p>}
     </div>
   );
 }
@@ -152,7 +152,7 @@ const toneClass: Record<ReturnType<typeof invoiceState>["tone"], string> = {
 };
 
 function Invoices({ invoices, onDownload }: { invoices: Invoice[]; onDownload: (id: string, name: string) => void }) {
-  if (!invoices.length) return <p className="border border-dashed border-line px-4 py-5 text-[15px] text-muted-foreground">Zatím žádné faktury.</p>;
+  if (!invoices.length) return <p className="border border-dashed border-line px-4 py-5 text-[15px]">Zatím žádné faktury.</p>;
   const open = invoices.filter((i) => invoiceState(i).tone === "warn" || invoiceState(i).tone === "late");
   const due = open.reduce((s, i) => s + i.amountHal, 0);
   return (
@@ -251,7 +251,7 @@ function Files({
                 </div>
               </div>
               {f.uploadedBy === "client" && (
-                <button type="button" onClick={() => onDelete(f)} className="press inline-flex h-11 w-11 shrink-0 items-center justify-center text-muted-foreground duration-150 hover:text-accent-text" aria-label={`Smazat ${f.name}`}>
+                <button type="button" onClick={() => onDelete(f)} className="press inline-flex h-11 w-11 shrink-0 items-center justify-center duration-150 hover:text-accent-text" aria-label={`Smazat ${f.name}`}>
                   <Trash2 size={16} {...iconProps} aria-hidden />
                 </button>
               )}
@@ -259,13 +259,13 @@ function Files({
           ))}
         </ul>
       ) : (
-        <p className="border border-dashed border-line px-4 py-5 text-[15px] text-muted-foreground">Zatím tu nic není. Pošlete nám texty, loga nebo fotky.</p>
+        <p className="border border-dashed border-line px-4 py-5 text-[15px]">Zatím tu nic není. Pošlete nám texty, loga nebo fotky.</p>
       )}
       <input ref={input} type="file" multiple className="sr-only" id={`up-${project.id}`} onChange={(e) => upload(e.target.files)} />
       <label htmlFor={`up-${project.id}`} className={`${quietButton} mt-4 cursor-pointer has-[:focus-visible]:outline-2 ${busy ? "pointer-events-none opacity-50" : ""}`}>
         <Upload size={16} {...iconProps} aria-hidden /> {busy ? "Nahráváme" : "Nahrát podklady"}
       </label>
-      <p className="mt-2 text-sm text-muted-foreground">Texty, loga, fotky. Do 10 MB na soubor.</p>
+      <p className="mt-2 text-sm">Texty, loga, fotky. Do 10 MB na soubor.</p>
       {error && <p className="mt-2 text-sm text-accent-text" role="alert">{error}</p>}
     </>
   );
@@ -307,7 +307,7 @@ function ProjectCard({ project, reload }: { project: ClientProject; reload: () =
         </div>
       )}
 
-      {project.summary && <p className="mt-6 max-w-[64ch] whitespace-pre-line text-[17px] text-muted-foreground">{project.summary}</p>}
+      {project.summary && <p className="mt-6 max-w-[64ch] whitespace-pre-line text-[17px]">{project.summary}</p>}
 
       <div className="mt-10 grid gap-10 border-t border-line pt-8 lg:grid-cols-3">
         <section aria-labelledby={`ms-${project.id}`}>
@@ -330,7 +330,7 @@ function ProjectCard({ project, reload }: { project: ClientProject; reload: () =
               ))}
             </ol>
           ) : (
-            <p className="border border-dashed border-line px-4 py-5 text-[15px] text-muted-foreground">Plán doplníme brzy.</p>
+            <p className="border border-dashed border-line px-4 py-5 text-[15px]">Plán doplníme brzy.</p>
           )}
         </section>
         <section aria-labelledby={`inv-${project.id}`}>
@@ -364,7 +364,7 @@ function Dashboard({ me, reload, logout }: { me: Me; reload: () => void; logout:
         ) : (
           <div className="border border-dashed border-line bg-card p-6 sm:p-10">
             <p className="t-h3">Projekt pro vás právě zakládáme.</p>
-            <p className="mt-3 text-[17px] text-muted-foreground">Jakmile ho připravíme, uvidíte tu jeho stav, plán a faktury.</p>
+            <p className="mt-3 text-[17px]">Jakmile ho připravíme, uvidíte tu jeho stav, plán a faktury.</p>
           </div>
         )}
       </div>

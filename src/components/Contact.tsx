@@ -60,7 +60,7 @@ export function Contact({ asPage = false }: { asPage?: boolean }) {
               {t.title[0].split(" ").slice(0, -1).join(" ")}{" "}
               <span className="whitespace-nowrap">{t.title[0].split(" ").at(-1)}<Rebus fill="tomato" icon="arrow" /></span> {t.title[1]}
             </H>
-            <p className="t-body t-body-lg mt-6 max-w-[56ch] text-muted-foreground">{t.lead}</p>
+            <p className="t-body t-body-lg mt-6 max-w-[56ch]">{t.lead}</p>
           </div>
           <div className="hidden lg:col-span-4 lg:block">
             <Scene3D variant="contact" start="top 95%" end="center 45%" className="h-64 lg:h-72" />
@@ -77,7 +77,7 @@ export function Contact({ asPage = false }: { asPage?: boolean }) {
               <dd className="flex min-h-11 items-center gap-3 text-[17px]">
                 {company.emailIsPlaceholder ? (
                   <>
-                    <span className="text-muted-foreground">{company.email}</span>
+                    <span>{company.email}</span>
                     <span className="label border border-dashed border-line px-2 py-0.5">{t.soon}</span>
                   </>
                 ) : (

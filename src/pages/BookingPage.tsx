@@ -121,7 +121,7 @@ export function BookingPage() {
             {/* Intro */}
             <div className="lg:sticky lg:top-32 lg:col-span-5 lg:self-start lg:pr-10">
               <h1 className="t-h1">Zavolejme si na 15&nbsp;minut.</h1>
-              <p className="t-body mt-6 max-w-[44ch] text-muted-foreground">
+              <p className="t-body mt-6 max-w-[44ch]">
                 Řeknete nám, co potřebujete. My vám řekneme, jak bychom to postavili, za kolik a za jak dlouho.
                 Zdarma a bez závazků.
               </p>
@@ -146,7 +146,7 @@ export function BookingPage() {
                 <div className="enter border border-line bg-card p-6 sm:p-10" role="status">
                   <h2 ref={doneRef} tabIndex={-1} className="t-h2 no-ring">Díky, hovor máme zapsaný.</h2>
                   <p className="mt-4 font-mono text-[15px] uppercase tabular">{booked}</p>
-                  <p className="mt-4 max-w-[52ch] text-[17px] text-muted-foreground">
+                  <p className="mt-4 max-w-[52ch] text-[17px]">
                     {channel === "meet"
                       ? "Odkaz na videohovor vám pošleme e-mailem před hovorem."
                       : `Zavoláme vám na ${v.phone}.`}{" "}
@@ -226,7 +226,7 @@ export function BookingPage() {
                         )}
 
                         <div className="mt-10 flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
-                          <p className="text-sm text-muted-foreground">15 minut, zdarma a nezávazně.</p>
+                          <p className="text-sm">15 minut, zdarma a nezávazně.</p>
                           <SplitButton type="submit" disabled={status === "sending"}>
                             {status === "sending"
                               ? "Rezervujeme"

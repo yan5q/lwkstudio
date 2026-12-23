@@ -36,7 +36,7 @@ function Choice({ option, selected, onSelect, name, extra }: {
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-[17px] font-medium text-foreground">{option.label}</span>
-        {option.hint && <span className="mt-0.5 block text-[15px] text-muted-foreground">{option.hint}</span>}
+        {option.hint && <span className="mt-0.5 block text-[15px]">{option.hint}</span>}
       </span>
       {extra && <span className="shrink-0 pt-1 font-mono text-xs tabular text-muted-foreground">{extra}</span>}
     </label>
@@ -176,7 +176,7 @@ export function InquiryPage() {
         <div className={`${container} pt-36 pb-16 lg:pt-44 lg:pb-[104px]`}>
           <div className="max-w-3xl">
             <h1 className="t-h1">Spočítejte si orientační cenu.</h1>
-            <p className="t-body mt-6 max-w-[52ch] text-muted-foreground">
+            <p className="t-body mt-6 max-w-[52ch]">
               Pět krátkých otázek. Cenu vidíte hned, přesnou nabídku vám pošleme do 24 hodin.
             </p>
           </div>
@@ -212,7 +212,7 @@ export function InquiryPage() {
                     <h2 ref={stepHeading} tabIndex={-1} className="t-h2 no-ring">
                       Díky, ozveme se do 24&nbsp;hodin.
                     </h2>
-                    <p className="mt-4 max-w-[52ch] text-[17px] text-muted-foreground">
+                    <p className="mt-4 max-w-[52ch] text-[17px]">
                       Shrnutí vám přijde e-mailem. Chcete to probrat rovnou? Zarezervujte si krátký hovor.
                     </p>
                     <div className="mt-8">
@@ -241,7 +241,7 @@ export function InquiryPage() {
                             >
                               <Tile accent={KIND_ACCENT[k.id]} size={28} />
                               <span className="mt-4 text-[19px] font-medium leading-tight text-foreground">{k.label}</span>
-                              <span className="mt-1 text-[15px] text-muted-foreground">{k.description}</span>
+                              <span className="mt-1 text-[15px]">{k.description}</span>
                               <span className="mt-auto pt-4 font-mono text-[13px] uppercase tabular text-accent-text">od {formatKc(k.base)}</span>
                             </button>
                           ))}
@@ -265,7 +265,7 @@ export function InquiryPage() {
                         <h2 ref={stepHeading} tabIndex={-1} className={headingClass}>
                           Co má {kind.id === "eshop" ? "e-shop" : kind.id === "app" ? "aplikace" : kind.id === "system" ? "aplikace" : "web"} umět navíc?
                         </h2>
-                        <p className="mt-2 text-[15px] text-muted-foreground">
+                        <p className="mt-2 text-[15px]">
                           Vyberte, co se hodí. Responzivní zobrazení, základní SEO a kontaktní formulář jsou v ceně vždy.
                         </p>
                         <div className="mt-6 grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
@@ -292,7 +292,7 @@ export function InquiryPage() {
                                 </span>
                                 <span className="min-w-0 flex-1">
                                   <span className="block text-[16px] font-medium text-foreground">{f.label}</span>
-                                  {f.hint && <span className="mt-0.5 block text-sm text-muted-foreground">{f.hint}</span>}
+                                  {f.hint && <span className="mt-0.5 block text-sm">{f.hint}</span>}
                                 </span>
                                 <span className="shrink-0 pt-1 font-mono text-xs tabular text-muted-foreground">{plus(f.price)}</span>
                               </button>
@@ -371,7 +371,7 @@ export function InquiryPage() {
                       ) : <span />}
                       {step === 0 ? null : (
                         <div className="flex flex-wrap items-center justify-end gap-4">
-                          {!canNext && missing && <p className="text-sm text-muted-foreground" aria-live="polite">{missing}</p>}
+                          {!canNext && missing && <p className="text-sm" aria-live="polite">{missing}</p>}
                           <SplitButton type="submit" disabled={!canNext || status === "sending"}>
                             {step < 4
                               ? step === 2 && !answers.features.length ? "Stačí základ" : "Pokračovat"
@@ -413,7 +413,7 @@ export function InquiryPage() {
                     ))}
                   </dl>
                 )}
-                <p className="mt-6 text-sm leading-[1.5] text-muted-foreground">
+                <p className="mt-6 text-sm leading-[1.5]">
                   Cena slouží pro představu a není závazná. Přesnou nabídku připravíme po krátkém hovoru,
                   až budeme vědět, co přesně potřebujete.
                 </p>
@@ -421,7 +421,7 @@ export function InquiryPage() {
               <div className="mt-4">
                 <IndexLink n={1} to="/rezervace">Raději si zavoláme? Rezervujte si 15 minut</IndexLink>
               </div>
-              <p className="mt-1 text-sm text-muted-foreground">
+              <p className="mt-1 text-sm">
                 Nebo napište přes <Link to="/contact#brief" className="underline underline-offset-4 hover:text-foreground">kontaktní formulář</Link>.
               </p>
             </aside>

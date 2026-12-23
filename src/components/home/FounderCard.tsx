@@ -12,16 +12,15 @@ const copy = {
 };
 
 /**
- * One founder, square card, 1px lines, monogram avatar in the person's accent (no portraits).
- * `full` adds the bio, facts and contacts (Studio page); the compact one is for the home block.
+ * One founder on the Studio page: bio, facts and contacts. The home page shows FounderPortrait.
  */
-export function FounderCard({ person, lang, full = false }: { person: Person; lang: Lang; full?: boolean }) {
+export function FounderCard({ person, lang }: { person: Person; lang: Lang }) {
   const t = copy[lang];
   const story = founderStory[person.id];
   return (
     <article className="flex h-full flex-col border border-border bg-card">
       <div className="flex items-start gap-5 p-6 sm:p-8">
-        <MonogramTile size={full ? 72 : 56} tone={person.accent} />
+        <MonogramTile size={72} tone={person.accent} />
         <div className="min-w-0">
           <h3 className="t-h3 text-foreground">{person.name}</h3>
           <p className="label mt-2">{person.role[lang]}</p>
@@ -31,16 +30,12 @@ export function FounderCard({ person, lang, full = false }: { person: Person; la
       <div className="flex flex-1 flex-col border-t border-border p-6 sm:p-8">
         <p className="text-[1.0625rem] leading-[1.5] text-foreground">{person.focus[lang]}</p>
 
-        {full && (
-          <>
-            <p className="mt-5 leading-[1.6] text-muted-foreground">{story.bio[lang]}</p>
+        <p className="mt-5 leading-[1.6]">{story.bio[lang]}</p>
             <ul className="mt-6 flex flex-wrap gap-2" aria-label={t.focus}>
               {story.facts[lang].map((f) => (
                 <li key={f}><Tag accent="line">{f}</Tag></li>
               ))}
             </ul>
-          </>
-        )}
 
         <div className="mt-auto pt-8">
           <a
@@ -55,14 +50,13 @@ export function FounderCard({ person, lang, full = false }: { person: Person; la
             <ArrowUpRight size={14} {...iconProps} className="idx-arrow" aria-hidden="true" />
           </a>
 
-          {full && (
-            <dl className="mt-6 grid grid-cols-1 border-t border-border text-[0.9375rem]">
+          <dl className="mt-6 grid grid-cols-1 border-t border-border text-[0.9375rem]">
               <Row label={t.email}>
                 <a href={`mailto:${person.email}`} className="underline-offset-4 hover:underline">{person.email}</a>
               </Row>
               <Row label={t.phone}>
                 {person.phoneIsPlaceholder || !person.phoneHref ? (
-                  <span className="inline-flex flex-wrap items-center gap-2 text-muted-foreground">
+                  <span className="inline-flex flex-wrap items-center gap-2">
                     <span className="tabular">{person.phone}</span>
                     <Tag accent="line">{t.soon}</Tag>
                   </span>
@@ -79,7 +73,6 @@ export function FounderCard({ person, lang, full = false }: { person: Person; la
                 </Row>
               ))}
             </dl>
-          )}
         </div>
       </div>
     </article>

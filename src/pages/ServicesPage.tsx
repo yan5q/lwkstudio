@@ -50,7 +50,7 @@ export function ServicesPage() {
             <h2 id="prices" className="sr-only">{en ? "Services and pricing" : "Služby a ceny"}</h2>
             <PriceList en={en} />
             {en && (
-              <p className="mt-10 max-w-2xl text-lg leading-[1.55] text-muted-foreground">
+              <p className="mt-10 max-w-2xl text-lg leading-[1.55]">
                 Changes to an existing site, fixes and maintenance: <span className="font-mono tabular-nums text-foreground">{usd(enPricing.hourly)}</span> an
                 hour. Bigger projects always get a fixed quote first, so you know the full cost up front.
               </p>

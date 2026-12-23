@@ -135,5 +135,5 @@ function block(b: Block, i: number): ReactNode {
 
 export function Markdown({ source, className = "" }: { source: string; className?: string }) {
   const tree = useMemo(() => parseMarkdown(source), [source]);
-  return <div className={`text-[1.1875rem] leading-[1.6] text-foreground/90 [&>*:first-child]:mt-0 ${className}`}>{tree.map(block)}</div>;
+  return <div className={`text-[1.1875rem] leading-[1.6] text-foreground [&>*:first-child]:mt-0 ${className}`}>{tree.map(block)}</div>;
 }

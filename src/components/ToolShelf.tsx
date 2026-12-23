@@ -1,21 +1,22 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import {
-  ArrowUpRight, CalendarClock, ClipboardList, FolderLock, LayoutTemplate, Search, ShieldCheck, TrendingDown,
-  type LucideIcon,
-} from "lucide-react";
-import { tools, type ToolId } from "@/data/tools";
+  ArrowUpRight01Icon, Calendar03Icon, ClipboardIcon, Coins01Icon, Cursor02Icon, Folder01Icon, Search01Icon, Shield01Icon,
+} from "@hugeicons/core-free-icons";
+import { tools, type Tool, type ToolId } from "@/data/tools";
 import type { ShelfHandle } from "./three/toolShelf";
-import { iconProps } from "./brand";
+import type { Accent } from "@/data/site";
 
-const icons: Record<ToolId, LucideIcon> = {
-  poptavka: ClipboardList,
-  rezervace: CalendarClock,
-  audit: Search,
-  kalkulacka: TrendingDown,
-  ukazky: LayoutTemplate,
-  klient: FolderLock,
-  pece: ShieldCheck,
+/** Colour tile per tool, the same pairing of colour and icon as in the navbar. */
+const tiles: Record<ToolId, { accent: Accent; icon: IconSvgElement }> = {
+  poptavka: { accent: "tomato", icon: ClipboardIcon },
+  rezervace: { accent: "tomato", icon: Calendar03Icon },
+  audit: { accent: "pool", icon: Search01Icon },
+  kalkulacka: { accent: "apricot", icon: Coins01Icon },
+  ukazky: { accent: "cobalt", icon: Cursor02Icon },
+  klient: { accent: "bubblegum", icon: Folder01Icon },
+  pece: { accent: "butter", icon: Shield01Icon },
 };
 
 function hasWebGL() {
@@ -27,24 +28,24 @@ function hasWebGL() {
   }
 }
 
-type Item = ToolId | { id: ToolId; to: string };
+/** A tool by id, or with some of its link and copy replaced (another target, English). */
+type Item = ToolId | ({ id: ToolId } & Partial<Tool>);
 
 interface Props {
   items: Item[];
-  /** grid: cards with the object on top (a sideways row on phones); list: compact rows */
-  layout?: "grid" | "list";
   label: string;
   className?: string;
 }
 
 /**
- * Tools and side pages as clickable cards, each with a small 3D object that reacts on
- * hover or focus. The cards are plain links; one canvas over the row draws all objects
+ * Tools and side pages as one strip in the navbar's language: cells split by hairlines, a
+ * colour tile next to each name, an arrow on hover. Each cell has a small 3D object that
+ * reacts on hover or focus. The cells are plain links; one canvas over the row draws all objects
  * (three.js loads only when the row comes near the viewport). Without WebGL, or before
  * it loads, each slot shows a line icon instead.
  */
-export function ToolShelf({ items, layout = "grid", label, className = "" }: Props) {
-  const list = items.map((it) => (typeof it === "string" ? tools[it] : { ...tools[it.id], to: it.to }));
+export function ToolShelf({ items, label, className = "" }: Props) {
+  const list = items.map((it) => (typeof it === "string" ? tools[it] : { ...tools[it.id], ...it }));
   const ids = list.map((t) => t.id).join(",");
   const wrap = useRef<HTMLDivElement>(null);
   const row = useRef<HTMLUListElement>(null);
@@ -120,56 +121,33 @@ export function ToolShelf({ items, layout = "grid", label, className = "" }: Pro
 
   const hover = (i: number) => () => handle.current?.setHover(i);
   const leave = () => handle.current?.setHover(-1);
-  const grid = layout === "grid";
-
-  // phones: a sideways row that bleeds to the screen edge; from sm up: a grid
-  const cols = list.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3";
-  const rowClass = grid
-    ? `flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-1 scroll-px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 ${cols}`
-    : "border-t border-line";
 
   return (
-    <div ref={wrap} className={`relative ${grid ? "-mx-(--gutter) sm:mx-0" : ""} ${className}`}>
-      <ul ref={row} className={rowClass} aria-label={label}>
+    <div ref={wrap} className={`relative -mx-(--gutter) sm:mx-0 ${className}`}>
+      {/* phones: a sideways row that bleeds to the screen edge; from sm up: a grid */}
+      <ul ref={row} className="shelf" aria-label={label}>
         {list.map((t, i) => {
-          const Icon = icons[t.id];
-          const slot = (cls: string) => (
-            <div ref={(el) => { slots.current[i] = el; }} aria-hidden="true" className={`relative flex items-center justify-center ${cls}`}>
-              <Icon
-                size={grid ? 28 : 22}
-                {...iconProps}
-                className={`text-muted-foreground transition-opacity duration-500 ${ready ? "opacity-0" : "opacity-100"}`}
-              />
-            </div>
-          );
+          const { accent, icon } = tiles[t.id];
           return (
-            <li key={t.id} className={grid ? "w-[78%] max-w-80 shrink-0 snap-start sm:w-auto sm:max-w-none" : "border-b border-line"}>
-              <Link
-                to={t.to}
-                onPointerEnter={hover(i)}
-                onPointerLeave={leave}
-                onFocus={hover(i)}
-                onBlur={leave}
-                className={
-                  grid
-                    ? "group flex h-full flex-col border border-line bg-card p-5 transition-[border-color,transform] duration-150 ease-[var(--ease-out)] hover:border-foreground active:scale-[0.985]"
-                    : "group flex min-h-16 items-center gap-4 py-2"
-                }
-              >
-                {slot(grid ? "-mx-3 -mt-3 h-36 sm:h-40" : "h-24 w-28 shrink-0")}
-                <span className={grid ? "mt-3 flex flex-1 flex-col" : "min-w-0 flex-1"}>
-                  {grid && <span className="label tabular">{t.tag}</span>}
-                  <span className={`${grid ? "mt-2 text-xl" : "text-lg"} block font-semibold text-foreground`}>
-                    {t.title}
+            <li key={t.id} className="shelf-item">
+              <Link to={t.to} onPointerEnter={hover(i)} onPointerLeave={leave} onFocus={hover(i)} onBlur={leave} className="shelf-cell">
+                <div ref={(el) => { slots.current[i] = el; }} aria-hidden="true" className="shelf-slot">
+                  <HugeiconsIcon
+                    icon={icon}
+                    size={32}
+                    strokeWidth={1.5}
+                    className={`text-muted-foreground transition-opacity duration-500 ${ready ? "opacity-0" : "opacity-100"}`}
+                  />
+                </div>
+                <span className="shelf-name">
+                  <span className={`tile nav-tile bg-tile-${accent}`} aria-hidden="true">
+                    <HugeiconsIcon icon={icon} size={16} strokeWidth={1.75} />
                   </span>
-                  <span className={`mt-1 block text-muted-foreground ${grid ? "leading-[1.5]" : "text-[15px]"}`}>{t.text}</span>
+                  {t.title}
+                  <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} strokeWidth={1.75} className="shelf-arrow" aria-hidden="true" />
                 </span>
-                <ArrowUpRight
-                  size={18}
-                  {...iconProps}
-                  aria-hidden="true"
-                  className={`shrink-0 text-muted-foreground transition-transform duration-150 ease-[var(--ease-out)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground ${grid ? "mt-5" : ""}`}
-                />
+                <span className="mt-3 block leading-[1.5]">{t.text}</span>
+                <span className="mt-auto block pt-5 font-medium tabular-nums">{t.tag}</span>
               </Link>
             </li>
           );

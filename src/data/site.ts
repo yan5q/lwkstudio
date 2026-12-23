@@ -32,6 +32,8 @@ export interface Person {
   socials: { label: string; href: string }[];
   /** Brand accent used for this person's avatar tile (manual 05.3). */
   accent: "tomato" | "pool" | "cobalt" | "butter" | "apricot" | "bubblegum";
+  /** Portrait in public/, 4:5 (800 × 1000 px). Without it the studio light stands in. */
+  photo?: string;
 }
 
 /** Two equal managing directors (jednatelé). */

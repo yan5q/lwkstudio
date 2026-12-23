@@ -82,7 +82,7 @@ export function Testimonials() {
               >
                 <Rating value={item.rating} />
                 <p className="mt-6 font-semibold text-foreground">{item.name}</p>
-                <p className="mt-1 text-muted-foreground">{item.role}</p>
+                <p className="mt-1">{item.role}</p>
                 {item.project && (
                   <div className="mt-5">
                     <Tag accent="line">{item.project}</Tag>

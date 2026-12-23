@@ -79,7 +79,7 @@ export function Footer() {
             <Link to={lp("/", lang)} aria-label="Lowkey Studio" className="inline-block">
               <Logo variant="lockupA" height={88} title="" />
             </Link>
-            <p className="mt-8 max-w-md text-muted-foreground">{t.pitch}</p>
+            <p className="mt-8 max-w-md">{t.pitch}</p>
             <a
               href={`mailto:${company.email}`}
               className="mt-6 inline-flex min-h-11 items-center font-mono text-sm text-paper underline-offset-4 hover:underline"
@@ -112,21 +112,21 @@ export function Footer() {
           </nav>
 
           <div className="lg:col-span-3">
-            <p className="label mb-3">{t.founders}</p>
+            <p className="label mb-3 !text-paper">{t.founders}</p>
             <ul className="flex flex-col gap-6">
               {people.map((p) => (
                 <li key={p.id} className="flex gap-4">
                   <MonogramTile size={40} tone={p.accent} round />
                   <div className="text-sm">
                     <p className="font-medium text-paper">{p.name}</p>
-                    <p className="text-muted-foreground">{p.role[lang]}</p>
+                    <p>{p.role[lang]}</p>
                     <a href={p.site.href} target="_blank" rel="noopener" className="mt-1 inline-flex min-h-8 items-center font-mono text-xs text-paper underline-offset-4 hover:underline">
                       {p.site.label} ↗
                     </a>
                     {p.phoneHref ? (
-                      <a href={p.phoneHref} className="block font-mono text-xs text-muted-foreground hover:text-paper">{p.phone}</a>
+                      <a href={p.phoneHref} className="block font-mono text-xs text-paper underline-offset-4 hover:underline">{p.phone}</a>
                     ) : (
-                      <span className="block font-mono text-xs text-muted-foreground">{p.phone} ({t.placeholder})</span>
+                      <span className="block font-mono text-xs text-paper">{p.phone} ({t.placeholder})</span>
                     )}
                   </div>
                 </li>
@@ -139,7 +139,7 @@ export function Footer() {
           <p className="label">© {year} {company.name} · {company.city[lang]}</p>
           <nav aria-label={t.legalNav} className="flex flex-wrap gap-x-5">
             {legalLinks.map((l) => (
-              <a key={l.href} href={l.href} hrefLang="cs" className="label inline-flex min-h-11 items-center hover:text-paper md:min-h-0">
+              <a key={l.href} href={l.href} hrefLang="cs" className="label inline-flex min-h-11 items-center !text-paper underline-offset-4 hover:underline md:min-h-0">
                 {l[lang]}
               </a>
             ))}

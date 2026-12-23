@@ -49,7 +49,7 @@ export function DemosPage() {
                           <div>
                             <p className="font-mono text-[13px] tabular-nums text-accent-text">[{String(i + 1).padStart(2, "0")}]</p>
                             <h3 className="mt-3 font-sans text-xl font-semibold text-foreground">{d.business}</h3>
-                            <p className="mt-1 leading-[1.5] text-muted-foreground">{d.kind}</p>
+                            <p className="mt-1 leading-[1.5]">{d.kind}</p>
                           </div>
                           <ArrowUpRight
                             size={20}
@@ -58,7 +58,7 @@ export function DemosPage() {
                             className="mt-1 shrink-0 text-muted-foreground transition-transform duration-150 ease-[var(--ease-out)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
                           />
                         </div>
-                        <ul className="mt-5 space-y-1.5 border-t border-line pt-4 text-[15px] leading-[1.5] text-muted-foreground">
+                        <ul className="mt-5 space-y-1.5 border-t border-line pt-4 text-[15px] leading-[1.5]">
                           {d.tryIt.map((t) => (
                             <li key={t} className="flex items-baseline gap-2.5">
                               <span aria-hidden="true" className="inline-block h-1.5 w-1.5 shrink-0 -translate-y-px bg-lead" />

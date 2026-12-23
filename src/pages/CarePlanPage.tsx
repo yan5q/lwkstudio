@@ -98,7 +98,7 @@ export function CarePlanPage() {
                     {p.popular && <Tag accent="butter">Nejčastější volba</Tag>}
                   </div>
                   <h3 className="t-h3 mt-6 text-foreground">{p.name}</h3>
-                  <p className="mt-2 min-h-[3rem] leading-[1.5] text-muted-foreground">{p.forWho}</p>
+                  <p className="mt-2 min-h-[3rem] leading-[1.5]">{p.forWho}</p>
                   <div className="mt-8 border-t border-line pt-5">
                     <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                       <span className="font-mono text-3xl font-medium tracking-[-0.02em] tabular-nums text-foreground sm:text-4xl">{formatMonthly(priceOf(p))}</span>
@@ -158,7 +158,7 @@ export function CarePlanPage() {
             {status === "success" ? (
               <div className="border-t border-foreground pt-6 lg:col-span-7 lg:col-start-6" role="status">
                 <p className="t-h3 text-foreground">Děkujeme, objednávka je u nás.</p>
-                <p className="mt-3 max-w-lg leading-[1.6] text-muted-foreground">
+                <p className="mt-3 max-w-lg leading-[1.6]">
                   Balíček {chosen.name} za <span className="font-mono tabular-nums text-foreground">{formatMonthly(priceOf(chosen))}</span> měsíčně. Do 24 hodin se vám ozveme na {form.email || "váš e-mail"}.
                 </p>
                 <TicksButton to="/" className="mt-8">Zpět na úvod</TicksButton>
@@ -233,7 +233,7 @@ export function CarePlanPage() {
                 )}
 
                 <div className="mt-10 flex flex-col gap-5 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-muted-foreground">
+                  <p>
                     {chosen.name}, <span className="font-mono tabular-nums text-foreground">{formatMonthly(priceOf(chosen))}</span> měsíčně{CARE_DISCOUNT > 0 && ` po slevě ${discountPct} %`}
                   </p>
                   <SplitButton type="submit" disabled={status === "sending"}>

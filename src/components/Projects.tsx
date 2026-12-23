@@ -96,7 +96,7 @@ export function ProjectCard({ project: raw }: { project: Project & { owner?: Own
         <div className="flex flex-wrap items-center gap-2">
           <Tag accent={accent}>{project.category}</Tag>
           {raw.owner && raw.owner !== "studio" && (
-            <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5 text-sm">
               <MonogramTile size={18} tone={personById(raw.owner).accent} />
               {personById(raw.owner).name}
             </span>
@@ -107,7 +107,7 @@ export function ProjectCard({ project: raw }: { project: Project & { owner?: Own
             {project.title}
           </Link>
         </h3>
-        <p className="mt-2 line-clamp-3 text-[0.9375rem] leading-[1.5] text-muted-foreground">
+        <p className="mt-2 line-clamp-3 text-[0.9375rem] leading-[1.5]">
           {project.description}
         </p>
 
@@ -276,7 +276,7 @@ function EmptyWork({ offline, onRetry }: { offline: boolean; onRetry: () => void
       </div>
       <div className="p-6 sm:p-10">
         <h3 className="t-h3 text-foreground">{offline ? t.offlineTitle : t.emptyTitle}</h3>
-        <p className="mt-3 max-w-md leading-[1.5] text-muted-foreground">{t.emptyText}</p>
+        <p className="mt-3 max-w-md leading-[1.5]">{t.emptyText}</p>
         <ul className="mt-6 border-t border-border">
           {people.map((p) => (
             <li key={p.id} className="border-b border-border">

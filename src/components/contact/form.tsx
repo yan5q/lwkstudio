@@ -178,7 +178,7 @@ export function FieldError({ id, error, hint }: { id: string; error: string | nu
       </p>
     );
   }
-  return hint ? <p className="mt-2 text-sm text-muted-foreground">{hint}</p> : null;
+  return hint ? <p className="mt-2 text-sm">{hint}</p> : null;
 }
 
 /** Hidden field only bots fill in. People never see it, screen readers skip it. */

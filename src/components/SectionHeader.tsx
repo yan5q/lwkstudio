@@ -28,7 +28,7 @@ export function SectionHeader({ title, description, id, action, as = "h2" }: Sec
           {title}
         </h2>
         {description && (
-          <p className="mt-5 max-w-2xl text-lg leading-[1.5] text-muted-foreground lg:text-xl">{description}</p>
+          <p className="mt-5 max-w-2xl text-lg leading-[1.5] lg:text-xl">{description}</p>
         )}
       </div>
       {action && <div className="shrink-0">{action}</div>}
@@ -51,7 +51,7 @@ function PageTitle({
         <h1 id={id} data-reveal-title className="t-h1 text-foreground">
           {title}
         </h1>
-        {description && <p data-reveal className="mt-6 max-w-2xl text-lg leading-[1.5] text-muted-foreground lg:text-xl">{description}</p>}
+        {description && <p data-reveal className="mt-6 max-w-2xl text-lg leading-[1.5] lg:text-xl">{description}</p>}
       </div>
       {action && <div data-reveal className="shrink-0">{action}</div>}
     </div>

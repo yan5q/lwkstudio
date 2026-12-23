@@ -186,7 +186,7 @@ export function AuditPage() {
               <h2 id="audit-results" ref={resultRef} tabIndex={-1} className="t-h2 scroll- text-foreground focus:outline-none">
                 Výsledky pro {host}
               </h2>
-              <p className="mt-4 text-lg text-muted-foreground">
+              <p className="mt-4 text-lg">
                 {failing ? `Našli jsme ${failing} ${failing === 1 ? "věc, která stojí" : failing < 5 ? "věci, které stojí" : "věcí, které stojí"} za opravu.` : "Audit nenašel nic zásadního. Pěkná práce."}
                 {" "}<span className="font-mono text-[15px] tabular-nums">Měřeno {new Date(result.at).toLocaleString("cs-CZ", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" })}.</span>
               </p>
@@ -196,7 +196,7 @@ export function AuditPage() {
                   {ORDER.map((k) => <Meter key={k} label={SCORE_LABELS[k]} score={result.scores[k]} />)}
                 </div>
               ) : (
-                <p className="mt-8 max-w-2xl border border-line bg-card px-5 py-4 text-muted-foreground">
+                <p className="mt-8 max-w-2xl border border-line bg-card px-5 py-4">
                   Měření rychlosti od Googlu teď neodpovědělo, takže níže je jen základní kontrola. Zkuste audit za pár minut znovu.
                 </p>
               )}
@@ -243,7 +243,7 @@ export function AuditPage() {
                           <StateIcon state={c.state} />
                           <span>
                             <span className="block text-foreground">{c.label}</span>
-                            <span className="block text-[15px] text-muted-foreground">{c.detail}</span>
+                            <span className="block text-[15px]">{c.detail}</span>
                           </span>
                         </li>
                       ))}
@@ -255,7 +255,7 @@ export function AuditPage() {
               <div className="mt-16 grid grid-cols-1 border border-line bg-card lg:grid-cols-2">
                 <div className="p-6 sm:p-10">
                   <h3 className="t-h3 text-foreground">Chcete výsledky e-mailem?</h3>
-                  <p className="mt-3 text-muted-foreground">Pošleme vám přehled, ať ho máte po ruce, třeba pro svého webaře.</p>
+                  <p className="mt-3">Pošleme vám přehled, ať ho máte po ruce, třeba pro svého webaře.</p>
                   {mail === "sent" ? (
                     <p className="mt-6 flex items-center gap-2 text-foreground" role="status">
                       <Check size={18} {...iconProps} className="text-positive" aria-hidden="true" />
@@ -280,7 +280,7 @@ export function AuditPage() {
                 </div>
                 <div className="border-t border-line p-6 sm:p-10 lg:border-l lg:border-t-0">
                   <h3 className="t-h3 text-foreground">Opravit, nebo postavit znovu?</h3>
-                  <p className="mt-3 text-muted-foreground">
+                  <p className="mt-3">
                     Projdeme výsledky s vámi a řekneme, co se vyplatí opravit a kdy je levnější nový web. Cenu znáte předem.
                   </p>
                   <div className="mt-6 flex flex-wrap gap-4">

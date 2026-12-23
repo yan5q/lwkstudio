@@ -152,7 +152,7 @@ export function ProjectDetail() {
           {msg ? (
             <div className="mt-10 max-w-[40rem] border-t border-line pt-10">
               <h1 className="t-h2 text-foreground">{msg.title}</h1>
-              <p className="mt-4 text-muted-foreground">{msg.text}</p>
+              <p className="mt-4">{msg.text}</p>
               <div className="mt-8">{msg.action}</div>
             </div>
           ) : (
@@ -232,7 +232,7 @@ function CaseStudy({ w, all, shot, setShot }: { w: Work; all: Work[]; shot: numb
                 {w.name}
               </h1>
               {w.title !== w.name && <p className="label mt-3">{w.title.slice(w.name.length).replace(/^\s*-\s*/, "")}</p>}
-              <p className="t-body t-body-lg mt-6 max-w-[48ch] text-muted-foreground">{w.summary}</p>
+              <p className="t-body t-body-lg mt-6 max-w-[48ch]">{w.summary}</p>
 
               <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6">
                 <div className="col-span-2">
@@ -264,7 +264,7 @@ function CaseStudy({ w, all, shot, setShot }: { w: Work; all: Work[]; shot: numb
             <>
               {cs.problem.length > 0 && (
                 <Chapter n={num()} title={t.problem}>
-                  <div className="max-w-[62ch] space-y-5 text-lg leading-[1.6] text-muted-foreground lg:text-xl">
+                  <div className="max-w-[62ch] space-y-5 text-lg leading-[1.6] lg:text-xl">
                     {cs.problem.map((p) => (
                       <p key={p}>{p}</p>
                     ))}
@@ -279,7 +279,7 @@ function CaseStudy({ w, all, shot, setShot }: { w: Work; all: Work[]; shot: numb
                       <li key={b.title} className={`border-b border-line py-6 sm:pr-8 ${i % 2 ? "sm:border-l sm:pl-8" : ""}`}>
                         <p className="label label-num tabular">{String(i + 1).padStart(2, "0")}</p>
                         <h3 className="mt-2 font-sans text-xl font-bold tracking-normal text-foreground">{b.title}</h3>
-                        <p className="mt-2 text-muted-foreground">{b.text}</p>
+                        <p className="mt-2">{b.text}</p>
                       </li>
                     ))}
                   </ul>
@@ -288,7 +288,7 @@ function CaseStudy({ w, all, shot, setShot }: { w: Work; all: Work[]; shot: numb
 
               {cs.how && (
                 <Chapter n={num()} title={t.how}>
-                  <p className="max-w-[62ch] text-lg leading-[1.6] text-muted-foreground lg:text-xl">{cs.how}</p>
+                  <p className="max-w-[62ch] text-lg leading-[1.6] lg:text-xl">{cs.how}</p>
                   <TechList items={w.technologies} label={t.tech} />
                 </Chapter>
               )}
@@ -301,11 +301,11 @@ function CaseStudy({ w, all, shot, setShot }: { w: Work; all: Work[]; shot: numb
                         <dt className="font-display text-[2rem] font-semibold leading-none tracking-[-0.03em] text-foreground tabular sm:text-[2.5rem]">
                           {r.value}
                         </dt>
-                        <dd className="mt-4 text-muted-foreground">{r.label}</dd>
+                        <dd className="mt-4">{r.label}</dd>
                       </div>
                     ))}
                   </dl>
-                  {cs.note && <p className="mt-8 max-w-[62ch] border-l-2 border-lead pl-5 text-muted-foreground">{cs.note}</p>}
+                  {cs.note && <p className="mt-8 max-w-[62ch] border-l-2 border-lead pl-5">{cs.note}</p>}
                 </Chapter>
               )}
 
@@ -329,7 +329,7 @@ function CaseStudy({ w, all, shot, setShot }: { w: Work; all: Work[]; shot: numb
             </>
           ) : (
             <Chapter n={num()} title={t.about}>
-              <div className="max-w-[62ch] space-y-5 text-lg leading-[1.6] text-muted-foreground lg:text-xl">
+              <div className="max-w-[62ch] space-y-5 text-lg leading-[1.6] lg:text-xl">
                 {w.description && w.description !== w.summary ? <p>{w.description}</p> : <p>{w.summary}</p>}
               </div>
               <TechList items={w.technologies} label={t.tech} />

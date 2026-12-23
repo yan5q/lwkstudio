@@ -87,7 +87,7 @@ function Quiet({ title, text, children }: { title: string; text: string; childre
   return (
     <div className="border-t border-line pt-10">
       <p className="t-h3 text-foreground">{title}</p>
-      <p className="mt-3 max-w-[52ch] text-muted-foreground">{text}</p>
+      <p className="mt-3 max-w-[52ch]">{text}</p>
       {children && <div className="mt-6">{children}</div>}
     </div>
   );
@@ -128,7 +128,7 @@ export function BlogPage() {
           <div className="lg:col-span-8">
             <h1 className="t-h1 text-foreground">{t.title}</h1>
           </div>
-          <p className="t-body t-body-lg max-w-[44ch] text-muted-foreground lg:col-span-4 lg:self-end">{t.lead}</p>
+          <p className="t-body t-body-lg max-w-[44ch] lg:col-span-4 lg:self-end">{t.lead}</p>
         </header>
 
         {state.kind === "loading" ? (
@@ -171,7 +171,7 @@ export function BlogPage() {
                         {post.title}
                       </Link>
                     </h2>
-                    {post.excerpt && <p className="mt-3 max-w-[60ch] text-lg leading-[1.5] text-muted-foreground">{post.excerpt}</p>}
+                    {post.excerpt && <p className="mt-3 max-w-[60ch] text-lg leading-[1.5]">{post.excerpt}</p>}
                     {post.tags.length > 0 && (
                       <ul className="mt-5 flex flex-wrap gap-2" aria-label={t.tags}>
                         {post.tags.map((tag) => (
@@ -235,7 +235,7 @@ export function BlogPostPage() {
             ) : state.kind === "notFound" ? (
               <div className="border-t border-line pt-10">
                 <h1 className="t-h2 text-foreground">{t.notFoundTitle}</h1>
-                <p className="mt-4 text-muted-foreground">{t.notFoundText}</p>
+                <p className="mt-4">{t.notFoundText}</p>
                 <div className="mt-8">
                   <SplitButton to={lp("/blog", lang)}>{t.back}</SplitButton>
                 </div>
@@ -284,7 +284,7 @@ export function BlogPostPage() {
             <h1 className="mt-5 max-w-[22ch] font-display text-[clamp(2.25rem,4.6vw,4rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-balance text-foreground">
               {post.title}
             </h1>
-            {post.excerpt && <p className="mt-6 max-w-[52ch] text-xl leading-[1.5] text-muted-foreground">{post.excerpt}</p>}
+            {post.excerpt && <p className="mt-6 max-w-[52ch] text-xl leading-[1.5]">{post.excerpt}</p>}
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6">
               <OwnerBadge owner={post.author} link showSite />
               {post.tags.length > 0 && (
@@ -332,11 +332,11 @@ export function BlogPostPage() {
               <div className="mt-3">
                 <OwnerBadge owner={post.author} link size={32} showSite />
               </div>
-              <p className="mt-3 max-w-[40ch] text-muted-foreground">{author.focus[lang]}</p>
+              <p className="mt-3 max-w-[40ch]">{author.focus[lang]}</p>
             </div>
             <div className="border border-line bg-card p-6 lg:col-span-7 lg:p-8">
               <p className="t-h3 text-foreground">{t.ctaTitle}</p>
-              <p className="mt-3 max-w-[48ch] text-muted-foreground">{t.ctaText}</p>
+              <p className="mt-3 max-w-[48ch]">{t.ctaText}</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <SplitButton to={lp("/contact", lang)}>{t.cta}</SplitButton>
                 <TicksButton to={lp("/blog", lang)}>{t.back}</TicksButton>
