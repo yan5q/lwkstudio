@@ -7,8 +7,8 @@ import { founderStory } from "@/data/home";
 import type { Lang } from "@/lib/contract";
 
 const copy = {
-  cs: { site: "Vlastní web", phone: "Telefon", email: "E-mail", soon: "doplníme", focus: "Na starosti" },
-  en: { site: "Own website", phone: "Phone", email: "Email", soon: "coming soon", focus: "Leads" },
+  cs: { site: "Vlastní web", phone: "Telefon", email: "E-mail", focus: "Na starosti" },
+  en: { site: "Own website", phone: "Phone", email: "Email", focus: "Leads" },
 };
 
 /**
@@ -54,16 +54,11 @@ export function FounderCard({ person, lang }: { person: Person; lang: Lang }) {
               <Row label={t.email}>
                 <a href={`mailto:${person.email}`} className="underline-offset-4 hover:underline">{person.email}</a>
               </Row>
-              <Row label={t.phone}>
-                {person.phoneIsPlaceholder || !person.phoneHref ? (
-                  <span className="inline-flex flex-wrap items-center gap-2">
-                    <span className="tabular">{person.phone}</span>
-                    <Tag accent="line">{t.soon}</Tag>
-                  </span>
-                ) : (
+              {person.phoneHref && (
+                <Row label={t.phone}>
                   <a href={person.phoneHref} className="tabular underline-offset-4 hover:underline">{person.phone}</a>
-                )}
-              </Row>
+                </Row>
+              )}
               {person.socials.map((s) => (
                 <Row key={s.label} label={s.label}>
                   <a href={s.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline-offset-4 hover:underline">

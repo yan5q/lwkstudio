@@ -1,6 +1,6 @@
 import { MapPin } from "lucide-react";
 import { useLang } from "@/lib/i18n";
-import { IndexLink, Rebus, container, iconProps } from "./brand";
+import { Rebus, container, iconProps } from "./brand";
 import { Scene3D } from "./Scene3D";
 import { company } from "@/data/site";
 import { PeopleGrid } from "./contact/people";
@@ -9,7 +9,6 @@ import { ContactBrief } from "./contact/ContactBrief";
 
 const copy = {
   cs: {
-    eyebrow: "Kontakt",
     title: ["Napište nám,", "ozveme se do 24 hodin."],
     lead: "Lowkey Studio jsme dva jednatelé, Denis a Ondřej. Mluvíte přímo s námi, ne s obchodníkem. Sídlíme v Praze, pracujeme na dálku i osobně.",
     people: "Kdo jsme",
@@ -17,16 +16,9 @@ const copy = {
     soon: "připravujeme",
     place: "Praha, Česká republika",
     tools: "Čtyři cesty, jak začít",
-    brief: "Zadání",
-    more: "Raději jinak?",
-    links: [
-      { to: "/rezervace", label: "Rezervovat 15minutový hovor" },
-      { to: "/poptavka", label: "Spočítat orientační cenu" },
-      { to: "/klient", label: "Klientská zóna" },
-    ],
+    brief: "Napište nám",
   },
   en: {
-    eyebrow: "Contact",
     title: ["Tell us what you need,", "we reply within 24 hours."],
     lead: "Lowkey Studio is two managing directors, Denis and Ondřej. You talk to us directly, not to a salesperson. Based in Prague, working remotely and in person.",
     people: "Who we are",
@@ -34,32 +26,39 @@ const copy = {
     soon: "coming soon",
     place: "Prague, Czech Republic",
     tools: "Four ways to start",
-    brief: "Brief",
-    more: "Prefer another way?",
-    links: [{ to: "/en/contact", label: "Four ways to start" }],
+    brief: "Write to us",
   },
 };
 
 /**
- * Contact as a page (/contact, /en/contact) or as the last section of the home page.
- * The page adds the four tools; both show the two founders and the brief form.
+ * Contact as a page (/contact, /en/contact): intro, the two founders, four tools and the form.
+ * On the home page it is only the form; its first sentence works as the heading.
  */
 export function Contact({ asPage = false }: { asPage?: boolean }) {
   const lang = useLang();
-  const en = lang === "en";
   const t = copy[lang];
-  const H = asPage ? "h1" : "h2";
+
+  if (!asPage) {
+    return (
+      <section id="contact">
+        <div className={`${container} py-16 sm:py-20 lg:py-24`}>
+          <h2 className="sr-only">{t.brief}</h2>
+          <ContactBrief lang={lang} idPrefix="brief" />
+        </div>
+      </section>
+    );
+  }
 
   return (
-    <section id="contact" className={asPage ? "" : "border-t border-line"}>
-      <div className={`${container} ${asPage ? "pt-36 pb-16 lg:pt-44 lg:pb-24" : "py-16 sm:py-[104px]"}`}>
+    <section id="contact">
+      <div className={`${container} pt-36 pb-16 lg:pt-44 lg:pb-24`}>
         {/* Intro */}
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-8">
-            <H className={`${asPage ? "t-h1" : "t-h2"} mt-6 max-w-[18ch]`}>
+            <h1 className="t-h1 mt-6 max-w-[18ch]">
               {t.title[0].split(" ").slice(0, -1).join(" ")}{" "}
               <span className="whitespace-nowrap">{t.title[0].split(" ").at(-1)}<Rebus fill="tomato" icon="arrow" /></span> {t.title[1]}
-            </H>
+            </h1>
             <p className="t-body t-body-lg mt-6 max-w-[56ch]">{t.lead}</p>
           </div>
           <div className="hidden lg:col-span-4 lg:block">
@@ -92,30 +91,19 @@ export function Contact({ asPage = false }: { asPage?: boolean }) {
           </dl>
         </div>
 
-        {/* Four tools (page only) */}
-        {asPage && (
-          <div className="mt-16 lg:mt-24">
-            <h2 className="sr-only">{t.tools}</h2>
-            <div className="mt-6">
-              <ContactTools lang={lang} briefAnchor="#brief" />
-            </div>
+        {/* Four tools */}
+        <div className="mt-16 lg:mt-24">
+          <h2 className="sr-only">{t.tools}</h2>
+          <div className="mt-6">
+            <ContactTools lang={lang} briefAnchor="#brief" />
           </div>
-        )}
+        </div>
 
         {/* The brief form */}
         <div id="brief" className="mt-16 scroll-mt-28 lg:mt-24">
           <h2 className="sr-only">{t.brief}</h2>
-          <ContactBrief lang={lang} idPrefix="brief" headingLevel={asPage ? 2 : 3} n={asPage ? "03" : "02"} />
+          <ContactBrief lang={lang} idPrefix="brief" />
         </div>
-
-        {!asPage && !en && (
-          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-1">
-            <span className="label">{t.more}</span>
-            {t.links.map((l, i) => (
-              <IndexLink key={l.to} n={i + 1} to={l.to}>{l.label}</IndexLink>
-            ))}
-          </div>
-        )}
       </div>
     </section>
   );

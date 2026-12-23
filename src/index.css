@@ -721,6 +721,19 @@ h3.font-sans, h2.font-sans { font-family: var(--font-sans); letter-spacing: 0; }
   .svc-main { margin-top: auto; }
 }
 
+/* The brief form, open on the page: person choice and call button are quiet filled strips */
+.person-strip { display: grid; background: color-mix(in srgb, var(--fg) 6%, transparent); }
+.slot-cell { background: color-mix(in srgb, var(--fg) 6%, transparent); }
+.brief-form :is(.person-strip, .slot-cell) { background: color-mix(in srgb, var(--surface) 72%, transparent); }
+@media (min-width: 640px) { .person-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.person-cell { position: relative; display: flex; align-items: center; min-height: 3rem; padding: 0 1rem; font-weight: 500; cursor: pointer; transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out); }
+.person-cell:has(:checked) { background: var(--fg); color: var(--bg); }
+.person-cell:has(:focus-visible) { outline: 2px solid var(--fg); outline-offset: 2px; z-index: 1; }
+.brief-call { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 3rem; padding: 0 1rem; font-weight: 500; background: color-mix(in srgb, var(--surface) 72%, transparent); }
+@media (hover: hover) and (pointer: fine) {
+  .person-cell:not(:has(:checked)):hover, .brief-call:hover, .slot-cell:hover { background: color-mix(in srgb, var(--fg) 6%, var(--surface)); }
+}
+
 /* Founder portraits (home): the picture is the card, name and role sit in it */
 .founder { display: block; }
 .founder-frame { container-type: inline-size; position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; background: var(--muted); }
@@ -777,5 +790,28 @@ input, textarea, select { border-radius: 0; }
 @keyframes sheet-in { from { opacity: 0; transform: scale(.95); } }
 /* Room for the phone dock at the bottom of every page */
 @media (max-width: 1023px) { body { padding-bottom: 5.5rem; } }
+/* the footer carries its own room for the dock, so no strip of page colour shows under it */
+body:has(.site-footer) { padding-bottom: 0; }
 
+}
+
+/* Footer: plain links on top, the wordmark as a row of keys at the bottom */
+.footer-pitch { max-width: 26ch; font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.35; font-weight: 500; letter-spacing: -0.01em; text-wrap: pretty; }
+.footer-head { margin-bottom: .75rem; font-size: .9375rem; color: var(--muted-text); }
+.footer-link { display: flex; width: fit-content; align-items: center; min-height: 2.25rem; text-decoration: underline transparent; text-underline-offset: .3em; text-decoration-thickness: 1px; transition: text-decoration-color 160ms var(--ease-out); }
+.footer-link:focus-visible, .key-wordmark:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) { .footer-link:hover { text-decoration-color: currentColor; } }
+@media (pointer: coarse) { .footer-link { min-height: 2.75rem; } }
+/* room under the letters: a pressed key sinks into it; below lg the floating dock sits there too */
+.key-wordmark { display: block; margin-top: 2.5rem; padding-bottom: 7rem; -webkit-tap-highlight-color: transparent; }
+@media (min-width: 1024px) { .key-wordmark { padding-bottom: clamp(2.5rem, 4.5vw, 4.5rem); } }
+.key-wordmark svg { display: block; width: 100%; height: auto; overflow: visible; }
+.key-letter { fill: var(--paper); transition: fill 420ms var(--ease-out); }
+.key-letter.is-lit { fill: var(--key); transition-duration: 120ms; }
+
+/* Fields of the brief form: a filled strip with one line under it (utilities layer, so it wins over the shared box) */
+@layer utilities {
+  .brief-form :is(input:not([type="radio"]), textarea) { border-width: 0 0 1px; background-color: color-mix(in srgb, var(--surface) 72%, transparent); }
+  .brief-form :is(input:not([type="radio"]), textarea):focus { box-shadow: inset 0 -1px 0 0 var(--fg); }
+  .brief-form :is(input, textarea)[aria-invalid="true"] { box-shadow: inset 0 -1px 0 0 var(--accent-text); }
 }

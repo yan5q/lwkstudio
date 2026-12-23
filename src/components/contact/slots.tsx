@@ -200,10 +200,10 @@ export function SlotPicker({
   return (
     <div className={compact ? "grid gap-8 md:grid-cols-2" : "grid gap-8"}>
       <div>
-        <H className="label mb-3" id={`${idPrefix}-days`}>{t.pickDay}</H>
+        <H className="mb-3 font-sans text-[15px] font-medium tracking-normal" id={`${idPrefix}-days`}>{t.pickDay}</H>
         <div className="grid grid-cols-7 gap-1 text-center">
           {WEEK[lang].map((d) => (
-            <span key={d} className="label pb-1" aria-hidden="true">{d}</span>
+            <span key={d} className="pb-1 text-sm" aria-hidden="true">{d}</span>
           ))}
         </div>
         <div role="group" aria-labelledby={`${idPrefix}-days`} className="space-y-1">
@@ -225,11 +225,11 @@ export function SlotPicker({
                         onClick={() => onDate(iso)}
                         aria-pressed={on}
                         aria-label={`${f.long.format(new Date(`${iso}T11:00:00Z`))}, ${free ? t.free(free) : t.full}`}
-                        className={`press relative flex h-11 items-center justify-center font-mono text-sm tabular duration-150 sm:h-12 ${
+                        className={`press relative flex h-11 items-center justify-center text-base tabular duration-150 sm:h-12 ${
                           on
                             ? "bg-foreground text-background"
                             : free
-                              ? "border border-input-border bg-card text-foreground hover-line"
+                              ? "slot-cell font-medium"
                               : "text-muted-foreground/50"
                         }`}
                       >
@@ -247,12 +247,12 @@ export function SlotPicker({
       </div>
 
       <div>
-        <H className="label mb-3" id={`${idPrefix}-times`}>
+        <H className="mb-3 font-sans text-[15px] font-medium tracking-normal" id={`${idPrefix}-times`}>
           {t.pickTime}
-          {date && <span className="ml-2 normal-case text-foreground">· {f.long.format(new Date(`${date}T11:00:00Z`))}</span>}
+          {date && <span className="font-normal">: {f.long.format(new Date(`${date}T11:00:00Z`))}</span>}
         </H>
         {!date ? (
-          <p className="border border-dashed border-line px-4 py-6 text-[15px]">
+          <p className="text-[15px]">
             {lang === "en" ? "Pick a day first. Days with a dot have free times." : "Nejdřív vyberte den. Dny s tečkou mají volné časy."}
           </p>
         ) : (
@@ -268,8 +268,8 @@ export function SlotPicker({
                         type="button"
                         onClick={() => onSlot(s)}
                         aria-pressed={slot === s}
-                        className={`press h-12 border font-mono text-sm tabular duration-150 ${
-                          slot === s ? "border-foreground bg-foreground text-background" : "border-input-border bg-card text-foreground hover-line"
+                        className={`press h-12 text-base font-medium tabular duration-150 ${
+                          slot === s ? "bg-foreground text-background" : "slot-cell"
                         }`}
                       >
                         {f.time.format(new Date(s))}

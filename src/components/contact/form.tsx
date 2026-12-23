@@ -130,8 +130,10 @@ export function Field({
   return (
     <div className={className}>
       <label htmlFor={f.id} className={labelClass}>
-        <span>{label}</span>
-        {optional && <span className="label">{msgs[lang].optional}</span>}
+        <span>
+          {label}
+          {optional && <span className="font-normal"> ({msgs[lang].optional})</span>}
+        </span>
       </label>
       <input {...input} {...props} ref={ref} className={inputClass} />
       <FieldError id={`${f.id}-err`} error={error} hint={hint} />
@@ -159,8 +161,10 @@ export function AreaField({
   return (
     <div className={className}>
       <label htmlFor={f.id} className={labelClass}>
-        <span>{label}</span>
-        {optional && <span className="label">{msgs[lang].optional}</span>}
+        <span>
+          {label}
+          {optional && <span className="font-normal"> ({msgs[lang].optional})</span>}
+        </span>
       </label>
       <textarea {...input} {...props} ref={ref} className={textareaClass} />
       <FieldError id={`${f.id}-err`} error={error} hint={hint} />

@@ -26,8 +26,6 @@ export interface Person {
   email: string;
   phone?: string;
   phoneHref?: string;
-  /** True while the value is a placeholder. */
-  phoneIsPlaceholder?: boolean;
   site: { label: string; href: string };
   socials: { label: string; href: string }[];
   /** Brand accent used for this person's avatar tile (manual 05.3). */
@@ -65,10 +63,6 @@ export const people: Person[] = [
       en: "UI/UX design, frontend and AI tooling.",
     },
     email: "me@jansa.dev",
-    /** PLACEHOLDER: Ondřej's phone number. */
-    phone: "+420 000 000 000",
-    phoneHref: undefined,
-    phoneIsPlaceholder: true,
     site: { label: "jansa.dev", href: "https://jansa.dev" },
     socials: [
       { label: "LinkedIn", href: "https://www.linkedin.com/in/ond%C5%99ej-jansa-3716032b5/" },

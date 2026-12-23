@@ -1,17 +1,16 @@
 /**
  * The two managing directors, side by side as equals, and the "who do you want to talk to" choice.
- * Facts come from src/data/site.ts; placeholders there are shown as "doplníme" and never linked.
+ * Facts come from src/data/site.ts; the phone row shows only for a person who has a number.
  */
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { MonogramTile } from "@/components/Logo";
 import { iconProps } from "@/components/brand";
 import { people, type Person } from "@/data/site";
 import type { Lang, PersonId } from "@/lib/contract";
-import { RadioCell } from "./form";
 
 const copy = {
-  cs: { soon: "doplníme", phone: "Telefon", email: "E-mail", site: "Vlastní web", any: "Kdokoli z nás", who: "S kým chcete mluvit?" },
-  en: { soon: "coming soon", phone: "Phone", email: "Email", site: "Own site", any: "Either of us", who: "Who would you like to talk to?" },
+  cs: { phone: "Telefon", email: "E-mail", site: "Vlastní web", any: "Kdokoli z nás", who: "S kým chcete mluvit?" },
+  en: { phone: "Phone", email: "Email", site: "Own site", any: "Either of us", who: "Who would you like to talk to?" },
 };
 
 const linkClass =
@@ -41,22 +40,17 @@ export function PersonCard({ person, lang, headingLevel = 2 }: { person: Person;
             </a>
           </dd>
         </div>
-        <div className="grid grid-cols-[5rem_1fr] sm:grid-cols-[7rem_1fr] items-center gap-3 border-b border-line py-1">
-          <dt className="label">{t.phone}</dt>
-          <dd>
-            {person.phoneIsPlaceholder || !person.phoneHref ? (
-              <span className="inline-flex min-h-11 items-center gap-2 text-[17px]">
-                <Phone size={16} {...iconProps} aria-hidden="true" />
-                <span className="label border border-dashed border-line px-2 py-0.5">{t.soon}</span>
-              </span>
-            ) : (
+        {person.phoneHref && (
+          <div className="grid grid-cols-[5rem_1fr] sm:grid-cols-[7rem_1fr] items-center gap-3 border-b border-line py-1">
+            <dt className="label">{t.phone}</dt>
+            <dd>
               <a href={person.phoneHref} className={`${linkClass} tabular`}>
                 <Phone size={16} {...iconProps} aria-hidden="true" className="shrink-0 text-muted-foreground" />
                 {person.phone}
               </a>
-            )}
-          </dd>
-        </div>
+            </dd>
+          </div>
+        )}
         <div className="grid grid-cols-[5rem_1fr] sm:grid-cols-[7rem_1fr] items-center gap-3 border-b border-line py-1">
           <dt className="label">{t.site}</dt>
           <dd>
@@ -108,19 +102,19 @@ export function PersonPicker({
   legend?: string;
 }) {
   const t = copy[lang];
-  const options: { id: PersonChoice; label: string; tone: Person["accent"] }[] = [
-    ...people.map((p) => ({ id: p.id, label: p.name.split(" ")[0], tone: p.accent as Person["accent"] })),
-    { id: "any", label: t.any, tone: "apricot" },
+  const options: { id: PersonChoice; label: string }[] = [
+    ...people.map((p) => ({ id: p.id, label: p.name.split(" ")[0] })),
+    { id: "any", label: t.any },
   ];
   return (
     <fieldset>
       <legend className="mb-2 text-[15px] font-medium text-foreground">{legend ?? t.who}</legend>
-      <div className="grid grid-cols-1 gap-1 sm:grid-cols-3">
+      <div className="person-strip">
         {options.map((o) => (
-          <RadioCell key={o.id} name={name} checked={value === o.id} onChange={() => onChange(o.id)}>
-            <MonogramTile size={24} tone={o.tone} />
+          <label key={o.id} className="person-cell">
+            <input type="radio" name={name} checked={value === o.id} onChange={() => onChange(o.id)} className="sr-only" />
             {o.label}
-          </RadioCell>
+          </label>
         ))}
       </div>
     </fieldset>

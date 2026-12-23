@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { CalendarClock, X } from "lucide-react";
+import { BrowserIcon, MoreHorizontalIcon, ShoppingBag01Icon, SmartPhone01Icon, SourceCodeIcon, Store01Icon, Wallet01Icon, WorkflowSquare01Icon } from "@hugeicons/core-free-icons";
 import { SplitButton, TicksButton, iconProps } from "@/components/brand";
 import type { ContactRequest, Lang } from "@/lib/contract";
 import { ChipSelect, ChipStyles, type ChipOption } from "./ChipSelect";
@@ -17,20 +18,20 @@ type Opts = Record<Lang, ChipOption[]>;
 
 const SERVICES: Opts = {
   cs: [
-    { id: "web", label: "web", accent: "tomato", icon: "code" },
-    { id: "eshop", label: "e-shop", accent: "tomato", icon: "code" },
-    { id: "webapp", label: "webovou aplikaci", accent: "cobalt", icon: "globe" },
-    { id: "app", label: "mobilní aplikaci", accent: "cobalt", icon: "arrow" },
-    { id: "automation", label: "automatizaci", accent: "pool", icon: "cursor" },
-    { id: "other", label: "něco jiného", accent: "apricot", icon: "sparkle" },
+    { id: "web", label: "web", accent: "tomato", icon: SourceCodeIcon },
+    { id: "eshop", label: "e-shop", accent: "tomato", icon: ShoppingBag01Icon },
+    { id: "webapp", label: "webovou aplikaci", accent: "cobalt", icon: BrowserIcon },
+    { id: "app", label: "mobilní aplikaci", accent: "cobalt", icon: SmartPhone01Icon },
+    { id: "automation", label: "automatizaci", accent: "pool", icon: WorkflowSquare01Icon },
+    { id: "other", label: "něco jiného", accent: "apricot", icon: MoreHorizontalIcon },
   ],
   en: [
-    { id: "web", label: "a website", accent: "tomato", icon: "code" },
-    { id: "eshop", label: "an online shop", accent: "tomato", icon: "code" },
-    { id: "webapp", label: "a web app", accent: "cobalt", icon: "globe" },
-    { id: "app", label: "a mobile app", accent: "cobalt", icon: "arrow" },
-    { id: "automation", label: "an automation", accent: "pool", icon: "cursor" },
-    { id: "other", label: "something else", accent: "apricot", icon: "sparkle" },
+    { id: "web", label: "a website", accent: "tomato", icon: SourceCodeIcon },
+    { id: "eshop", label: "an online shop", accent: "tomato", icon: ShoppingBag01Icon },
+    { id: "webapp", label: "a web app", accent: "cobalt", icon: BrowserIcon },
+    { id: "app", label: "a mobile app", accent: "cobalt", icon: SmartPhone01Icon },
+    { id: "automation", label: "an automation", accent: "pool", icon: WorkflowSquare01Icon },
+    { id: "other", label: "something else", accent: "apricot", icon: MoreHorizontalIcon },
   ],
 };
 
@@ -85,7 +86,6 @@ const TOPIC_TO_SERVICE: Record<string, string> = {
 
 const copy = {
   cs: {
-    eyebrow: "Brief",
     sentence: ["Potřebuji", "pro", "s\u00a0rozpočtem", "."],
     chipService: "Co potřebujete",
     chipField: "Pro jaký obor",
@@ -97,11 +97,9 @@ const copy = {
     emailPh: "jana@firma.cz",
     phone: "Telefon",
     phonePh: "+420 777 123 456",
-    phoneHint: "Zavoláme jen, když si o to řeknete.",
     message: "Pár vět k tomu",
     messagePh: "Co to má umět, do kdy to potřebujete, odkaz na současný web.",
     callTitle: "Chcete si rovnou zavolat?",
-    callText: "Vyberte si 15 minut. Hovor zapíšeme spolu se zprávou.",
     callOpen: "Vybrat čas hovoru",
     callClose: "Bez hovoru",
     picked: "Hovor",
@@ -121,7 +119,6 @@ const copy = {
     noMessage: "(bez zprávy, zadání je ve větě výše)",
   },
   en: {
-    eyebrow: "Brief",
     sentence: ["I need", "for", ", budget", "."],
     chipService: "What you need",
     chipField: "What kind of business",
@@ -133,11 +130,9 @@ const copy = {
     emailPh: "jane@company.com",
     phone: "Phone",
     phonePh: "+1 555 123 4567",
-    phoneHint: "We only call if you ask us to.",
     message: "A few words about it",
     messagePh: "What it should do, when you need it, a link to your current site.",
     callTitle: "Want to talk it through?",
-    callText: "Pick 15 minutes. We'll book the call together with your message.",
     callOpen: "Pick a time for a call",
     callClose: "No call",
     picked: "Call",
@@ -158,7 +153,7 @@ const copy = {
   },
 };
 
-export function ContactBrief({ lang, idPrefix = "brief", headingLevel = 2 }: { lang: Lang; idPrefix?: string; headingLevel?: 2 | 3; n?: string }) {
+export function ContactBrief({ lang, idPrefix = "brief" }: { lang: Lang; idPrefix?: string }) {
   const t = copy[lang];
   const [params] = useSearchParams();
   const preset = TOPIC_TO_SERVICE[params.get("topic") ?? params.get("typ") ?? ""] ?? "web";
@@ -249,9 +244,9 @@ export function ContactBrief({ lang, idPrefix = "brief", headingLevel = 2 }: { l
 
   if (status === "success") {
     return (
-      <div className="enter border border-line bg-card p-6 sm:p-10" role="status">
+      <div className="enter" role="status">
         <FormStyles />
-        <h2 ref={doneRef} tabIndex={-1} className="t-h2 max-w-[22ch] no-ring">{t.doneTitle}</h2>
+        <h2 ref={doneRef} tabIndex={-1} className="t-h2 max-w-[22ch] scroll-mt-36 no-ring">{t.doneTitle}</h2>
         {sent.slot && <p className="mt-4 max-w-[52ch] text-[17px] first-letter:uppercase">{t.doneCall(slotLabel(sent.slot, lang), sent.phone)}</p>}
         {sent.email && <p className="mt-2 text-[17px]">{t.doneMail(sent.email)}</p>}
         <div className="mt-8">
@@ -261,32 +256,31 @@ export function ContactBrief({ lang, idPrefix = "brief", headingLevel = 2 }: { l
     );
   }
 
-  const H = `h${headingLevel}` as "h2" | "h3";
-
   return (
-    <form onSubmit={submit} noValidate className="relative border border-line bg-card p-6 sm:p-10" aria-labelledby={`${idPrefix}-legend`}>
+    <form onSubmit={submit} noValidate className="brief-form relative" aria-labelledby={`${idPrefix}-legend`}>
       <FormStyles />
       <ChipStyles />
       <Honeypot id={`${idPrefix}-website`} value={honeypot} onChange={setHoneypot} label={t.honeypot} />
 
-      <fieldset className="mt-4">
+      <fieldset>
         <legend id={`${idPrefix}-legend`} className="sr-only">{t.legend}</legend>
-        <p className="brief-sentence">
+        <div className="brief-sentence">
           {t.sentence[0]}{" "}
-          <ChipSelect id={`${idPrefix}-service`} label={t.chipService} value={service} options={SERVICES[lang]} onChange={setService} accent="tomato" icon="code" />{" "}
+          <ChipSelect id={`${idPrefix}-service`} label={t.chipService} value={service} options={SERVICES[lang]} onChange={setService} accent="tomato" icon={SourceCodeIcon} />{" "}
           {t.sentence[1]}{" "}
-          <ChipSelect id={`${idPrefix}-field`} label={t.chipField} value={field} options={FIELDS[lang]} onChange={setField} accent="butter" icon="sparkle" />
+          <ChipSelect id={`${idPrefix}-field`} label={t.chipField} value={field} options={FIELDS[lang]} onChange={setField} accent="butter" icon={Store01Icon} />
           {lang === "en" ? "" : " "}
           {t.sentence[2]}{" "}
-          <ChipSelect id={`${idPrefix}-budget`} label={t.chipBudget} value={budget} options={BUDGETS[lang]} onChange={setBudget} accent="bubblegum" icon="arrow" />
+          <ChipSelect id={`${idPrefix}-budget`} label={t.chipBudget} value={budget} options={BUDGETS[lang]} onChange={setBudget} accent="bubblegum" icon={Wallet01Icon} />
           {t.sentence[3]}
-        </p>
+        </div>
       </fieldset>
 
-      <div className="mt-10 grid gap-6 border-t border-line pt-8 sm:grid-cols-2">
+      <div className="mt-12 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
         <Field lang={lang} label={t.name} f={form.field("name")} autoComplete="name" placeholder={t.namePh} required />
         <Field lang={lang} label={t.email} f={form.field("email")} type="email" inputMode="email" autoComplete="email" placeholder={t.emailPh} required />
         <Field
+          className="sm:col-span-2 lg:col-span-1"
           lang={lang}
           label={t.phone}
           optional={!slot}
@@ -295,24 +289,18 @@ export function ContactBrief({ lang, idPrefix = "brief", headingLevel = 2 }: { l
           inputMode="tel"
           autoComplete="tel"
           placeholder={t.phonePh}
-          hint={slot ? undefined : t.phoneHint}
           required={!!slot}
         />
-        <div className="sm:col-span-2">
-          <AreaField lang={lang} label={t.message} optional f={form.field("message")} rows={4} placeholder={t.messagePh} />
-        </div>
-        <div className="sm:col-span-2">
-          <PersonPicker lang={lang} value={person} onChange={setPerson} name={`${idPrefix}-person`} />
-        </div>
+        <AreaField className="sm:col-span-2 lg:col-span-3" lang={lang} label={t.message} optional f={form.field("message")} rows={3} placeholder={t.messagePh} />
       </div>
 
-      {/* Optional: book a 15-minute call with the same message */}
-      <section className="mt-10 border-t border-line pt-8" aria-labelledby={`${idPrefix}-call`}>
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <H id={`${idPrefix}-call`} className="t-h3">{t.callTitle}</H>
-            <p className="mt-2 max-w-[48ch] text-[17px]">{t.callText}</p>
-          </div>
+      <div className="mt-8 grid items-start gap-x-6 gap-y-8 lg:grid-cols-3">
+        <div className="lg:col-span-2">
+          <PersonPicker lang={lang} value={person} onChange={setPerson} name={`${idPrefix}-person`} />
+        </div>
+        {/* Optional: book a 15-minute call with the same message */}
+        <div>
+          <p id={`${idPrefix}-call`} className="mb-2 text-[15px] font-medium">{t.callTitle}</p>
           <button
             type="button"
             onClick={() => {
@@ -324,43 +312,45 @@ export function ContactBrief({ lang, idPrefix = "brief", headingLevel = 2 }: { l
             }}
             aria-expanded={callOpen}
             aria-controls={`${idPrefix}-slots`}
-            className="press inline-flex min-h-12 items-center gap-2 border border-input-border bg-background px-5 text-[15px] font-medium duration-150 hover-line"
+            aria-describedby={`${idPrefix}-call`}
+            className="brief-call press"
           >
-            {callOpen ? <X size={16} {...iconProps} aria-hidden="true" /> : <CalendarClock size={16} {...iconProps} aria-hidden="true" />}
             {callOpen ? t.callClose : t.callOpen}
+            {callOpen ? <X size={18} {...iconProps} aria-hidden="true" /> : <CalendarClock size={18} {...iconProps} aria-hidden="true" />}
           </button>
         </div>
+      </div>
 
-        {callOpen && (
-          <div id={`${idPrefix}-slots`} className="enter mt-8">
-            <SlotPicker
-              lang={lang}
-              idPrefix={`${idPrefix}-sp`}
-              compact
-              days={slots.days}
-              failed={slots.failed}
-              reload={() => void slots.reload()}
-              date={date}
-              slot={slot}
-              onDate={(d) => {
-                setDate(d);
-                setSlot(null);
-              }}
-              onSlot={setSlot}
-              headingLevel={3}
-            />
-            {slot && (
-              <p className="enter mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 border-l-2 border-lead bg-background px-4 py-3 text-[17px]" aria-live="polite">
-                <span className="label">{t.picked}</span>
-                <span className="font-medium first-letter:uppercase">{slotLabel(slot, lang)}</span>
-                <button type="button" onClick={() => setSlot(null)} className="ml-auto inline-flex min-h-11 items-center text-[15px] text-muted-foreground underline underline-offset-4 hover:text-foreground">
-                  {t.unpick}
-                </button>
-              </p>
-            )}
-          </div>
-        )}
-      </section>
+      {callOpen && (
+        <div id={`${idPrefix}-slots`} className="enter mt-10">
+          <SlotPicker
+            lang={lang}
+            idPrefix={`${idPrefix}-sp`}
+            compact
+            days={slots.days}
+            failed={slots.failed}
+            reload={() => void slots.reload()}
+            date={date}
+            slot={slot}
+            onDate={(d) => {
+              setDate(d);
+              setSlot(null);
+            }}
+            onSlot={setSlot}
+            headingLevel={3}
+          />
+          {slot && (
+            <p className="enter mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-[17px]" aria-live="polite">
+              <span>
+                {t.picked}: <span className="font-medium">{slotLabel(slot, lang)}</span>
+              </span>
+              <button type="button" onClick={() => setSlot(null)} className="inline-flex min-h-11 items-center text-[15px] underline underline-offset-4">
+                {t.unpick}
+              </button>
+            </p>
+          )}
+        </div>
+      )}
 
       {status === "error" && (
         <div className="mt-8">
@@ -371,11 +361,11 @@ export function ContactBrief({ lang, idPrefix = "brief", headingLevel = 2 }: { l
         </div>
       )}
 
-      <div className="mt-10 flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm">{t.note}</p>
+      <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
         <SplitButton type="submit" disabled={status === "sending"}>
           {status === "sending" ? t.sending : slot ? t.sendCall : t.send}
         </SplitButton>
+        <p>{t.note}</p>
       </div>
     </form>
   );
