@@ -300,7 +300,7 @@ export function ClosingCta({
           className="relative isolate overflow-hidden border border-line bg-paper px-6 py-14 text-charcoal sm:px-12 sm:py-20 lg:px-16"
           style={{ ["--fg" as string]: "var(--charcoal)" }}
         >
-          <Blinds fade="left" className="pointer-events-none absolute inset-0 -z-10" />
+          <Blinds fade="left" className="blinds-day pointer-events-none absolute inset-0 -z-10" />
           <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <h2 id="cta-title" className="t-h2 max-w-2xl">{title}</h2>

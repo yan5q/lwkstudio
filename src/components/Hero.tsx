@@ -130,7 +130,7 @@ export function Hero() {
   );
 
   const lockupFounders = (
-    <div className="mt-4 text-charcoal">
+    <div className="mt-4">
       <span className="text-[0.9375rem] font-medium">
         {people.map((p) => p.name).join(lang === "en" ? " & " : " a ")}
       </span>
@@ -143,7 +143,7 @@ export function Hero() {
       <SEO title={t.seoTitle} description={t.seoDescription} rawTitle />
 
       {/* Light from the right, fading into Paper (desktop). */}
-      <Blinds fade="left" className="hero-light absolute inset-y-0 right-0 hidden w-[60%] lg:block" />
+      <Blinds fade="left" className="hero-light absolute inset-y-0 right-0 hidden w-[75%] lg:block" />
 
       <div className="relative mx-auto grid w-full max-w-(--page-max) grid-cols-1 px-(--gutter) pt-32 pb-12 lg:min-h-[100svh] lg:grid-cols-12 lg:gap-6 lg:pt-44 lg:pb-20">
         <div className="flex flex-col justify-center lg:col-span-7">
@@ -171,8 +171,8 @@ export function Hero() {
 
         {/* Desktop: the overlap lockup sits on the light. */}
         <div className="relative hidden flex-col justify-end lg:col-span-5 lg:flex">
-          <div data-hero-lockup className="ml-auto text-charcoal">
-            <Logo variant="lockupA" height={176} title="lwk studio" />
+          <div data-hero-lockup className="on-blinds ml-auto">
+            <Logo variant="lockupA" height={176} title="lwk studio" style={{ width: "min(508px, 35.3vw)", height: "auto", aspectRatio: "1559.81 / 539.99" }} />
             {lockupFounders}
           </div>
         </div>
@@ -181,7 +181,7 @@ export function Hero() {
       {/* Phone and tablet: the light becomes a full-bleed band under the buttons. */}
       <div className="relative h-72 overflow-hidden sm:h-80 lg:hidden">
         <Blinds fade="none" className="hero-light absolute inset-0" />
-        <div data-hero-lockup className="absolute bottom-6 left-(--gutter) text-charcoal">
+        <div data-hero-lockup className="absolute bottom-6 left-(--gutter) on-blinds">
           <Logo variant="lockupA" height={104} title="lwk studio" />
           {lockupFounders}
         </div>

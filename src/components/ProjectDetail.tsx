@@ -410,7 +410,7 @@ function CaseStudy({ w, all, shot, setShot }: { w: Work; all: Work[]; shot: numb
               to={lp("/contact", lang)}
               className="group relative flex min-h-44 flex-col justify-between overflow-hidden bg-foreground p-6 text-background"
             >
-              <Blinds bands={8} fade="left" className="pointer-events-none absolute inset-y-0 right-0 w-2/3 opacity-90" />
+              <Blinds bands={8} fade="left" className="blinds-day pointer-events-none absolute inset-y-0 right-0 w-2/3 opacity-90" />
               <span className="label relative text-background/70">{t.askKicker}</span>
               <span className="relative mt-8 flex items-end justify-between gap-4">
                 <span className="max-w-[18ch] text-xl font-medium">{t.ask}</span>

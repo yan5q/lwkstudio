@@ -150,7 +150,7 @@ function BlindsBands({ bands }: { bands: number }) {
         ["--i" as string]: i,
       }}
     >
-      <div className="blinds-light" style={{ top: `${-i * 100}%`, bottom: "auto", height: `${bands * 100}%` }} />
+      <div className="blinds-light" style={{ top: `calc(${-i * 100}% - 48px)`, bottom: "auto", height: `calc(${bands * 100}% + 96px)` }} />
     </div>
   ));
 }

@@ -85,7 +85,7 @@ export function ProjectCard({ project: raw }: { project: Project & { owner?: Own
         ) : (
           <div className="relative flex h-full w-full items-end overflow-hidden p-5">
             <Blinds bands={6} fade="left" className="absolute inset-0 opacity-80" />
-            <span className="relative font-display text-2xl font-semibold leading-tight text-charcoal">
+            <span className="relative on-blinds font-display text-2xl font-semibold leading-tight">
               {project.title.split(" - ")[0]}
             </span>
           </div>

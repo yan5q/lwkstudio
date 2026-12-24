@@ -92,7 +92,7 @@ export function AboutPage() {
                 {t.lead}
               </p>
             </div>
-            <div data-reveal className="mt-12 hidden items-end justify-end text-charcoal lg:col-span-4 lg:mt-0 lg:flex">
+            <div data-reveal className="mt-12 hidden items-end justify-end on-blinds lg:col-span-4 lg:mt-0 lg:flex">
               <Logo variant="lockupB" height={120} title="lwk studio" />
             </div>
           </div>
@@ -168,7 +168,7 @@ export function AboutPage() {
             </div>
             <div className="relative min-h-56 overflow-hidden border border-border lg:col-span-5 lg:col-start-8">
               <Blinds bands={9} fade="none" className="absolute inset-0" />
-              <span className="label absolute bottom-4 left-4 text-charcoal tabular">50.08° N · 14.42° E</span>
+              <span className="on-blinds absolute bottom-4 left-4 text-sm tabular">50.08° N · 14.42° E</span>
             </div>
           </div>
         </section>
