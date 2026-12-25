@@ -39,7 +39,7 @@ const copy = {
     toc: "Obsah",
     writtenBy: "Napsal",
     ctaTitle: "Řešíte něco podobného?",
-    ctaText: "Napište nám pár vět o tom, co potřebujete. Ozveme se s návrhem a cenou předem.",
+    ctaText: "Napište nám pár vět o tom, co potřebujete. Ozveme se s\u00a0návrhem a cenou předem.",
     cta: "Napsat nám",
     tags: "Štítky",
     posts: "Články",
@@ -326,7 +326,7 @@ export function BlogPostPage() {
             <Markdown source={post.body ?? ""} className={`max-w-[68ch] ${headings.length >= 3 ? "lg:col-span-8 lg:col-start-5" : "lg:col-span-8 lg:col-start-3"}`} />
           </div>
 
-          <footer className="mt-20 grid grid-cols-1 gap-6 border-t border-line pt-10 lg:grid-cols-12">
+          <footer className="mt-20 grid grid-cols-1 gap-x-6 gap-y-12 border-t border-line pt-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <p className="label">{t.writtenBy}</p>
               <div className="mt-3">
@@ -334,8 +334,8 @@ export function BlogPostPage() {
               </div>
               <p className="mt-3 max-w-[40ch]">{author.focus[lang]}</p>
             </div>
-            <div className="border border-line bg-card p-6 lg:col-span-7 lg:p-8">
-              <p className="t-h3 text-foreground">{t.ctaTitle}</p>
+            <div className="lg:col-span-7">
+              <p className="t-h2 text-foreground">{t.ctaTitle}</p>
               <p className="mt-3 max-w-[48ch]">{t.ctaText}</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <SplitButton to={lp("/contact", lang)}>{t.cta}</SplitButton>

@@ -6,7 +6,8 @@ import { SEO } from "@/components/SEO";
 import { Process } from "@/components/Process";
 import { SectionHeader } from "@/components/SectionHeader";
 import { FounderCard } from "@/components/home/FounderCard";
-import { Blinds, Rebus, SplitButton, Tag, TicksButton } from "@/components/brand";
+import { Blinds, Rebus, Tag } from "@/components/brand";
+import { ClosingCta } from "@/components/landing";
 import { Logo } from "@/components/Logo";
 import { company, people } from "@/data/site";
 import { principles, studioWhy } from "@/data/home";
@@ -28,8 +29,7 @@ const copy = {
     foundersText: "Firmu vedeme spolu, rovným dílem. Napište nebo zavolejte tomu, kdo je vám oborem blíž, nebo na společný e-mail.",
     principlesLabel: "Na čem stavíme",
     principlesTitle: "Jak pracujeme",
-    placeLabel: "Kde nás najdete",
-    placeTitle: company.city.cs,
+    placeTitle: "Potkáme se v\u00a0Praze nebo online",
     placeText:
       "Sídlíme v Praze. Schůzku domluvíme osobně nebo přes videohovor, s klienty mimo Prahu pracujeme na dálku: písemné shrnutí po každém kroku, hovor, kdykoli je potřeba.",
     studioEmail: "Společný e-mail",
@@ -51,8 +51,7 @@ const copy = {
     foundersText: "We run the company together, as equals. Write to or call whoever's field is closer to your project, or use the shared email.",
     principlesLabel: "What we build on",
     principlesTitle: "How we work",
-    placeLabel: "Where we are",
-    placeTitle: company.city.en,
+    placeTitle: "Meet us in Prague or online",
     placeText:
       "We're based in Prague, six hours ahead of New York and nine ahead of Los Angeles. We talk in English, by email or video call, and your mornings overlap with our afternoons. Every project gets a fixed price in US dollars before any work starts, and you own all the code and accounts when we're done.",
     studioEmail: "Shared email",
@@ -155,23 +154,13 @@ export function AboutPage() {
           </div>
         </section>
 
-        {/* Prague + next step */}
-        <section className="relative overflow-hidden border-t border-border">
-          <div className={`${container} relative grid grid-cols-1 gap-10 py-16 sm:py-[104px] lg:grid-cols-12 lg:gap-6`}>
-            <div className="lg:col-span-6">
-              <SectionHeader n="04" label={t.placeLabel} title={t.placeTitle} />
-              <p className="-mt-4 max-w-xl text-lg leading-[1.55]">{t.placeText}</p>
-              <div className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5">
-                <SplitButton to={t.cta.primaryTo}>{t.cta.primary}</SplitButton>
-                <TicksButton to={lp("/projects", lang)}>{t.cta.secondary}</TicksButton>
-              </div>
-            </div>
-            <div className="relative min-h-56 overflow-hidden border border-border lg:col-span-5 lg:col-start-8">
-              <Blinds bands={9} fade="none" className="absolute inset-0" />
-              <span className="on-blinds absolute bottom-4 left-4 text-sm tabular">50.08° N · 14.42° E</span>
-            </div>
-          </div>
-        </section>
+        <ClosingCta
+          title={t.placeTitle}
+          text={t.placeText}
+          to={t.cta.primaryTo}
+          label={t.cta.primary}
+          secondary={{ to: lp("/projects", lang), label: t.cta.secondary }}
+        />
       </main>
       <Footer />
     </>

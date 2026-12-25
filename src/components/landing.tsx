@@ -6,12 +6,13 @@
  * Each page sets its lead accent on its root (`leadStyle("cobalt")` from services/accents); the Split button's
  * tile, list bullets and the hero light follow it.
  */
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { type CSSProperties, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { fetchWithCache } from "@/lib/api";
 import { usePageReveal } from "@/hooks/usePageReveal";
 import type { Faq, Step } from "@/data/pages";
+import type { Accent } from "@/data/site";
 import { Blinds, SplitButton, TicksButton, container, iconProps } from "./brand";
 
 export const sectionY = "border-t border-line py-16 sm:py-[104px]";
@@ -57,6 +58,7 @@ export function PageHero({
   intro,
   actions,
   aside,
+  light = true,
   children,
 }: {
   crumbs?: { name: string; to?: string }[];
@@ -65,13 +67,15 @@ export function PageHero({
   intro?: ReactNode;
   actions?: ReactNode;
   aside?: ReactNode;
+  /** The Blinds on the right; off where the page below brings its own colour. */
+  light?: boolean;
   children?: ReactNode;
 }) {
   const root = useRef<HTMLElement>(null);
   usePageReveal(root);
   return (
     <section ref={root} className={`relative isolate overflow-hidden ${heroTop}`} aria-labelledby="page-title">
-      {!aside && (
+      {!aside && light && (
         <Blinds
           animate
           className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[52%] opacity-90 md:block"
@@ -167,7 +171,26 @@ export function FaqList({ faq }: { faq: Faq[] }) {
   );
 }
 
-/** "[01] Name ... meta ↗" rows, for lists of services, industries and other pages. */
+const rowAccents = ["tomato", "apricot", "bubblegum", "butter", "pool", "cobalt"] as const;
+
+/**
+ * The arrow of a link row or card. When its `.arrow-host` is hovered or focused, a colour tile grows
+ * from the corner the arrow comes from, the arrow leaves up right and a fresh one follows it in.
+ */
+export function ArrowTile({ i = 0, accent = rowAccents[i % rowAccents.length], className = "" }: { i?: number; accent?: Accent; className?: string }) {
+  return (
+    <span
+      className={`arrow-tile ${className}`}
+      style={{ "--tile": `var(--${accent})`, "--tile-ink": accent === "cobalt" ? "var(--paper)" : "var(--charcoal)" } as CSSProperties}
+      aria-hidden="true"
+    >
+      <ArrowUpRight size={20} {...iconProps} />
+      <ArrowUpRight size={20} {...iconProps} />
+    </span>
+  );
+}
+
+/** Name ... meta and an arrow: rows for lists of services, industries and other pages. */
 export function IndexRows({
   items,
   label,
@@ -178,22 +201,21 @@ export function IndexRows({
   columns?: 1 | 2;
 }) {
   return (
-    <ul aria-label={label} className={`grid grid-cols-1 gap-x-10 border-b border-line ${columns === 2 ? "md:grid-cols-2" : ""}`}>
+    <ul aria-label={label} className={`grid grid-cols-1 gap-x-10 pt-px ${columns === 2 ? "md:grid-cols-2" : ""}`}>
       {items.map((it, i) => (
-        <li key={it.to} className="border-t border-line">
-          <Link to={it.to} className="group grid min-h-16 grid-cols-[auto_1fr_auto] items-baseline gap-x-4 py-5">
-            <span className="font-mono text-[13px] tabular-nums text-accent-text">[{String(i + 1).padStart(2, "0")}]</span>
+        <li key={it.to} className="-mt-px border-y border-line">
+          <Link to={it.to} className="arrow-host index-row flex h-full min-h-16 items-center justify-between gap-6 py-4">
             <span className="min-w-0">
-              <span className="flex items-center gap-3 text-lg font-medium text-foreground underline-offset-4 group-hover:underline">
+              <span className="flex items-center gap-3 text-lg font-medium text-foreground">
                 {it.lead}
                 {it.title}
               </span>
               {it.text && <span className="mt-1 block leading-[1.5]">{it.text}</span>}
-              {it.meta && <span className="mt-1 block font-mono text-sm tabular-nums text-foreground sm:hidden">{it.meta}</span>}
+              {it.meta && <span className="mt-1 block tabular-nums text-foreground sm:hidden">{it.meta}</span>}
             </span>
-            <span className="flex items-center gap-3 self-center">
-              {it.meta && <span className="hidden font-mono text-sm tabular-nums text-foreground sm:inline">{it.meta}</span>}
-              <ArrowUpRight size={18} {...iconProps} aria-hidden="true" className="text-muted-foreground transition-transform duration-150 ease-[var(--ease-out)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
+            <span className="flex shrink-0 items-center gap-4">
+              {it.meta && <span className="hidden tabular-nums text-foreground sm:inline">{it.meta}</span>}
+              <ArrowTile i={i} />
             </span>
           </Link>
         </li>
@@ -276,9 +298,12 @@ export function ExampleProjects({ titles, note }: { titles: string[]; note?: str
 
 /* -------------------------------------------------------------- closing */
 
+/** Czech typography: a one-letter preposition never hangs at the end of a line. */
+const tie = (s: string) => s.replace(/(^|\s)([ksvzouai])\s/gi, "$1$2\u00a0");
+
 /**
- * The page's last word: a card lit by the Blinds, Charcoal text on the light in both modes,
- * one Split button and a Ticks button next to it.
+ * The page's last word: a big question on the open page, what happens next beside it,
+ * one Split button and a Ticks button. No panel, the size of the type does the work.
  */
 export function ClosingCta({
   title,
@@ -294,22 +319,14 @@ export function ClosingCta({
   secondary?: { to: string; label: string } | null;
 }) {
   return (
-    <section className="py-16 sm:py-[104px]" aria-labelledby="cta-title">
-      <div className={container}>
-        <div
-          className="relative isolate overflow-hidden border border-line bg-paper px-6 py-14 text-charcoal sm:px-12 sm:py-20 lg:px-16"
-          style={{ ["--fg" as string]: "var(--charcoal)" }}
-        >
-          <Blinds fade="left" className="blinds-day pointer-events-none absolute inset-0 -z-10" />
-          <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <h2 id="cta-title" className="t-h2 max-w-2xl">{title}</h2>
-              <p className="mt-5 max-w-xl text-lg leading-[1.55] text-charcoal">{text}</p>
-            </div>
-            <div className="flex flex-wrap gap-4 lg:col-span-5 lg:justify-end">
-              <SplitButton to={to}>{label}</SplitButton>
-              {secondary && <TicksButton to={secondary.to}>{secondary.label}</TicksButton>}
-            </div>
+    <section className="pt-20 pb-24 lg:pt-28 lg:pb-36" aria-labelledby="cta-title">
+      <div className={`${container} grid gap-x-6 gap-y-8 lg:grid-cols-12 lg:items-end`}>
+        <h2 id="cta-title" className="cta-title t-h1 lg:col-span-7">{title}</h2>
+        <div className="lg:col-span-5">
+          <p className="max-w-[34rem] text-lg leading-[1.5] lg:text-xl">{typeof text === "string" ? tie(text) : text}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-5">
+            <SplitButton to={to}>{label}</SplitButton>
+            {secondary && <TicksButton to={secondary.to}>{secondary.label}</TicksButton>}
           </div>
         </div>
       </div>

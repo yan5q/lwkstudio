@@ -80,23 +80,13 @@ export function IndustryPage() {
                   title="Klikací ukázka"
                   text={`${demo.kind}. Vyzkoušejte si ho jako zákazník: ${demo.tryIt.map((t) => t.charAt(0).toLowerCase() + t.slice(1)).join(", ")}.`}
                 />
-                <p className="label mt-5 normal-case">{demo.business} je smyšlená firma a formuláře v ukázce nic neodesílají.</p>
+                <p className="mt-5 max-w-xl">{demo.business} je smyšlená firma a formuláře v ukázce nic neodesílají.</p>
                 <TicksButton to={`/ukazky/${demo.slug}`} className="mt-8">Otevřít ukázku</TicksButton>
               </div>
-              <Link
-                to={`/ukazky/${demo.slug}`}
-                className="group block overflow-hidden border border-line lg:col-span-7"
-                style={{ background: demo.swatch[0] }}
-                aria-label={`Otevřít ukázku ${demo.business}`}
-              >
-                <img
-                  src={`/ukazky/${demo.slug}.jpg`}
-                  alt=""
-                  width={1280}
-                  height={800}
-                  loading="lazy"
-                  className="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-[1.02]"
-                />
+              <Link to={`/ukazky/${demo.slug}`} className="demo-link demo-wide lg:col-span-7" aria-label={`Otevřít ukázku ${demo.business}`}>
+                <span className={`demo-field bg-tile-${demo.accent}`}>
+                  <img src={`/ukazky/${demo.slug}.jpg`} alt="" width={1280} height={800} loading="lazy" decoding="async" />
+                </span>
               </Link>
             </div>
           </section>

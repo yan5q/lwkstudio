@@ -818,6 +818,50 @@ body:has(.site-footer) { padding-bottom: 0; }
 
 }
 
+/* Link rows and cards: the arrow's tile and the row's line (see ArrowTile, IndexRows) */
+.arrow-tile { position: relative; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; flex-shrink: 0; overflow: hidden; color: var(--fg); }
+.arrow-tile::before { content: ""; position: absolute; inset: 0; background: var(--tile); transform: scale(0); transform-origin: 0 100%; transition: transform 340ms var(--ease-out); }
+.arrow-tile > svg { position: relative; grid-area: 1 / 1; transition: transform 420ms var(--ease-out), color 160ms var(--ease-out); }
+.arrow-tile > svg + svg { transform: translate(-2.25rem, 2.25rem); }
+.index-row { position: relative; }
+.index-row::after { content: ""; position: absolute; inset: auto 0 -1px; height: 1px; background: var(--fg); transform: scaleX(0); transform-origin: 0 50%; transition: transform 480ms var(--ease-out); }
+.arrow-host:is(:focus-visible, :active) .arrow-tile { color: var(--tile-ink); }
+.arrow-host:is(:focus-visible, :active) .arrow-tile::before, .index-row:is(:focus-visible, :active)::after { transform: none; }
+.arrow-host:is(:focus-visible, :active) .arrow-tile > svg:first-child { transform: translate(2.25rem, -2.25rem); }
+.arrow-host:is(:focus-visible, :active) .arrow-tile > svg + svg { transform: none; transition-delay: 60ms; }
+@media (hover: hover) and (pointer: fine) {
+  .arrow-host:hover .arrow-tile { color: var(--tile-ink); }
+  .arrow-host:hover .arrow-tile::before, .index-row:hover::after { transform: none; }
+  .arrow-host:hover .arrow-tile > svg:first-child { transform: translate(2.25rem, -2.25rem); }
+  .arrow-host:hover .arrow-tile > svg + svg { transform: none; transition-delay: 60ms; }
+}
+@media (prefers-reduced-motion: reduce) { .arrow-tile::before, .arrow-tile > svg, .index-row::after { transition: none; } }
+
+/* Demos: each site sits in a flat colour field and runs off its edge, like prints on a studio wall */
+.demo-grid { display: grid; gap: 3.5rem 1.5rem; }
+.demo-link { display: block; }
+.demo-field { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3; }
+.demo-field > img { position: absolute; top: 10%; left: 8%; width: 125%; max-width: none; height: auto; transition: transform 700ms var(--ease-out); }
+@media (min-width: 640px) {
+  .demo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .demo-full { grid-column: 1 / -1; }
+  .demo-full .demo-field { aspect-ratio: 2 / 1; }
+  .demo-full .demo-field > img { left: 12%; width: 76%; }
+}
+@media (min-width: 1024px) {
+  .demo-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 5.5rem; }
+  .demo-narrow { grid-column: span 5; }
+  .demo-wide { grid-column: span 7; }
+  .demo-narrow .demo-field, .demo-wide .demo-field { aspect-ratio: auto; height: min(28vw, 29.5rem); }
+  .demo-wide .demo-field > img { width: 84%; }
+  .demo-full .demo-field { aspect-ratio: 2.2 / 1; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .demo-link:hover .demo-field > img { transform: translateY(-3.5%); }
+}
+
+.cta-title { max-width: 13ch; font-size: clamp(2.25rem, 5.2vw, 5rem); line-height: 1.02; text-wrap: balance; }
+
 /* Footer: plain links on top, the wordmark as a row of keys at the bottom */
 .footer-pitch { max-width: 26ch; font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.35; font-weight: 500; letter-spacing: -0.01em; text-wrap: pretty; }
 .footer-head { margin-bottom: .75rem; font-size: .9375rem; color: var(--muted-text); }

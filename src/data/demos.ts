@@ -3,6 +3,7 @@
  * Every business here is made up. The demos show what a site can do, not a real client.
  */
 import { industries, serviceBySlug } from "./pages";
+import type { Accent } from "./site";
 
 export interface DemoInfo {
   /** Same slug as the industry page */
@@ -13,8 +14,8 @@ export interface DemoInfo {
   kind: string;
   /** What a visitor can click through */
   tryIt: string[];
-  /** Two colours for the overview card: background and ink */
-  swatch: [string, string];
+  /** The flat brand colour the screenshot sits in */
+  accent: Accent;
 }
 
 export const demos: DemoInfo[] = [
@@ -23,63 +24,63 @@ export const demos: DemoInfo[] = [
     business: "Rekonstrukce Vrba",
     kind: "Web řemeslné firmy s realizacemi a poptávkou",
     tryIt: ["Filtr realizací podle typu práce", "Orientační kalkulačka ceny", "Poptávka s fotkou z telefonu"],
-    swatch: ["#1f2a24", "#e8ff5a"],
+    accent: "butter",
   },
   {
     slug: "gastro",
     business: "Pivnice Na Mlýnku",
     kind: "Web hospody s denním menu a rezervací stolu",
     tryIt: ["Denní menu po dnech v týdnu", "Stálý lístek s filtrem", "Rezervace stolu na čas"],
-    swatch: ["#f3ead8", "#7a2e12"],
+    accent: "tomato",
   },
   {
     slug: "e-shopy",
     business: "Pražírna Kopec",
     kind: "E-shop malé pražírny kávy",
     tryIt: ["Filtr podle chuti a přípravy", "Detail produktu s gramáží", "Funkční košík a pokladna"],
-    swatch: ["#efe9e1", "#2b1d14"],
+    accent: "cobalt",
   },
   {
     slug: "prezentacni-weby",
     business: "Účetní kancelář Rovnováha",
     kind: "Prezentační web služby s ceníkem",
     tryIt: ["Přepínač ceníku pro OSVČ a firmy", "Časté otázky", "Kontaktní formulář"],
-    swatch: ["#eef1f6", "#1d3b6e"],
+    accent: "apricot",
   },
   {
     slug: "realitni-makleri",
     business: "Tereza Holá, reality",
     kind: "Web realitní makléřky s vlastní nabídkou",
     tryIt: ["Nabídka s filtrem a řazením", "Detail nemovitosti", "Odhad ceny pro prodávající"],
-    swatch: ["#f7f4ef", "#1b1b1b"],
+    accent: "pool",
   },
   {
     slug: "autoservisy",
     business: "Autoservis Pístek",
     kind: "Web autoservisu s objednáním a poptávkou dílů",
     tryIt: ["Objednání do servisu na termín", "Poptávka dílu podle vozu", "Ceník servisních úkonů"],
-    swatch: ["#111316", "#ff5b1f"],
+    accent: "bubblegum",
   },
   {
     slug: "doprava-a-kuryri",
     business: "Rychlík kurýři",
     kind: "Interní aplikace na plánování směn",
     tryIt: ["Týdenní rozpis směn", "Pohled admina a řidiče", "Neobsazené směny na jeden klik"],
-    swatch: ["#0f1a2b", "#5ad1ff"],
+    accent: "cobalt",
   },
   {
     slug: "salony-krasy",
     business: "Salon Zrcadlo",
     kind: "Web kadeřnictví s online rezervací",
     tryIt: ["Výběr služby a kadeřnice", "Volné termíny v kalendáři", "Ceník podle délky vlasů"],
-    swatch: ["#f4ece8", "#5b2a3a"],
+    accent: "tomato",
   },
   {
     slug: "ubytovani",
     business: "Chalupa Pod Smrkem",
     kind: "Web penzionu s kalendářem obsazenosti",
     tryIt: ["Pokoje s vybavením", "Kalendář volných termínů", "Výpočet ceny pobytu"],
-    swatch: ["#e7ece4", "#24402f"],
+    accent: "butter",
   },
 ];
 
