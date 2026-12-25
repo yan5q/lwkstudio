@@ -798,6 +798,8 @@ h3.font-sans, h2.font-sans { font-family: var(--font-sans); letter-spacing: 0; }
   .nav-grid .nav-cell { --nav-px: .75rem; --nav-gap: .5rem; }
   .nav-grid .nav-arrow { display: none; }
 }
+/* below this the five tiles and the wordmark do not fit side by side */
+@media (min-width: 1024px) and (max-width: 1151px) { .nav-grid .nav-tile { display: none; } }
 
 /* SplitText line masks: room for overhanging glyphs while a title rises in. The padding is
    cancelled by negative margins; the title becomes a flex column while split because

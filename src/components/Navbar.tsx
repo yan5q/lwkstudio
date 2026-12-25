@@ -2,8 +2,9 @@
  * Navigation (brand manual 04.6–04.9).
  * Desktop: logo and link grid sit in the page container (--page-max wide, --gutter sides), so
  * they line up with the body's edges. The logo is
- * its own fixed layer with mix-blend-mode: difference (a shared wrapper would isolate it).
- * Phones: a dock at the bottom within thumb reach, same links, same order.
+ * its own layer with mix-blend-mode: difference (a shared wrapper would isolate it).
+ * Phones: a dock at the bottom within thumb reach, same links, same order. It carries the
+ * monogram, so the wordmark on top simply scrolls away with the page.
  * Max five links; the Tomato cell / arrow tile is the one contact action.
  */
 import { useEffect, useState } from "react";
@@ -111,8 +112,8 @@ function UtilCell() {
   );
 }
 
-/** One row of the fixed top bar, laid out exactly like the page container. */
-const barRow = "pointer-events-none fixed inset-x-0 top-(--nav-top) z-50 mx-auto flex h-11 w-full max-w-(--page-max) items-center px-(--gutter)";
+/** One row of the top bar, laid out exactly like the page container. */
+const barRow = "pointer-events-none inset-x-0 top-(--nav-top) z-50 mx-auto flex h-11 w-full max-w-(--page-max) items-center px-(--gutter)";
 
 export function Navbar() {
   const lang = useLang();
@@ -138,15 +139,15 @@ export function Navbar() {
 
   return (
     <>
-      {/* Logo: its own fixed layer so it blends against whatever is under it */}
-      <div className={`${barRow} mix-blend-difference`}>
+      {/* Logo: its own layer so it blends against whatever is under it */}
+      <div className={`${barRow} absolute mix-blend-difference lg:fixed`}>
         <Link to={lp("/", lang)} aria-label={t.home} className="pointer-events-auto inline-flex min-h-11 items-center text-paper">
           <Logo variant="wordmark" height={30} title="" />
         </Link>
       </div>
 
       {/* Desktop: the link grid, right edge on the container's right edge */}
-      <nav aria-label={t.nav} className={`${barRow} hidden justify-end lg:flex`}>
+      <nav aria-label={t.nav} className={`${barRow} fixed !hidden justify-end lg:!flex`}>
         <ul className="nav-grid pointer-events-auto flex">
           {t.links.map((item) => {
             const current = isCurrent(item.href);
