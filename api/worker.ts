@@ -29,7 +29,8 @@ const LEGAL_PAGES = ['/zasady-ochrany-osobnich-udaju', '/obchodni-podminky', '/z
 const isPageRequest = (req: Request, pathname: string) =>
   (req.method === 'GET' || req.method === 'HEAD') &&
   !/\.[a-z0-9]{1,8}$/i.test(pathname) &&
-  (req.headers.get('accept')?.includes('text/html') ?? false)
+  // link previews (Facebook, WhatsApp, Slack) ask for */* or send no Accept at all
+  /text\/html|\*\/\*/.test(req.headers.get('accept') || '*/*')
 
 const clip = (s: string, n = 200) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s)
 
