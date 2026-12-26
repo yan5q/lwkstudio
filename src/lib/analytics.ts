@@ -18,8 +18,11 @@ declare global {
   }
 }
 
-/** The admin and the client zone (its sign-in link carries a token) are never measured. */
-export const isPrivatePath = (path: string) => /^\/(admin|klient)(\/|$)/.test(path);
+/**
+ * The admin and the client zone (its sign-in link carries a token) are never measured.
+ * Neither is /dekujeme when somebody just opens it: only a sent form counts there.
+ */
+export const isPrivatePath = (path: string) => /^\/(admin|klient|dekujeme)(\/|$)/.test(path);
 
 /** Only the live site is measured, so local development does not count as visits. */
 export const analyticsOn = /^(www\.)?lwkstudio\.com$/.test(window.location.hostname);
@@ -97,8 +100,14 @@ export function track(name: string, params: Record<string, string> = {}) {
   if (started && readConsent()?.analytics && !isPrivatePath(window.location.pathname)) gtag("event", name, params);
 }
 
-/** A form that really reached us. This is the conversion to import into Google Ads. */
-export const trackLead = (form: "kontakt" | "poptavka" | "rezervace" | "pece-o-web") => track("generate_lead", { form });
+/**
+ * A form that really reached us: the conversion for Google Ads. The ad wizard only takes a page
+ * address, so the same moment is also reported as a view of /dekujeme.
+ */
+export function trackLead(form: "kontakt" | "poptavka" | "rezervace" | "pece-o-web") {
+  track("generate_lead", { form });
+  track("page_view", { page_location: `${window.location.origin}/dekujeme`, page_title: "Děkujeme za zprávu" });
+}
 
 const OPEN = "cookie-settings";
 export const openCookieSettings = () => window.dispatchEvent(new Event(OPEN));

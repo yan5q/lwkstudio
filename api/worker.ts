@@ -93,8 +93,8 @@ app.on(['GET', 'HEAD'], '*', async (c) => {
     return null
   })
   let html = withPageMeta(await index.text(), url.pathname, dynamic)
-  // the admin and the client zone stay out of search results
-  if (/^\/(admin|klient)(\/|$)/.test(url.pathname)) {
+  // the admin, the client zone and the thank-you page stay out of search results
+  if (/^\/(admin|klient|dekujeme)(\/|$)/.test(url.pathname)) {
     html = html.replace(/<meta name="robots" content="[^"]*"\s*\/?>/, '<meta name="robots" content="noindex, nofollow" />')
   }
   return c.html(html, 200, { 'Cache-Control': 'public, max-age=0, must-revalidate' })

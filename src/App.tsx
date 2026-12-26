@@ -36,6 +36,7 @@ const ClientZonePage = lazy(() => import("@/pages/ClientZonePage").then(m => ({ 
 const ClientLinkPage = lazy(() => import("@/pages/ClientZonePage").then(m => ({ default: m.ClientLinkPage })));
 const BlogPage = lazy(() => import("@/pages/BlogPage").then(m => ({ default: m.BlogPage })));
 const BlogPostPage = lazy(() => import("@/pages/BlogPage").then(m => ({ default: m.BlogPostPage })));
+const ThanksPage = lazy(() => import("@/pages/ThanksPage").then(m => ({ default: m.ThanksPage })));
 const BookingPage = lazy(() => import("@/pages/BookingPage").then(m => ({ default: m.BookingPage })));
 
 function LoadingFallback() {
@@ -115,6 +116,7 @@ function App() {
             <Route path="/admin" element={<AdminDashboard />} />
             <Route path="/poptavka" element={<InquiryPage />} />
             <Route path="/rezervace" element={<BookingPage />} />
+            <Route path="/dekujeme" element={<ThanksPage />} />
             <Route path="/kalkulacka" element={<LostLeadsPage />} />
             <Route path="/audit-webu" element={<AuditPage />} />
             <Route path="/klient" element={<ClientZonePage />} />
