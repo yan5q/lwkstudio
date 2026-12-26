@@ -7,6 +7,8 @@ import {
 import { tools, type Tool, type ToolId } from "@/data/tools";
 import type { ShelfHandle } from "./three/toolShelf";
 import type { Accent } from "@/data/site";
+import { prefersReducedMotion } from "@/lib/firstPage";
+import { whenQuiet } from "@/lib/whenQuiet";
 
 /** Colour tile per tool, the same pairing of colour and icon as in the navbar. */
 const tiles: Record<ToolId, { accent: Accent; icon: IconSvgElement }> = {
@@ -53,7 +55,7 @@ export function ToolShelf({ items, label, className = "" }: Props) {
   const slots = useRef<(HTMLDivElement | null)[]>([]);
   const handle = useRef<ShelfHandle | null>(null);
   const [ready, setReady] = useState(false);
-  const [still, setStill] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [still, setStill] = useState(prefersReducedMotion);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -71,7 +73,8 @@ export function ToolShelf({ items, label, className = "" }: Props) {
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
         load.disconnect();
-        import("./three/toolShelf")
+        whenQuiet()
+          .then(() => import("./three/toolShelf"))
           .then(({ mountToolShelf }) => {
             if (cancelled || !canvas.current) return;
             handle.current = mountToolShelf(canvas.current, {

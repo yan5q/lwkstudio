@@ -168,7 +168,7 @@ export function InquiryPage() {
       <Navbar />
       <SEO
         title="Poptávka a orientační cena"
-        description="Odpovězte na pár otázek o svém webu, e-shopu nebo aplikaci a hned uvidíte orientační cenu. Nezávazně, do 24 hodin se ozveme s přesnou nabídkou. Lowkey Studio, Praha."
+        description="Odpovězte na pět otázek o svém webu, e-shopu nebo aplikaci a hned uvidíte orientační cenu. Nezávazně, přesnou nabídku pošleme do 24 hodin."
         keywords="poptávka webu, cena webu, kolik stojí web, cena e-shopu, cena mobilní aplikace, kalkulačka ceny webu"
       />
       <FormStyles />

@@ -13,8 +13,11 @@ export const company = {
   /** PLACEHOLDER: company email, replace once the mailbox exists. */
   email: "studio@lwkstudio.com",
   emailIsPlaceholder: true,
-  /** PLACEHOLDER: registration number (IČO) once the company is registered. */
-  ico: "",
+  /** Who runs the studio on paper: Denis's trade licence. */
+  operator: "Denis Řezníček",
+  ico: "29606144",
+  /** Not registered for VAT, so prices are final. Change this once that is no longer true. */
+  vat: { cs: "neplátce DPH", en: "not registered for VAT" },
 } as const;
 
 export interface Person {
@@ -34,12 +37,12 @@ export interface Person {
   photo?: string;
 }
 
-/** Two equal managing directors (jednatelé). */
+/** The two founders. */
 export const people: Person[] = [
   {
     id: "denis",
     name: "Denis Řezníček",
-    role: { cs: "Jednatel, vývojář", en: "Managing director, developer" },
+    role: { cs: "Zakladatel, vývojář", en: "Founder, developer" },
     focus: {
       cs: "Weby, webové aplikace, automatizace a backend.",
       en: "Websites, web apps, automation and backend.",
@@ -57,7 +60,7 @@ export const people: Person[] = [
   {
     id: "ondrej",
     name: "Ondřej Jansa",
-    role: { cs: "Jednatel, designér a vývojář", en: "Managing director, designer and developer" },
+    role: { cs: "Zakladatel, designér a vývojář", en: "Founder, designer and developer" },
     focus: {
       cs: "UI/UX design, frontend a nástroje s umělou inteligencí.",
       en: "UI/UX design, frontend and AI tooling.",
@@ -71,6 +74,9 @@ export const people: Person[] = [
     accent: "cobalt",
   },
 ];
+
+/** The address to show and link: the studio's own once its mailbox exists, Denis's until then. */
+export const contactEmail: string = company.emailIsPlaceholder ? people[0].email : company.email;
 
 export const personById = (id: Person["id"]) => people.find((p) => p.id === id)!;
 

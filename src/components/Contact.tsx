@@ -10,20 +10,20 @@ import { ContactBrief } from "./contact/ContactBrief";
 const copy = {
   cs: {
     title: ["Napište nám,", "ozveme se do 24 hodin."],
-    lead: "Lowkey Studio jsme dva jednatelé, Denis a Ondřej. Mluvíte přímo s námi, ne s obchodníkem. Sídlíme v Praze, pracujeme na dálku i osobně.",
+    lead: "Lowkey Studio jsme dva, Denis a Ondřej. Mluvíte přímo s námi, ne s obchodníkem. Sídlíme v Praze, pracujeme na dálku i osobně.",
     people: "Kdo jsme",
     studioMail: "Společný e-mail",
-    soon: "připravujeme",
+    where: "Kde sídlíme",
     place: "Praha, Česká republika",
     tools: "Čtyři cesty, jak začít",
     brief: "Napište nám",
   },
   en: {
     title: ["Tell us what you need,", "we reply within 24 hours."],
-    lead: "Lowkey Studio is two managing directors, Denis and Ondřej. You talk to us directly, not to a salesperson. Based in Prague, working remotely and in person.",
+    lead: "Lowkey Studio is two people, Denis and Ondřej. You talk to us directly, not to a salesperson. Based in Prague, working remotely and in person.",
     people: "Who we are",
     studioMail: "Studio email",
-    soon: "coming soon",
+    where: "Where we are",
     place: "Prague, Czech Republic",
     tools: "Four ways to start",
     brief: "Write to us",
@@ -66,27 +66,25 @@ export function Contact({ asPage = false }: { asPage?: boolean }) {
           </div>
         </div>
 
-        {/* Two equal managing directors */}
+        {/* The two founders */}
         <div className="mt-16 lg:mt-24">
           <h2 className="sr-only">{t.people}</h2>
           <PeopleGrid lang={lang} headingLevel={3} />
           <dl className="mt-6 flex flex-col gap-x-10 gap-y-2 border-y border-line py-4 sm:flex-row sm:flex-wrap sm:items-center">
-            <div className="flex items-center gap-3">
-              <dt className="label">{t.studioMail}</dt>
-              <dd className="flex min-h-11 items-center gap-3 text-[17px]">
-                {company.emailIsPlaceholder ? (
-                  <>
-                    <span>{company.email}</span>
-                    <span className="label border border-dashed border-line px-2 py-0.5">{t.soon}</span>
-                  </>
-                ) : (
+            {!company.emailIsPlaceholder && (
+              <div className="flex items-center gap-3">
+                <dt className="label">{t.studioMail}</dt>
+                <dd className="flex min-h-11 items-center gap-3 text-[17px]">
                   <a href={`mailto:${company.email}`} className="font-medium underline decoration-line underline-offset-4 hover:decoration-foreground">{company.email}</a>
-                )}
-              </dd>
-            </div>
+                </dd>
+              </div>
+            )}
             <div className="flex min-h-11 items-center gap-3 text-[17px]">
-              <MapPin size={16} {...iconProps} aria-hidden="true" className="text-muted-foreground" />
-              <span>{t.place}</span>
+              <dt>
+                <MapPin size={16} {...iconProps} aria-hidden="true" className="text-muted-foreground" />
+                <span className="sr-only">{t.where}</span>
+              </dt>
+              <dd>{t.place}</dd>
             </div>
           </dl>
         </div>

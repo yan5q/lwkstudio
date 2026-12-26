@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { isServerPage } from '@/lib/firstPage';
 import { alternatesFor, langOfPath } from '@/lib/langPaths';
 
 export interface SEOProps {
@@ -49,6 +50,13 @@ export function SEO({
   const { pathname } = useLocation();
   const lang = langOfPath(pathname);
   useEffect(() => {
+    const cleanup = () => {
+      document.title = DEFAULT_TITLE;
+      document.querySelectorAll('script[type="application/ld+json"][data-page]').forEach((el) => el.remove());
+    };
+    // the server already wrote this page's head tags and structured data
+    if (isServerPage(pathname)) return cleanup;
+
     const d = DEFAULTS[lang];
     const desc = description ?? d.description;
     const kw = keywords ?? d.keywords;
@@ -117,10 +125,7 @@ export function SEO({
       document.head.appendChild(script);
     });
 
-    return () => {
-      document.title = DEFAULT_TITLE;
-      document.querySelectorAll('script[type="application/ld+json"][data-page]').forEach((el) => el.remove());
-    };
+    return cleanup;
   }, [title, description, keywords, canonical, ogImage, ogType, noindex, jsonLd, rawTitle, lang, pathname]);
 
   return null;

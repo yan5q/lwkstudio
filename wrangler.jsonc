@@ -10,10 +10,11 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
+    // the Worker serves the app's pages itself; a missing file is a real 404
+    "not_found_handling": "none",
     // The Worker runs first for everything except the hashed bundle and brand images, so it
     // can answer /api/* and put each page's own <title>/meta/H1 into index.html.
-    "run_worker_first": ["/*", "!/assets/*", "!/brand/*", "!/og/*", "!/ukazky/*", "!/work/*"]
+    "run_worker_first": ["/*", "!/assets/*", "!/brand/*", "!/og/*", "!/work/*"]
   },
 
   "d1_databases": [

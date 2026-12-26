@@ -2,6 +2,7 @@ import type { RefObject } from "react";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
+import { isServerPage } from "@/lib/firstPage";
 
 gsap.registerPlugin(useGSAP, SplitText);
 
@@ -13,6 +14,8 @@ gsap.registerPlugin(useGSAP, SplitText);
 export function usePageReveal(scope: RefObject<HTMLElement | null>) {
   useGSAP(
     () => {
+      // already on screen as server HTML; index.css gives it a light entrance
+      if (isServerPage(window.location.pathname)) return;
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const title = scope.current?.querySelector("[data-reveal-title]");

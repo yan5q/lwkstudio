@@ -2,28 +2,13 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { lp, useLang } from "@/lib/i18n";
-import type { Accent } from "@/data/site";
-import type { Owner } from "@/lib/contract";
+import type { GalleryProject } from "@/lib/projects";
 import { SplitButton, TicksButton, iconProps } from "./brand";
 import { AccentTag } from "./projects/AccentTag";
 import { OwnerBadge } from "./projects/OwnerBadge";
 import type { GalleryHandle } from "./three/gallery";
-
-export interface GalleryProject {
-  id: string;
-  title: string;
-  category: string;
-  description: string;
-  image: string | null;
-  websiteUrl: string | null;
-  technologies: string[];
-  /** Project accent (tag + rule over the 3D name). */
-  accent?: Accent;
-  /** Who made it; shown under the description when set. */
-  owner?: Owner;
-  /** Path segment for /project/:key, when it differs from the id (slug). */
-  key?: string;
-}
+import { prefersReducedMotion } from "@/lib/firstPage";
+import { whenQuiet } from "@/lib/whenQuiet";
 
 function hasWebGL() {
   try {
@@ -63,7 +48,7 @@ export function ProjectGallery({
   const [active, setActive] = useState(0);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(() => !hasWebGL());
-  const [still, setStill] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [still, setStill] = useState(prefersReducedMotion);
   const activeRef = useRef(0);
   activeRef.current = active;
 
@@ -85,7 +70,8 @@ export function ProjectGallery({
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
         io.disconnect();
-        import("./three/gallery")
+        whenQuiet()
+          .then(() => import("./three/gallery"))
           .then(({ mountGallery }) => {
             if (cancelled || !canvas.current) return;
             handle.current = mountGallery(canvas.current, {

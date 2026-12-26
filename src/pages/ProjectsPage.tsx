@@ -11,6 +11,7 @@ import { Icon, TicksButton, container, kit } from "@/components/brand";
 import { ProjectStream, type StreamProject } from "@/components/ProjectStream";
 import { FilterChip, type ChipOption } from "@/components/projects/SentenceFilter";
 import { WorkCard } from "@/components/projects/WorkCard";
+import { ServerSlot } from "@/components/ServerSlot";
 import { useWork } from "@/components/projects/useWork";
 import { matches, sized, type WhatFilter, type WhoFilter, type Work } from "@/lib/projects";
 import { useLang } from "@/lib/i18n";
@@ -19,7 +20,7 @@ const copy = {
   cs: {
     seoTitle: "Projekty",
     seoDesc:
-      "Weby, aplikace a automatizace, které jsme postavili pro malé firmy: realitní makléř s vlastní administrací, docházka pro pivovar, směny kurýrů s aplikací pro iPhone a další.",
+      "Weby, aplikace a automatizace, které jsme postavili pro malé firmy: web realitního makléře, docházka pro pivovar, plánování směn kurýrů a další.",
     seoKw: "portfolio, projekty, tvorba webů, webové aplikace, automatizace, Lowkey Studio, reference",
     eyebrow: "Práce",
     title: "Weby, aplikace a automatizace, které už běží.",
@@ -46,7 +47,7 @@ const copy = {
   en: {
     seoTitle: "Work",
     seoDesc:
-      "Websites, apps and automations we've built for small businesses: a real estate agent's site with its own admin, time tracking for a brewery, courier shift scheduling with an iOS app, and more.",
+      "Websites, apps and automations we've built for small businesses: a real estate agent's site, time tracking for a brewery, courier shift scheduling.",
     seoKw: "portfolio, web development projects, web apps, automation, Lowkey Studio, case studies",
     eyebrow: "Work",
     title: "Websites, apps and automations that are already running.",
@@ -155,15 +156,17 @@ export function ProjectsPage() {
         </header>
 
         {state === "loading" ? (
-          <div className={`${container} pb-24`} aria-hidden="true">
-            <div className="grid h-[60svh] grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className={`border border-line bg-card ${i ? "max-sm:hidden" : ""} ${i === 2 ? "max-lg:hidden" : ""}`}>
-                  <div className="aspect-[16/10] border-b border-line bg-secondary" />
-                </div>
-              ))}
+          <ServerSlot name="projects" className={`${container} pb-24`}>
+            <div className={`${container} pb-24`} aria-hidden="true">
+              <div className="grid h-[60svh] grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {[0, 1, 2].map((i) => (
+                  <div key={i} className={`border border-line bg-card ${i ? "max-sm:hidden" : ""} ${i === 2 ? "max-lg:hidden" : ""}`}>
+                    <div className="aspect-[16/10] border-b border-line bg-secondary" />
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          </ServerSlot>
         ) : state === "offline" ? (
           <Quiet title={t.offlineTitle} text={t.offlineText} action={<TicksButton onClick={retry}>{t.retry}</TicksButton>} />
         ) : work.length === 0 ? (

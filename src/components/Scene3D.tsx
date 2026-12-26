@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { SceneHandle, SceneVariant } from "./three/scenes";
+import { prefersReducedMotion } from "@/lib/firstPage";
+import { whenQuiet } from "@/lib/whenQuiet";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -41,7 +43,7 @@ export function Scene3D({ variant, progressTarget, start = "top 85%", end = "bot
   const controlled = progress !== undefined;
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [still, setStill] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [still, setStill] = useState(prefersReducedMotion);
 
   // Follow the reduced-motion setting live: the scene remounts as a still frame or as animated.
   useEffect(() => {
@@ -65,7 +67,8 @@ export function Scene3D({ variant, progressTarget, start = "top 85%", end = "bot
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
         io.disconnect();
-        import("./three")
+        whenQuiet()
+          .then(() => import("./three"))
           .then(({ mountScene }) => {
             if (cancelled || !canvas.current) return;
             handle.current = mountScene(canvas.current, { variant, still });

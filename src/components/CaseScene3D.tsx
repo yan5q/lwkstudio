@@ -3,6 +3,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Accent } from "@/data/site";
 import type { CaseExtra, CaseSceneHandle } from "./three/caseScene";
+import { prefersReducedMotion } from "@/lib/firstPage";
+import { whenQuiet } from "@/lib/whenQuiet";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -35,7 +37,7 @@ export function CaseScene3D({ image, extra, accent, className = "h-72 sm:h-96 lg
   const latest = useRef(0.5);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [still, setStill] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [still, setStill] = useState(prefersReducedMotion);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -50,7 +52,8 @@ export function CaseScene3D({ image, extra, accent, className = "h-72 sm:h-96 lg
       return;
     }
     let cancelled = false;
-    import("./three/caseScene")
+    whenQuiet()
+      .then(() => import("./three/caseScene"))
       .then(({ mountCaseScene }) => {
         if (cancelled || !canvas.current) return;
         handle.current = mountCaseScene(canvas.current, { image, extra, still, accent });

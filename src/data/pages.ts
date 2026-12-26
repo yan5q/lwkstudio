@@ -10,6 +10,7 @@
 
 import { CARE_PATH, careFaq, careMeta, carePlans, priceOf } from "./carePlan";
 import { enRouteMeta } from "./pages.en";
+import { priceFaq, priceMeta, priceRows } from "./prices";
 
 export interface Faq {
   q: string;
@@ -101,7 +102,7 @@ export const services: ServicePage[] = [
       { q: "Kolik stojí web?", a: "Jednoduchý prezentační web začíná na 8 000 Kč. Cena roste s počtem stránek, napojením na další systémy a funkcemi jako rezervace nebo katalog. Pevnou cenu znáte předem." },
       { q: "Budu si moct web upravovat sám?", a: "Ano. Podle potřeby dostanete jednoduchou administraci nebo napojení na systém pro správu obsahu, například WordPress, Sanity nebo Strapi." },
       { q: "Postaráte se i o doménu a hosting?", a: "Ano, pomůžeme s výběrem i nastavením. Doména a hosting jsou vždy vedené na vás, takže o přístupy nepřijdete." },
-      { q: "Jak dlouho tvorba trvá?", a: "Záleží na rozsahu. Termín domluvíme hned na začátku a je součástí nabídky." },
+      { q: "Jak dlouho tvorba trvá?", a: "Jednoduchý prezentační web do týdne. Větší weby, e-shopy a weby s rezervacemi trvají déle podle rozsahu. Přesný termín domluvíme hned na začátku a je součástí nabídky." },
     ],
     projects: ["Hodinový manžel", "Vojta Tuturil", "Autíčkadíly"],
     inquiry: "/poptavka?typ=web",
@@ -111,9 +112,9 @@ export const services: ServicePage[] = [
     slug: "mobilni-aplikace",
     name: "Mobilní aplikace",
     h1: "Mobilní aplikace pro iOS i Android",
-    metaTitle: "Vývoj mobilních aplikací pro iOS a Android od 25 000 Kč",
+    metaTitle: "Vývoj mobilních aplikací pro iOS a Android",
     description:
-      "Vývoj mobilních aplikací pro iOS a Android na míru od 25 000 Kč. Jedna aplikace pro oba systémy, offline režim, push notifikace a publikování v App Store i Google Play.",
+      "Vývoj mobilních aplikací pro iOS a Android na míru od 25 000 Kč. Jeden kód pro oba systémy, offline režim, notifikace a vydání v obchodech.",
     intro:
       "Aplikace pro vaše zákazníky nebo pro vlastní tým v terénu. Jeden kód pro iOS i Android, napojení na vaše data a pomoc s vydáním v obchodech.",
     price: "od 25 000 Kč",
@@ -187,9 +188,9 @@ export const industries: IndustryPage[] = [
     name: "Řemeslníci",
     teaser: "Web, ze kterého vám zákazník rovnou zavolá.",
     h1: "Weby pro řemeslníky a stavební firmy",
-    metaTitle: "Web pro řemeslníky, stavební firmy a hodinové manžely",
+    metaTitle: "Web pro řemeslníky a stavební firmy",
     description:
-      "Web pro řemeslníky a stavební firmy: přehled služeb, ceník, fotky hotové práce a poptávkový formulář. Funguje na telefonu, kde vás zákazníci hledají nejčastěji. Od 8 000 Kč.",
+      "Web pro řemeslníky a stavební firmy: přehled služeb, ceník, fotky hotové práce a poptávkový formulář. Funguje na telefonu, od 8 000 Kč.",
     intro:
       "Zákazník hledá řemeslníka většinou na telefonu a rozhodne se během pár vteřin. Potřebuje vidět, co děláte, kde působíte a jak vás rychle sehnat.",
     needs: [
@@ -211,7 +212,7 @@ export const industries: IndustryPage[] = [
     name: "Gastro a pivovary",
     teaser: "Menu, rezervace a interní systémy pro podniky.",
     h1: "Weby a systémy pro restaurace, kavárny a pivovary",
-    metaTitle: "Web a systémy pro restaurace, kavárny a pivovary",
+    metaTitle: "Web pro restauraci, kavárnu a pivovar",
     description:
       "Web pro restauraci, kavárnu nebo pivovar s aktuálním menu, otevírací dobou a rezervacemi. A interní systémy pro docházku personálu nebo fakturaci. Od 8 000 Kč.",
     intro:
@@ -237,7 +238,7 @@ export const industries: IndustryPage[] = [
     h1: "E-shopy a produktové katalogy na míru",
     metaTitle: "E-shop a produktový katalog na míru",
     description:
-      "E-shop nebo produktový katalog na míru: přehled zboží, filtrování, košík nebo poptávkový formulář a napojení na platby a dopravu. Rychlý na telefonu, připravený na vyhledávače.",
+      "E-shop nebo produktový katalog na míru: přehled zboží, filtrování, košík nebo poptávkový formulář a napojení na platby a dopravu. Rychlý na telefonu.",
     intro:
       "Některým firmám stačí přehledný katalog s poptávkou, jiné potřebují plnohodnotný košík a platby. Navrhneme řešení podle toho, jak u vás zákazníci opravdu nakupují.",
     needs: [
@@ -259,9 +260,9 @@ export const industries: IndustryPage[] = [
     name: "Prezentační weby",
     teaser: "Vizitka firmy, která na první pohled sedí.",
     h1: "Prezentační weby pro firmy a živnostníky",
-    metaTitle: "Prezentační web pro firmu nebo živnostníka od 8 000 Kč",
+    metaTitle: "Prezentační web pro firmu od 8 000 Kč",
     description:
-      "Prezentační web pro firmu nebo živnostníka od 8 000 Kč: kdo jste, co nabízíte, reference a kontakt. Responzivní, rychlý a připravený na Google.",
+      "Prezentační web pro firmu od 8 000 Kč: kdo jste, co nabízíte, reference a kontakt. Responzivní, rychlý a připravený na Google.",
     intro:
       "Prezentační web je první dojem, který o vás zákazník má. Má rychle říct, kdo jste, co nabízíte a proč zrovna vy, a pak ho dovést ke kontaktu.",
     needs: [
@@ -283,9 +284,9 @@ export const industries: IndustryPage[] = [
     name: "Realitní makléři",
     teaser: "Vlastní nabídka nemovitostí a osobní značka.",
     h1: "Weby pro realitní makléře a kanceláře",
-    metaTitle: "Web pro realitního makléře s nabídkou nemovitostí",
+    metaTitle: "Web pro realitního makléře na míru",
     description:
-      "Web pro realitního makléře s vlastní databází nemovitostí, detailem nabídky s fotogalerií, recenzemi z Google a blogem. Osobní značka, která přivádí prodávající i kupující.",
+      "Web pro realitního makléře s vlastní databází nemovitostí, detailem nabídky s fotogalerií, recenzemi z Google a blogem.",
     intro:
       "Makléř prodává hlavně sebe. Vlastní web s nabídkou nemovitostí, referencemi a blogem buduje důvěru, kterou na realitním portálu mezi stovkami inzerátů nezískáte.",
     needs: [
@@ -307,9 +308,9 @@ export const industries: IndustryPage[] = [
     name: "Autoservisy a autodíly",
     teaser: "Poptávka dílů, objednávky do servisu, inzerce vozů.",
     h1: "Weby pro autoservisy, prodejce dílů a autobazary",
-    metaTitle: "Web pro autoservis, prodejce autodílů a autobazar",
+    metaTitle: "Web pro autoservis a prodej autodílů",
     description:
-      "Web pro autoservis, prodejce autodílů nebo autobazar: přehled služeb a dílů, poptávkový formulář, objednávky do servisu a výpis vozů. Rychlý a připravený na Google.",
+      "Web pro autoservis, prodejce autodílů nebo autobazar: přehled služeb a dílů, poptávkový formulář, objednávky do servisu a výpis vozů.",
     intro:
       "Zákazník chce vědět, jestli máte díl skladem, kdy ho vezmete do servisu, nebo jak auto vypadá zblízka. Web mu má odpovědět dřív, než zavolá konkurenci.",
     needs: [
@@ -355,7 +356,7 @@ export const industries: IndustryPage[] = [
     name: "Salony a služby krásy",
     teaser: "Online rezervace pro kadeřnictví, kosmetiku a masáže.",
     h1: "Weby s rezervacemi pro salony, kosmetiku a masáže",
-    metaTitle: "Web s online rezervacemi pro salon, kosmetiku a masáže",
+    metaTitle: "Web s rezervacemi pro salon a masáže",
     description:
       "Web pro kadeřnictví, kosmetický salon nebo masáže s online rezervací termínů, ceníkem služeb a galerií. Méně telefonování, víc času na klienty.",
     intro:
@@ -380,9 +381,9 @@ export const industries: IndustryPage[] = [
     name: "Ubytování a penziony",
     teaser: "Přímé rezervace bez provize portálům.",
     h1: "Weby pro penziony, chaty a apartmány",
-    metaTitle: "Web pro penzion, chatu nebo apartmán s rezervacemi",
+    metaTitle: "Web s rezervacemi pro penzion a chatu",
     description:
-      "Web pro penzion, chatu nebo apartmány s fotogalerií pokojů, kalendářem obsazenosti a přímou rezervací. Každá přímá rezervace je bez provize rezervačním portálům.",
+      "Web pro penzion, chatu nebo apartmány s fotogalerií pokojů, kalendářem obsazenosti a přímou rezervací, bez provize portálům.",
     intro:
       "Rezervační portály vám přivedou hosty, ale z každé rezervace si vezmou provizi. Vlastní web s kalendářem obsazenosti dává hostům důvod rezervovat napřímo.",
     needs: [
@@ -406,9 +407,9 @@ export const industries: IndustryPage[] = [
     name: "Fitness, jóga a studia",
     teaser: "Rozvrh lekcí, rezervace místa a permanentky.",
     h1: "Weby a rezervace pro fitness, jógu a pohybová studia",
-    metaTitle: "Web s rozvrhem a rezervací lekcí pro fitness a jógové studio",
+    metaTitle: "Web s rozvrhem lekcí pro fitness a jógu",
     description:
-      "Web pro fitness, jógové nebo taneční studio s rozvrhem lekcí, rezervací místa a přehledem permanentek. Klient si zarezervuje lekci z telefonu, vy vidíte obsazenost. Od 8 000 Kč.",
+      "Web pro fitness, jógové nebo taneční studio s rozvrhem lekcí, rezervací místa a přehledem permanentek. Od 8 000 Kč.",
     intro:
       "Klient chce vědět, kdy je lekce, jestli je volné místo a kolik stojí vstup. Když to musí zjišťovat přes zprávy na Instagramu, často to vzdá. Rozvrh s rezervací odpoví za vás.",
     needs: [
@@ -433,9 +434,9 @@ export const industries: IndustryPage[] = [
     name: "Ordinace a zdravotní praxe",
     teaser: "Ordinační hodiny, objednání a aktuality pro pacienty.",
     h1: "Weby pro ordinace, zubaře a fyzioterapeuty",
-    metaTitle: "Web pro ordinaci, zubní praxi nebo fyzioterapii",
+    metaTitle: "Web pro ordinaci a fyzioterapii",
     description:
-      "Web pro ordinaci, zubní praxi, fyzioterapii nebo psychologa: ordinační hodiny, aktuality o dovolené a zástupu, žádost o objednání a ceník výkonů. Přehledný i pro starší pacienty. Od 8 000 Kč.",
+      "Web pro ordinaci, zubní praxi, fyzioterapii nebo psychologa: ordinační hodiny, aktuality o dovolené a zástupu, žádost o objednání a ceník výkonů.",
     intro:
       "Pacient hledá hlavně ordinační hodiny, jestli berete nové pacienty a jak se objednat. Web, který na to odpoví hned, ušetří telefony na recepci a zmatek při dovolené.",
     needs: [
@@ -460,9 +461,9 @@ export const industries: IndustryPage[] = [
     name: "Vinotéky a specializované obchody",
     teaser: "Nabídka, degustace a e-shop pro malý obchod.",
     h1: "Weby a e-shopy pro vinotéky a specializované obchody",
-    metaTitle: "Web a e-shop pro vinotéku nebo specializovaný obchod",
+    metaTitle: "Web a e-shop pro vinotéku",
     description:
-      "Web pro vinotéku, kavárnu s prodejem, delikatesy nebo jiný specializovaný obchod: nabídka s filtry, degustace a akce s přihláškou, e-shop nebo rezervace k vyzvednutí. Od 8 000 Kč.",
+      "Web pro vinotéku, delikatesy nebo jiný specializovaný obchod: nabídka s filtry, degustace a akce s přihláškou, e-shop nebo rezervace. Od 8 000 Kč.",
     intro:
       "Malý obchod prodává hlavně znalostí a atmosférou. Web má ukázat, co máte na skladě, proč zrovna to, a pozvat lidi na degustaci nebo si zboží rovnou objednat.",
     needs: [
@@ -496,23 +497,14 @@ export interface RouteMeta {
   title: string;
   description: string;
   ogImage: string;
-  changefreq: "weekly" | "monthly";
-  priority: number;
   /** the page's H1, also served in the initial HTML so crawlers and audits see it without JavaScript */
   h1?: string;
   /** schema.org objects for this page, without @context */
   jsonLd?: object[];
 }
 
-const provider = {
-  "@type": "Organization",
-  name: "Lowkey Studio",
-  url: SITE_URL,
-  founder: [
-    { "@type": "Person", name: "Denis Řezníček", url: "https://reznicek.xyz" },
-    { "@type": "Person", name: "Ondřej Jansa", url: "https://jansa.dev" },
-  ],
-};
+/** The studio itself is described once per page by the server (api/lib/pageMeta.ts). */
+const provider = { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Lowkey Studio", url: SITE_URL };
 
 function breadcrumbs(items: { name: string; path: string }[]) {
   return {
@@ -532,11 +524,9 @@ export const routeMeta: RouteMeta[] = [
   {
     path: "/",
     h1: "Navrhujeme a programujeme weby a aplikace pro malé firmy",
-    title: "Lowkey Studio | Weby a aplikace na míru pro malé firmy",
-    description: "Weby, mobilní aplikace a interní systémy na míru pro malé firmy. Pevná cena předem, web od 8 000 Kč. Praha a celá ČR.",
+    title: "Lowkey Studio | Weby a aplikace pro malé firmy, Praha",
+    description: "Lowkey Studio z Prahy navrhuje a programuje weby, webové a mobilní aplikace a automatizace pro malé firmy. Cenu víte předem, weby od 8 000 Kč.",
     ogImage: "/og/home.png",
-    changefreq: "weekly",
-    priority: 1,
   },
   {
     path: "/services",
@@ -544,8 +534,6 @@ export const routeMeta: RouteMeta[] = [
     title: "Služby a ceny | Lowkey Studio",
     description: "Weby od 8 000 Kč, mobilní aplikace od 25 000 Kč, individuální projekty a péče o web. Cenu víte předem.",
     ogImage: "/og/services.png",
-    changefreq: "monthly",
-    priority: 0.9,
   },
   {
     path: "/obory",
@@ -553,8 +541,6 @@ export const routeMeta: RouteMeta[] = [
     title: "Weby a aplikace podle oboru | Lowkey Studio",
     description: "Weby a aplikace pro řemeslníky, gastro, e-shopy, makléře, autoservisy, dopravu, salony, fitness, ordinace, vinotéky a ubytování. S ukázkami z praxe.",
     ogImage: "/og/obory.png",
-    changefreq: "monthly",
-    priority: 0.8,
   },
   {
     path: "/ukazky",
@@ -562,35 +548,79 @@ export const routeMeta: RouteMeta[] = [
     title: "Klikací ukázky webů podle oboru | Lowkey Studio",
     description: "Vyzkoušejte si web pro řemeslníka, hospodu, e-shop, makléře, autoservis, salon nebo penzion. Rezervace, košík i kalkulačka fungují, firmy jsou smyšlené.",
     ogImage: "/og/obory.png",
-    changefreq: "monthly",
-    priority: 0.8,
   },
   {
     path: "/projects",
     h1: "Weby a aplikace, které jsme postavili",
     title: "Projekty | Lowkey Studio",
-    description: "Hotové weby a aplikace: web realitního makléře, docházka pro Prokopský pivovar, plánování směn pro kurýry a další.",
+    description: "Weby, aplikace a automatizace, které jsme postavili pro malé firmy: web realitního makléře, docházka pro pivovar, plánování směn kurýrů a další.",
     ogImage: "/og/home.png",
-    changefreq: "weekly",
-    priority: 0.9,
   },
   {
     path: "/about",
     h1: "Dva lidi, jedno studio",
-    title: "Studio | Lowkey Studio",
-    description: "Lowkey Studio vedou Denis Řezníček a Ondřej Jansa. Navrhujeme a programujeme weby a aplikace pro malé firmy z Prahy i odjinud.",
+    title: "Denis Řezníček a Ondřej Jansa | Lowkey Studio",
+    description: "Lowkey Studio založili Denis Řezníček a Ondřej Jansa, dva vývojáři z Prahy. Navrhujeme a programujeme weby, aplikace a automatizace pro malé firmy.",
     ogImage: "/og/home.png",
-    changefreq: "monthly",
-    priority: 0.7,
   },
   {
     path: "/contact",
     h1: "Pojďme spolu něco postavit",
     title: "Kontakt | Lowkey Studio",
-    description: "Napište nebo zavolejte. Do 24 hodin se vám ozveme s orientační cenou.",
+    description: "Mluvíte přímo s Denisem Řezníčkem a Ondřejem Jansou. Zarezervujte si 15minutový hovor, spočítejte si cenu nebo pošlete zadání. Odpovíme do 24 hodin.",
     ogImage: "/og/home.png",
-    changefreq: "monthly",
-    priority: 0.7,
+  },
+  {
+    path: "/cenik",
+    h1: priceMeta.h1,
+    title: `${priceMeta.metaTitle} | ${SITE_NAME}`,
+    description: priceMeta.description,
+    ogImage: "/og/services.png",
+    jsonLd: [
+      {
+        "@type": "OfferCatalog",
+        name: "Ceník Lowkey Studia",
+        url: `${SITE_URL}/cenik`,
+        itemListElement: priceRows.map((r) => ({
+          "@type": "Offer",
+          name: r.title,
+          description: r.text,
+          url: `${SITE_URL}${r.page}`,
+          priceCurrency: "CZK",
+          priceSpecification: {
+            "@type": r.monthly ? "UnitPriceSpecification" : "PriceSpecification",
+            minPrice: r.from,
+            priceCurrency: "CZK",
+            ...(r.monthly ? { unitCode: "MON" } : {}),
+          },
+          offeredBy: provider,
+        })),
+      },
+      faqPage(priceFaq),
+      breadcrumbs([{ name: "Úvod", path: "/" }, { name: "Služby", path: "/services" }, { name: "Ceník", path: "/cenik" }]),
+    ],
+  },
+  {
+    path: "/poptavka",
+    h1: "Spočítejte si orientační cenu",
+    title: "Poptávka a orientační cena | Lowkey Studio",
+    description: "Odpovězte na pět otázek o svém webu, e-shopu nebo aplikaci a hned uvidíte orientační cenu. Nezávazně, přesnou nabídku pošleme do 24 hodin.",
+    ogImage: "/og/services.png",
+  },
+  {
+    path: "/rezervace",
+    h1: "Zavolejme si na 15 minut",
+    title: "Rezervace 15minutového hovoru | Lowkey Studio",
+    description: "Vyberte si termín a probereme váš web, e-shop nebo aplikaci po telefonu nebo přes video. 15 minut, zdarma a nezávazně. Lowkey Studio, Praha.",
+    ogImage: "/og/home.png",
+  },
+  {
+    path: "/blog",
+    h1: "Poznámky z dílny",
+    title: "Blog | Lowkey Studio",
+    description: "Poznámky z dílny Lowkey Studia: co jsme se naučili při stavbě webů, aplikací a automatizací pro malé firmy. Krátce, k věci a bez technické hantýrky.",
+    ogImage: "/og/home.png",
+    jsonLd: [{ "@type": "Blog", name: "Blog Lowkey Studio", url: `${SITE_URL}/blog`, inLanguage: "cs", publisher: provider }],
   },
   {
     path: "/audit-webu",
@@ -598,8 +628,6 @@ export const routeMeta: RouteMeta[] = [
     title: "Audit webu zdarma: rychlost, mobil a SEO | Lowkey Studio",
     description: "Zadejte adresu webu a za půl minuty uvidíte, jak rychlý je na mobilu, jak se zobrazí na telefonu a co mu chybí pro Google. Zdarma, bez registrace.",
     ogImage: "/og/audit-webu.png",
-    changefreq: "monthly",
-    priority: 0.8,
     jsonLd: [
       {
         "@type": "WebApplication",
@@ -615,11 +643,9 @@ export const routeMeta: RouteMeta[] = [
   {
     path: "/kalkulacka",
     h1: "Kolik vás stojí starý web?",
-    title: "Kolik vás stojí starý web? Kalkulačka ušlých poptávek | Lowkey Studio",
+    title: "Kolik vás stojí starý web? Kalkulačka | Lowkey Studio",
     description: "Zadejte návštěvnost a počet poptávek a spočítejte si, kolik poptávek a tržeb vám zastaralý web odhadem bere. Zdarma, bez registrace.",
     ogImage: "/og/kalkulacka.png",
-    changefreq: "monthly",
-    priority: 0.7,
   },
   ...services.map<RouteMeta>((s) => ({
     path: `/sluzby/${s.slug}`,
@@ -627,8 +653,6 @@ export const routeMeta: RouteMeta[] = [
     title: `${s.metaTitle} | ${SITE_NAME}`,
     description: s.description,
     ogImage: `/og/sluzby-${s.slug}.png`,
-    changefreq: "monthly",
-    priority: 0.9,
     jsonLd: [
       {
         "@type": "Service",
@@ -652,8 +676,6 @@ export const routeMeta: RouteMeta[] = [
     title: `${careMeta.metaTitle} | ${SITE_NAME}`,
     description: careMeta.description,
     ogImage: "/og/sluzby-pece-o-web.png",
-    changefreq: "monthly",
-    priority: 0.8,
     jsonLd: [
       {
         "@type": "Service",
@@ -680,8 +702,6 @@ export const routeMeta: RouteMeta[] = [
     title: `${i.metaTitle} | ${SITE_NAME}`,
     description: i.description,
     ogImage: i.ogImage ?? `/og/obory-${i.slug}.png`,
-    changefreq: "monthly",
-    priority: 0.8,
     jsonLd: [
       {
         "@type": "Service",

@@ -1,5 +1,5 @@
 /**
- * The two managing directors, side by side as equals, and the "who do you want to talk to" choice.
+ * The two founders, side by side as equals, and the "who do you want to talk to" choice.
  * Facts come from src/data/site.ts; the phone row shows only for a person who has a number.
  */
 import { ArrowUpRight, Mail, Phone } from "lucide-react";

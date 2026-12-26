@@ -33,7 +33,8 @@ export function FounderPortrait({ person, lang, delay = 0 }: { person: Person; l
   );
 
   return (
-    <a ref={root} href={person.site.href} target="_blank" rel="noopener noreferrer" className="founder">
+    <a ref={root} href={person.site.href} target="_blank" rel="noopener noreferrer" className="founder"
+      aria-label={`${person.name} ${person.role[lang]} ${person.site.label}`}>
       <span className="founder-frame">
         <span className="founder-picture">
           {person.photo ? (

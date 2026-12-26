@@ -96,7 +96,7 @@ api/
     seedProjects.ts  the initial portfolio; seedData.ts inserts it
 drizzle/schema.ts    database schema (SQLite)
 migrations/          SQL migrations for `wrangler d1 migrations apply`
-scripts/             create-admin, seed, sitemap (Node, run with tsx)
+scripts/             create-admin, seed, prerender (Node, run with tsx)
 src/lib/contract.ts  the API contract shared by the Worker and the app
 src/                 the React app
 ```
@@ -118,7 +118,7 @@ Shapes are in `src/lib/contract.ts`. Admin endpoints are listed in [ADMIN_SETUP.
 
 | Command | What it does |
 |---|---|
-| `npm run build` | Sitemap, type-check (app + worker) and build into `dist/` |
+| `npm run build` | Type-check (app + worker), build into `dist/` and pre-render the pages into `dist/_pre/` |
 | `npm run deploy` | Build and `wrangler deploy` (see [DEPLOY.md](DEPLOY.md)) |
 | `npm run db:generate` | New migration from `drizzle/schema.ts` |
 | `npm run db:migrate:local` / `db:migrate:remote` | Apply migrations |

@@ -8,7 +8,7 @@
  * they are a fact about a Czech client (e.g. a call-out fee), with the dollar value beside it.
  */
 import { caseStudies, findCaseStudy, type CaseStudy } from "./caseStudies";
-import type { Lang } from "@/lib/i18n";
+import type { Lang } from "@/lib/langPaths";
 
 type CaseText = Omit<CaseStudy, "ids" | "titleStartsWith" | "website" | "extra" | "kind"> & {
   kind: string;
@@ -298,7 +298,7 @@ export function findLocalizedCaseStudy(id: string | undefined, title: string | u
 }
 
 // Every Czech case study should have an English twin; fail loudly in development if one is added without it.
-if (import.meta.env?.DEV) {
+if ((import.meta as { env?: { DEV?: boolean } }).env?.DEV) {
   const missing = caseStudies.filter((c) => !enProjects.some((p) => p.titleStartsWith === c.titleStartsWith));
   if (missing.length) console.warn("Case studies without English text:", missing.map((c) => c.titleStartsWith));
 }

@@ -25,6 +25,7 @@ const copy = {
       { label: "Kontakt", href: "/contact" },
     ],
     toolLinks: [
+      { label: "Ceník", href: "/cenik" },
       { label: "Kalkulačka ceny", href: "/poptavka" },
       { label: "Rezervace hovoru", href: "/rezervace" },
       { label: "Audit webu zdarma", href: "/audit-webu" },
@@ -32,6 +33,8 @@ const copy = {
       { label: "Péče o web", href: "/sluzby/pece-o-web" },
       { label: "Klientská zóna", href: "/klient" },
     ],
+    operator: "Provozuje",
+    ico: "IČO",
     legalNav: "Právní dokumenty",
     footerNav: "Odkazy v patičce",
   },
@@ -51,16 +54,18 @@ const copy = {
       { label: "Czech version", href: "/" },
       { label: "Client zone (CZ)", href: "/klient" },
     ],
+    operator: "Operated by",
+    ico: "company ID",
     legalNav: "Legal documents, in Czech",
     footerNav: "Footer links",
   },
 };
 
 const legalLinks = [
-  { href: "/zasady-ochrany-osobnich-udaju.html", cs: "Ochrana osobních údajů", en: "Privacy (CZ)" },
-  { href: "/obchodni-podminky.html", cs: "Obchodní podmínky", en: "Terms (CZ)" },
-  { href: "/zasady-pouzivani-cookies.html", cs: "Cookies", en: "Cookies (CZ)" },
-  { href: "/gdpr-informace.html", cs: "GDPR", en: "GDPR (CZ)" },
+  { href: "/zasady-ochrany-osobnich-udaju", cs: "Ochrana osobních údajů", en: "Privacy (CZ)" },
+  { href: "/obchodni-podminky", cs: "Obchodní podmínky", en: "Terms (CZ)" },
+  { href: "/zasady-pouzivani-cookies", cs: "Cookies", en: "Cookies (CZ)" },
+  { href: "/gdpr-informace", cs: "GDPR", en: "GDPR (CZ)" },
 ];
 
 export function Footer() {
@@ -84,7 +89,7 @@ export function Footer() {
                   <p className="footer-head">{group.title}</p>
                   <ul>
                     {group.links.map((l) => (
-                      <li key={l.href}>
+                      <li key={l.href} data-blog-link={l.href.endsWith("/blog") ? "" : undefined}>
                         <Link to={l.href} className="footer-link">{l.label}</Link>
                       </li>
                     ))}
@@ -110,7 +115,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-x-6 gap-y-3 text-[15px] md:flex-row md:items-center md:justify-between lg:mt-14">
-          <p>© {year} {company.name}, {company.city[lang]}</p>
+          <p>© {year} {company.name}, {company.city[lang]}. {t.operator} {company.operator}, {t.ico} {company.ico}, {company.vat[lang]}</p>
           <nav aria-label={t.legalNav} className="flex flex-wrap gap-x-6">
             {legalLinks.map((l) => (
               <a key={l.href} href={l.href} hrefLang="cs" className="footer-link">{l[lang]}</a>

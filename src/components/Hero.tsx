@@ -6,7 +6,9 @@ import { useGSAP } from "@gsap/react";
 import { SEO } from "./SEO";
 import { Blinds, Rebus, SplitButton, TicksButton } from "./brand";
 import { Logo } from "./Logo";
+import { isServerPage } from "@/lib/firstPage";
 import { people } from "@/data/site";
+import { enPricing, usd } from "@/data/pricing.en";
 import { lp, useLang } from "@/lib/i18n";
 
 gsap.registerPlugin(useGSAP, SplitText, CustomEase);
@@ -23,7 +25,7 @@ const copy = {
     lead: "Navrhujeme a programujeme weby, aplikace a automatizace pro malé firmy. Cenu víte předem.",
     primary: { label: "Spočítat cenu", to: "/poptavka" },
     secondary: "Ukázat práci",
-    founders: "Jednatelé",
+    founders: "Zakladatelé",
     seoTitle: "Lowkey Studio | Weby a aplikace pro malé firmy, Praha",
     seoDescription:
       "Lowkey Studio z Prahy navrhuje a programuje weby, webové a mobilní aplikace a automatizace pro malé firmy. Cenu víte předem, weby od 8 000 Kč.",
@@ -34,10 +36,10 @@ const copy = {
     lead: "We design and build websites, apps and automations for small businesses. You know the price up front.",
     primary: { label: "Get a quote", to: "/en/contact" },
     secondary: "See our work",
-    founders: "Managing directors",
-    seoTitle: "Lowkey Studio | Websites and apps for small businesses, Prague",
+    founders: "Founders",
+    seoTitle: "Lowkey Studio | Websites and Apps for Small Businesses",
     seoDescription:
-      "Lowkey Studio is a two-person studio in Prague that designs and builds websites, web and mobile apps and automations for small businesses. Fixed price up front, websites from $800.",
+      `A two-person studio in Prague that designs and builds websites, apps and automations for small businesses. Fixed price up front, websites from ${usd(enPricing.website)}.`,
   },
 };
 
@@ -59,6 +61,10 @@ export function Hero() {
 
   useGSAP(
     () => {
+      // from here on the timeline owns the start state (index.css holds it on the first page)
+      document.documentElement.dataset.heroOn = "";
+      // phones: already on screen as server HTML, index.css gives it a light entrance
+      if (isServerPage(window.location.pathname) && window.matchMedia("(max-width: 1023px)").matches) return;
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const q = gsap.utils.selector(root);

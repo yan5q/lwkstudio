@@ -22,6 +22,8 @@ export const plainScroll = (path: string) => /^\/(admin|ukazky\/)/.test(path);
 
 export function startSmoothScroll() {
   if (lenis || typeof window === "undefined") return () => {};
+  // touch keeps the phone's own scrolling, so there is nothing to smooth: skip the work
+  if (!window.matchMedia("(any-hover: hover) and (any-pointer: fine)").matches) return () => {};
   lenis = new Lenis({
     lerp: 0.16,
     wheelMultiplier: 1,

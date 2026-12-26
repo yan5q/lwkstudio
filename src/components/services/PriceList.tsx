@@ -78,13 +78,22 @@ const offersCs: Offer[] = [
 const offersEn: Offer[] = [
   {
     accent: "tomato",
-    title: "Website or web app",
-    description: "Custom, responsive websites and web apps that load fast on a phone and are ready for Google.",
+    title: "Website",
+    description: "Custom, responsive websites that load fast on a phone and are ready for Google.",
     features: ["Mobile-first design", "React and TypeScript", "Content management (CMS)", "SEO basics", "Fast loading", "Support and maintenance"],
     price: `from ${usd(enPricing.website)}`,
-    priceNote: "a simple business website",
+    priceNote: "a simple business website, done within a week",
     popular: true,
     action: { to: "/en/contact?topic=website", label: "Get a quote" },
+  },
+  {
+    accent: "apricot",
+    title: "Online store",
+    description: "Sell products or services online and manage them yourself.",
+    features: ["Product management", "Card payments", "Shipping options", "Order emails", "Mobile checkout", "Support and maintenance"],
+    price: `from ${usd(enPricing.onlineStore)}`,
+    priceNote: "up to 50 products",
+    action: { to: "/en/contact?topic=eshop", label: "Get a quote" },
   },
   {
     accent: "cobalt",
@@ -98,9 +107,9 @@ const offersEn: Offer[] = [
   {
     accent: "pool",
     title: "Custom project",
-    description: "Internal tools, systems and automations built around how you already work.",
+    description: "Web apps, internal tools and automations built around how you already work.",
     features: ["Needs analysis", "Custom design", "Automating repeat work", "Long-term partnership", "Technical support", "New features over time"],
-    price: enPricing.custom ? `from ${usd(enPricing.custom)}` : "Custom quote",
+    price: `from ${usd(enPricing.custom)}`,
     priceNote: "a fixed price for the first version",
     action: { to: "/en/contact?topic=custom", label: "Describe your project" },
   },

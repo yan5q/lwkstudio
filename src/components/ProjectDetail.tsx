@@ -6,11 +6,12 @@
  * case studies in src/data/caseStudies*.ts for older projects. Projects without either show
  * only what we know (summary, role, link, screenshots), nothing invented.
  */
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { ServerSlot } from "@/components/ServerSlot";
 import { SEO } from "./SEO";
 import { CaseScene3D } from "./CaseScene3D";
 import { Blinds, IndexLink, SplitButton, TicksButton, container, iconProps } from "./brand";
@@ -132,10 +133,6 @@ export function ProjectDetail() {
   const shot = shotState.id === id ? shotState.n : 0;
   const setShot = (n: number) => setShotState({ id: id ?? "", n });
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [id]);
-
   if (state.kind !== "ready") {
     const msg =
       state.kind === "loading"
@@ -156,15 +153,17 @@ export function ProjectDetail() {
               <div className="mt-8">{msg.action}</div>
             </div>
           ) : (
-            <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12" aria-hidden="true">
-              <div className="space-y-4 lg:col-span-5">
-                <div className="h-6 w-28 bg-secondary" />
-                <div className="h-14 w-4/5 bg-secondary" />
-                <div className="h-24 w-full bg-secondary" />
+            <ServerSlot name="project">
+              <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12" aria-hidden="true">
+                <div className="space-y-4 lg:col-span-5">
+                  <div className="h-6 w-28 bg-secondary" />
+                  <div className="h-14 w-4/5 bg-secondary" />
+                  <div className="h-24 w-full bg-secondary" />
+                </div>
+                <div className="h-72 border border-line bg-card sm:h-96 lg:col-span-7 lg:h-[30rem]" />
+                <p className="sr-only">{t.loading}</p>
               </div>
-              <div className="h-72 border border-line bg-card sm:h-96 lg:col-span-7 lg:h-[30rem]" />
-              <p className="sr-only">{t.loading}</p>
-            </div>
+            </ServerSlot>
           )}
         </main>
         <Footer />

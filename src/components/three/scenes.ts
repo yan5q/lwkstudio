@@ -15,6 +15,7 @@
  * Plain three.js and render-on-demand: a frame is drawn only while something is easing,
  * so an idle page costs nothing.
  */
+import type { Kind as EstimateKind } from "@/lib/estimate";
 import {
   BoxGeometry,
   BufferGeometry,
@@ -511,7 +512,6 @@ function buildContact(k: Kit): Built {
 
 /* ---------- estimate: the inquiry wizard ---------- */
 
-export type EstimateKind = "web" | "eshop" | "app" | "system";
 export interface EstimateData {
   kind: EstimateKind | null;
   /** chosen features, 0..9 */

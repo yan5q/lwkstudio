@@ -3,10 +3,9 @@
  * site (web from 8 000 Kč, mobile app from 25 000 Kč); the rest are rough adders so
  * the visitor gets an honest range before the first call, not a binding offer.
  */
-import type { EstimateKind } from "@/components/three/scenes";
 import type { Accent } from "@/data/site";
 
-export type Kind = EstimateKind;
+export type Kind = "web" | "eshop" | "app" | "system";
 
 export interface Option {
   id: string;
@@ -147,6 +146,7 @@ export const CONTENT: (Option & { price: number })[] = [
   { id: "help", label: "Potřebuji pomoct s texty", hint: "Texty napíšeme podle krátkého rozhovoru", price: 3000 },
 ];
 
+/** The rush factor does not apply to websites (see estimate): a simple one is done within a week anyway. */
 export const TIMELINE: (Option & { factor: number })[] = [
   { id: "asap", label: "Co nejdřív, do měsíce", hint: "Přednostní termín", factor: 1.2 },
   { id: "normal", label: "Během 1 až 3 měsíců", factor: 1 },
@@ -175,7 +175,7 @@ export function estimate(a: Answers): { low: number; high: number } | null {
   const design = DESIGN.find((d) => d.id === a.design);
   if (design) total += Math.max(design.factor ? 3000 : 0, total * design.factor);
   total += CONTENT.find((c) => c.id === a.content)?.price ?? 0;
-  total *= TIMELINE.find((t) => t.id === a.timeline)?.factor ?? 1;
+  if (kind.id !== "web") total *= TIMELINE.find((t) => t.id === a.timeline)?.factor ?? 1;
   const low = round(total);
   return { low, high: round(total * 1.3) };
 }

@@ -3,7 +3,6 @@
  * source; the static case studies in src/data/caseStudies*.ts fill in older projects that have
  * no case study in the database yet. `toWork()` merges both into one view model per language.
  */
-import type { GalleryProject } from "@/components/ProjectGallery";
 import type { ApiProject, CaseStudyContent, Owner, Lang } from "@/lib/contract";
 import { findLocalizedCaseStudy, localizeProject } from "@/data/caseStudies.en";
 import type { Accent } from "@/data/site";
@@ -19,6 +18,22 @@ export interface Project {
   technologies: string[];
   images?: { url: string; imageUrl?: string }[];
   featured: boolean;
+}
+
+export interface GalleryProject {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  image: string | null;
+  websiteUrl: string | null;
+  technologies: string[];
+  /** Project accent (tag + rule over the 3D name). */
+  accent?: Accent;
+  /** Who made it; shown under the description when set. */
+  owner?: Owner;
+  /** Path segment for /project/:key, when it differs from the id (slug). */
+  key?: string;
 }
 
 // Optimizes Cloudinary URLs; passes through anything else (e.g. /api/images/:id).
