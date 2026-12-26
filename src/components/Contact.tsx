@@ -10,10 +10,9 @@ import { ContactBrief } from "./contact/ContactBrief";
 const copy = {
   cs: {
     title: ["Napište nám,", "ozveme se do 24 hodin."],
-    lead: "Lowkey Studio jsme dva jednatelé, Denis a Ondřej. Mluvíte přímo s námi, ne s obchodníkem. Sídlíme v Praze, pracujeme na dálku i osobně.",
+    lead: "Lowkey Studio jsme dva zakladatelé, Denis a Ondřej. Mluvíte přímo s námi, ne s obchodníkem. Sídlíme v Praze, pracujeme na dálku i osobně.",
     people: "Kdo jsme",
     studioMail: "Společný e-mail",
-    soon: "připravujeme",
     place: "Praha, Česká republika",
     tools: "Čtyři cesty, jak začít",
     brief: "Napište nám",
@@ -23,7 +22,6 @@ const copy = {
     lead: "Lowkey Studio is two founders, Denis and Ondřej. You talk to us directly, not to a salesperson. Based in Prague, working remotely and in person.",
     people: "Who we are",
     studioMail: "Studio email",
-    soon: "coming soon",
     place: "Prague, Czech Republic",
     tools: "Four ways to start",
     brief: "Write to us",
@@ -74,14 +72,7 @@ export function Contact({ asPage = false }: { asPage?: boolean }) {
             <div className="flex items-center gap-3">
               <dt className="label">{t.studioMail}</dt>
               <dd className="flex min-h-11 items-center gap-3 text-[17px]">
-                {company.emailIsPlaceholder ? (
-                  <>
-                    <span>{company.email}</span>
-                    <span className="label border border-dashed border-line px-2 py-0.5">{t.soon}</span>
-                  </>
-                ) : (
-                  <a href={`mailto:${company.email}`} className="font-medium underline decoration-line underline-offset-4 hover:decoration-foreground">{company.email}</a>
-                )}
+                <a href={`mailto:${company.email}`} className="font-medium underline decoration-line underline-offset-4 hover:decoration-foreground">{company.email}</a>
               </dd>
             </div>
             <div className="flex min-h-11 items-center gap-3 text-[17px]">

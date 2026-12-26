@@ -6,7 +6,7 @@ web summary every page follows. "Quiet frame. Warm light."
 ## Who we are (copy facts)
 - **Lowkey Studio** (lwkstudio.com), Prague. Designs and builds websites, web apps, mobile apps
   and automations for small businesses. Studio lockup reads "lwk studio".
-- Two equal managing directors (jednatelé): **Denis Řezníček** (web, web apps, automation,
+- Two equal co-founders: **Denis Řezníček** (web, web apps, automation,
   backend; own site reznicek.xyz) and **Ondřej Jansa** (UI/UX design, frontend, AI/ML tools;
   own site jansa.dev). They founded the studio together and keep their own sites.
 - Facts, people and contacts: `src/data/site.ts` (company email and Ondřej's phone are

@@ -18,7 +18,7 @@ const iconButton =
   "press inline-flex h-11 w-11 shrink-0 items-center justify-center border border-input-border duration-150 hover-line";
 const denis = people.find((p) => p.id === "denis")!;
 /** Until the studio mailbox exists, questions go to Denis. */
-const helpEmail = company.emailIsPlaceholder ? denis.email : company.email;
+const helpEmail = company.email;
 
 interface Me {
   client: { name: string; email: string; company: string };

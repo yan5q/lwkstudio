@@ -39,7 +39,7 @@ export const founderStory: Record<Person["id"], FounderStory> = {
 /** Why the studio exists. Used on the home block (first paragraph) and the Studio page (all). */
 export const studioWhy: { cs: string[]; en: string[] } = {
   cs: [
-    "Lowkey Studio jsme založili dva vývojáři, Denis Řezníček a Ondřej Jansa. Oba jsme jednatelé, rovným dílem. Jeden se víc věnuje webům, aplikacím a automatizacím, druhý designu, frontendu a umělé inteligenci.",
+    "Lowkey Studio jsme založili dva vývojáři, Denis Řezníček a Ondřej Jansa. Vedeme ho spolu, rovným dílem. Jeden se víc věnuje webům, aplikacím a automatizacím, druhý designu, frontendu a umělé inteligenci.",
     "Každý z nás má dál svůj vlastní web a svoje vlastní projekty. Studio je místo, kde děláme společnou práci: větší zakázky, na které je potřeba design i vývoj, a projekty, u kterých chcete mít jistotu, že je nedělá jeden člověk sám.",
     "S vámi mluví přímo ten, kdo na vašem projektu pracuje. Žádný obchodník mezi námi, žádné předávání zadání dál.",
   ],

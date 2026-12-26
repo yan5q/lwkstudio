@@ -99,8 +99,8 @@ export function DirectContacts() {
         </li>
       )}
       <li>
-        <a href={`mailto:${company.emailIsPlaceholder ? denis.email : company.email}`} className="inline-flex min-h-11 items-center font-medium underline decoration-line underline-offset-4 hover:decoration-foreground">
-          {company.emailIsPlaceholder ? denis.email : company.email}
+        <a href={`mailto:${company.email}`} className="inline-flex min-h-11 items-center font-medium underline decoration-line underline-offset-4 hover:decoration-foreground">
+          {company.email}
         </a>
       </li>
     </ul>

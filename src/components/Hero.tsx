@@ -23,7 +23,7 @@ const copy = {
     lead: "Navrhujeme a programujeme weby, aplikace a automatizace pro malé firmy. Cenu víte předem.",
     primary: { label: "Spočítat cenu", to: "/poptavka" },
     secondary: "Ukázat práci",
-    founders: "Jednatelé",
+    founders: "Zakladatelé",
     seoTitle: "Lowkey Studio | Weby a aplikace pro malé firmy, Praha",
     seoDescription:
       "Lowkey Studio z Prahy navrhuje a programuje weby, webové a mobilní aplikace a automatizace pro malé firmy. Cenu víte předem, weby od 8 000 Kč.",

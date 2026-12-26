@@ -18,7 +18,7 @@ export function ContactPage() {
       ) : (
         <SEO
           title="Kontakt"
-          description="Lowkey Studio, Praha. Mluvíte přímo s jednateli, Denisem Řezníčkem a Ondřejem Jansou. Zarezervujte si 15minutový hovor, spočítejte si cenu nebo pošlete krátké zadání. Odpovíme do 24 hodin."
+          description="Lowkey Studio, Praha. Mluvíte přímo se zakladateli, Denisem Řezníčkem a Ondřejem Jansou. Zarezervujte si 15minutový hovor, spočítejte si cenu nebo pošlete krátké zadání. Odpovíme do 24 hodin."
           keywords="kontakt, webové studio Praha, poptávka webu, cena webu, mobilní aplikace, Lowkey Studio"
         />
       )}

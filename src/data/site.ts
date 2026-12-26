@@ -10,9 +10,7 @@ export const company = {
   url: "https://lwkstudio.com",
   city: { cs: "Praha", en: "Prague" },
   country: { cs: "Česká republika", en: "Czech Republic" },
-  /** PLACEHOLDER: company email, replace once the mailbox exists. */
   email: "studio@lwkstudio.com",
-  emailIsPlaceholder: true,
   /** PLACEHOLDER: registration number (IČO) once the company is registered. */
   ico: "",
 } as const;
@@ -34,12 +32,12 @@ export interface Person {
   photo?: string;
 }
 
-/** Two equal managing directors (jednatelé). */
+/** Two equal co-founders. */
 export const people: Person[] = [
   {
     id: "denis",
     name: "Denis Řezníček",
-    role: { cs: "Jednatel, vývojář", en: "Co-founder, developer" },
+    role: { cs: "Spoluzakladatel, vývojář", en: "Co-founder, developer" },
     focus: {
       cs: "Weby, webové aplikace, automatizace a backend.",
       en: "Websites, web apps, automation and backend.",
@@ -57,7 +55,7 @@ export const people: Person[] = [
   {
     id: "ondrej",
     name: "Ondřej Jansa",
-    role: { cs: "Jednatel, designér a vývojář", en: "Co-founder, designer and developer" },
+    role: { cs: "Spoluzakladatel, designér a vývojář", en: "Co-founder, designer and developer" },
     focus: {
       cs: "UI/UX design, frontend a nástroje s umělou inteligencí.",
       en: "UI/UX design, frontend and AI tooling.",

@@ -2,7 +2,7 @@ import { env } from 'cloudflare:workers'
 
 // Lowkey Studio: names and addresses used in emails, links and page meta.
 export const STUDIO_NAME = 'Lowkey Studio'
-export const STUDIO_EMAIL = 'studio@lwkstudio.com' // placeholder company inbox
+export const STUDIO_EMAIL = 'studio@lwkstudio.com'
 export const siteUrl = () => (env.SITE_URL || 'https://lwkstudio.com').replace(/\/+$/, '')
 /** Where form submissions and booking notices go. */
 export const ownerAddress = () => env.CONTACT_TO || STUDIO_EMAIL

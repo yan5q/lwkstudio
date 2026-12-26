@@ -9,7 +9,7 @@ const legal = ['zasady-ochrany-osobnich-udaju', 'obchodni-podminky', 'zasady-pou
 
 const urls = [
   ...routeMeta.map((m) => ({ loc: `${SITE_URL}${m.path}`, lastmod: today, changefreq: m.changefreq, priority: m.priority, alt: alternatesFor(m.path) })),
-  ...legal.map((f) => ({ loc: `${SITE_URL}/${f}`, lastmod: '2026-02-24', changefreq: 'yearly', priority: 0.3, alt: [] })),
+  ...legal.map((f) => ({ loc: `${SITE_URL}/${f}`, lastmod: '2026-12-26', changefreq: 'yearly', priority: 0.3, alt: [] })),
 ]
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>

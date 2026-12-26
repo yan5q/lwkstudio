@@ -55,7 +55,7 @@ export const SITE_URL = company.url;
 
 const denis = people.find((p) => p.id === 'denis')!;
 
-/** Lowkey Studio, run by two equal managing directors. Email is read from site.ts (placeholder until the mailbox exists). */
+/** Lowkey Studio, run by two equal co-founders. Email is read from site.ts. */
 export const organizationData: OrganizationSchema & { founder: object[]; alternateName: string } = {
   name: company.name,
   alternateName: 'lwk studio',

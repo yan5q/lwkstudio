@@ -6,7 +6,7 @@ import { SEO } from "@/components/SEO";
 import { Process } from "@/components/Process";
 import { SectionHeader } from "@/components/SectionHeader";
 import { FounderCard } from "@/components/home/FounderCard";
-import { Blinds, Rebus, Tag } from "@/components/brand";
+import { Blinds, Rebus } from "@/components/brand";
 import { ClosingCta } from "@/components/landing";
 import { Logo } from "@/components/Logo";
 import { company, people } from "@/data/site";
@@ -17,7 +17,7 @@ const copy = {
   cs: {
     seoTitle: "O nás | Lowkey Studio",
     seoDescription:
-      "Lowkey Studio založili Denis Řezníček a Ondřej Jansa, dva vývojáři z Prahy a jednatelé se stejným podílem. Weby, aplikace, design a automatizace pro malé firmy.",
+      "Lowkey Studio založili Denis Řezníček a Ondřej Jansa, dva vývojáři z Prahy, kteří ho vedou rovným dílem. Weby, aplikace, design a automatizace pro malé firmy.",
     seoKeywords: "Lowkey Studio, lwk studio, Denis Řezníček, Ondřej Jansa, tvorba webů Praha, webové studio",
     eyebrow: "Studio",
     title: ["Dva vývojáři,", "jedna firma."],
@@ -25,7 +25,7 @@ const copy = {
     whyLabel: "Proč studio",
     whyTitle: "Proč jsme se dali dohromady",
     foundersLabel: "Zakladatelé",
-    foundersTitle: "Dva jednatelé, stejný hlas",
+    foundersTitle: "Dva zakladatelé, stejný hlas",
     foundersText: "Firmu vedeme spolu, rovným dílem. Napište nebo zavolejte tomu, kdo je vám oborem blíž, nebo na společný e-mail.",
     principlesLabel: "Na čem stavíme",
     principlesTitle: "Jak pracujeme",
@@ -33,7 +33,6 @@ const copy = {
     placeText:
       "Sídlíme v Praze. Schůzku domluvíme osobně nebo přes videohovor, s klienty mimo Prahu pracujeme na dálku: písemné shrnutí po každém kroku, hovor, kdykoli je potřeba.",
     studioEmail: "Společný e-mail",
-    soon: "doplníme",
     cta: { primary: "Spočítat cenu", primaryTo: "/poptavka", secondary: "Ukázat práci" },
   },
   en: {
@@ -55,7 +54,6 @@ const copy = {
     placeText:
       "We're based in Prague, six hours ahead of New York and nine ahead of Los Angeles. We talk in English, by email or video call, and your mornings overlap with our afternoons. Every project gets a fixed price in US dollars before any work starts, and you own all the code and accounts when we're done.",
     studioEmail: "Shared email",
-    soon: "coming soon",
     cta: { primary: "Get in touch", primaryTo: "/en/contact", secondary: "See our work" },
   },
 };
@@ -124,16 +122,9 @@ export function AboutPage() {
             </ul>
             <div className="mt-6 flex min-h-14 flex-wrap items-center gap-x-6 gap-y-2 border border-border bg-card px-6 py-3">
               <span className="label">{t.studioEmail}</span>
-              {company.emailIsPlaceholder ? (
-                <span className="inline-flex items-center gap-2">
-                  {company.email}
-                  <Tag accent="line">{t.soon}</Tag>
-                </span>
-              ) : (
-                <a href={`mailto:${company.email}`} className="font-medium text-foreground underline-offset-4 hover:underline">
-                  {company.email}
-                </a>
-              )}
+              <a href={`mailto:${company.email}`} className="font-medium text-foreground underline-offset-4 hover:underline">
+                {company.email}
+              </a>
             </div>
           </div>
         </section>
