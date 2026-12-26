@@ -23,14 +23,16 @@ const STAGE: Record<OutreachStage, string> = {
   optout: "Nepsat",
 };
 
+const reachable = (l: OutreachLead) => !!l.email || !!l.form;
+
 const FILTERS: { key: string; label: string; test: (l: OutreachLead) => boolean }[] = [
   { key: "all", label: "Vše", test: () => true },
   { key: "sent", label: "Odesláno, čeká se", test: (l) => l.stage === "contacted" },
   { key: "answered", label: "Odpověděli", test: (l) => !!l.repliedAt },
   { key: "demo", label: "Chtějí ukázku", test: (l) => l.stage === "requested" || l.stage === "built" },
   { key: "won", label: "Zakázky", test: (l) => l.stage === "won" || l.stage === "live" },
-  { key: "queue", label: "Čeká na odeslání", test: (l) => l.stage === "found" && !!l.email },
-  { key: "noemail", label: "Bez e-mailu", test: (l) => l.stage === "found" && !l.email },
+  { key: "queue", label: "Čeká na odeslání", test: (l) => l.stage === "found" && reachable(l) },
+  { key: "noemail", label: "Bez kontaktu", test: (l) => l.stage === "found" && !reachable(l) },
 ];
 
 const PRAGUE = "Europe/Prague";
@@ -44,7 +46,7 @@ const isToday = (iso: string) => (iso.length > 10 ? dayKey(new Date(iso)) : iso)
 const lastEvent = (l: OutreachLead) => l.repliedAt ?? l.sentAt.at(-1) ?? "";
 const urgent = (l: OutreachLead) => l.stage === "replied" || l.stage === "requested";
 const stageLabel = (l: OutreachLead) =>
-  l.stage === "contacted" && l.touches > 1 ? `Připomenuto (${l.touches}. e-mail)` : l.stage === "found" && !l.email ? "Bez e-mailu" : STAGE[l.stage];
+  l.stage === "contacted" && l.touches > 1 ? `Připomenuto (${l.touches}. zpráva)` : l.stage === "found" && !reachable(l) ? "Bez kontaktu" : STAGE[l.stage];
 
 function Tile({ label, value, note }: { label: string; value: number; note?: string }) {
   return (
@@ -75,6 +77,7 @@ function Detail({ lead, mailbox }: { lead: OutreachLead; mailbox: string }) {
       <div className="min-w-0 space-y-5">
         <div className="flex flex-wrap gap-x-4 gap-y-1">
           {lead.website && <a href={lead.website} target="_blank" rel="noopener noreferrer" className="underline">Jejich web ↗</a>}
+          {lead.form && <a href={lead.form} target="_blank" rel="noopener noreferrer" className="underline">Kontaktní formulář ↗</a>}
           {lead.phone && <a href={`tel:${lead.phone.replace(/[^+\d]/g, "")}`} className="underline">{lead.phone}</a>}
           {lead.email && lead.touches > 0 && <a href={gmail} target="_blank" rel="noopener noreferrer" className="underline">Otevřít v Gmailu ↗</a>}
         </div>
@@ -101,7 +104,7 @@ function Detail({ lead, mailbox }: { lead: OutreachLead; mailbox: string }) {
       </div>
       {d.lastEmail && (
         <div className="min-w-0">
-          <h4 className="font-medium">{lead.touches ? "Poslední odeslaný e-mail" : "Připravený e-mail"}</h4>
+          <h4 className="font-medium">{lead.touches ? "Poslední odeslaná zpráva" : "Připravená zpráva"}</h4>
           <p className="mt-1 whitespace-pre-line break-words border border-border bg-card p-3">{d.lastEmail}</p>
         </div>
       )}
@@ -203,7 +206,7 @@ export function AdminOutreach() {
         <>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
             <Tile label="Oslovené firmy" value={contacted.length} note={`čeká na odeslání: ${count("queue")}`} />
-            <Tile label="Odeslané e-maily" value={sent.length} note={`dnes ${sent.filter(isToday).length}`} />
+            <Tile label="Odeslané zprávy" value={sent.length} note={`dnes ${sent.filter(isToday).length}`} />
             <Tile label="Odpověděli" value={answered.length} note={contacted.length ? `${Math.round((answered.length / contacted.length) * 100)} % oslovených` : undefined} />
             <Tile label="Chtějí ukázku" value={count("demo")} />
             <Tile label="Zakázky" value={count("won")} />
@@ -228,7 +231,7 @@ export function AdminOutreach() {
                       className="grid w-full gap-x-4 gap-y-1 px-4 py-3 text-left text-sm hover:bg-secondary md:grid-cols-[minmax(0,2fr)_minmax(0,1.3fr)_minmax(0,1.3fr)_minmax(0,1.6fr)]">
                       <span className="min-w-0">
                         <span className="block truncate font-medium">{l.name}</span>
-                        <span className="block truncate text-muted-foreground">{l.email || (l.stage === "optout" ? "adresa smazána" : "e-mail nemáme")}</span>
+                        <span className="block truncate text-muted-foreground">{l.email || (l.stage === "optout" ? "adresa smazána" : l.form ? "jen kontaktní formulář" : "e-mail nemáme")}</span>
                       </span>
                       <span className="min-w-0 text-muted-foreground"><span className="block truncate">{l.town}</span><span className="block truncate">{l.trade}</span></span>
                       <span className={urgent(l) ? "font-semibold text-destructive" : l.stage === "won" || l.stage === "live" ? "font-semibold" : ""}>{stageLabel(l)}</span>

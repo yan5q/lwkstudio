@@ -47,11 +47,13 @@ const parseLead = (raw: unknown): { summary: OutreachLead; detail: OutreachDetai
   const name = str(l.name, 200)
   if (!/^[a-z0-9-]+$/.test(slug) || !name || !OUTREACH_STAGES.includes(l.stage as OutreachStage)) return null
   const website = str(l.website, 500)
+  const form = str(l.form, 500)
   return {
     summary: {
       slug, name, stage: l.stage as OutreachStage,
       trade: str(l.trade, 100), town: str(l.town, 100), email: str(l.email, 320), phone: str(l.phone, 40),
       website: /^https?:\/\//i.test(website) ? website : '',
+      form: /^https?:\/\//i.test(form) ? form : '',
       touches: Math.max(0, Math.trunc(Number(l.touches)) || 0),
       sentAt: list(l.sentAt, 20).map(when).filter((d) => d !== null),
       repliedAt: when(l.repliedAt), next: when(l.next), score: Number(l.score) || 0,

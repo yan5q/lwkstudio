@@ -128,6 +128,8 @@ export interface OutreachLead {
   email: string;
   phone: string;
   website: string;
+  /** the firm's contact form, when the first message goes through it */
+  form?: string;
   stage: OutreachStage;
   /** how many times the firm was contacted */
   touches: number;
