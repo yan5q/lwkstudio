@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.reznicek.xyz/sitemap.xml
+Sitemap: https://lwkstudio.com/sitemap.xml
 
 Disallow: /admin/
 Disallow: /admin/login

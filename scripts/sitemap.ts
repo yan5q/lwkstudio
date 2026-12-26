@@ -4,7 +4,8 @@ import { routeMeta, SITE_URL } from '../src/data/pages.js'
 import { alternatesFor } from '../src/lib/langPaths.js'
 
 const today = new Date().toISOString().slice(0, 10)
-const legal = ['zasady-ochrany-osobnich-udaju.html', 'obchodni-podminky.html', 'zasady-pouzivani-cookies.html', 'gdpr-informace.html']
+// Static HTML files; Cloudflare serves them without the .html ending.
+const legal = ['zasady-ochrany-osobnich-udaju', 'obchodni-podminky', 'zasady-pouzivani-cookies', 'gdpr-informace']
 
 const urls = [
   ...routeMeta.map((m) => ({ loc: `${SITE_URL}${m.path}`, lastmod: today, changefreq: m.changefreq, priority: m.priority, alt: alternatesFor(m.path) })),

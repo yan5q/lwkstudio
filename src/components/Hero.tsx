@@ -34,7 +34,7 @@ const copy = {
     lead: "We design and build websites, apps and automations for small businesses. You know the price up front.",
     primary: { label: "Get a quote", to: "/en/contact" },
     secondary: "See our work",
-    founders: "Managing directors",
+    founders: "Co-founders",
     seoTitle: "Lowkey Studio | Websites and apps for small businesses, Prague",
     seoDescription:
       "Lowkey Studio is a two-person studio in Prague that designs and builds websites, web and mobile apps and automations for small businesses. Fixed price up front, websites from $800.",

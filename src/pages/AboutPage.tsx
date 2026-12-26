@@ -39,7 +39,7 @@ const copy = {
   en: {
     seoTitle: "About us | Lowkey Studio",
     seoDescription:
-      "Lowkey Studio was founded by Denis Řezníček and Ondřej Jansa, two developers in Prague and equal managing directors. Websites, apps, design and automation for small businesses.",
+      "Lowkey Studio was founded by Denis Řezníček and Ondřej Jansa, two developers in Prague who run it as equals. Websites, apps, design and automation for small businesses.",
     seoKeywords: "Lowkey Studio, lwk studio, Denis Řezníček, Ondřej Jansa, web studio Prague, web developers",
     eyebrow: "Studio",
     title: ["Two developers,", "one company."],
@@ -47,7 +47,7 @@ const copy = {
     whyLabel: "Why a studio",
     whyTitle: "Why we teamed up",
     foundersLabel: "Founders",
-    foundersTitle: "Two directors, one voice",
+    foundersTitle: "Two founders, one voice",
     foundersText: "We run the company together, as equals. Write to or call whoever's field is closer to your project, or use the shared email.",
     principlesLabel: "What we build on",
     principlesTitle: "How we work",

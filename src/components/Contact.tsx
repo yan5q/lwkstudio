@@ -20,7 +20,7 @@ const copy = {
   },
   en: {
     title: ["Tell us what you need,", "we reply within 24 hours."],
-    lead: "Lowkey Studio is two managing directors, Denis and Ondřej. You talk to us directly, not to a salesperson. Based in Prague, working remotely and in person.",
+    lead: "Lowkey Studio is two founders, Denis and Ondřej. You talk to us directly, not to a salesperson. Based in Prague, working remotely and in person.",
     people: "Who we are",
     studioMail: "Studio email",
     soon: "coming soon",

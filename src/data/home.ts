@@ -44,7 +44,7 @@ export const studioWhy: { cs: string[]; en: string[] } = {
     "S vámi mluví přímo ten, kdo na vašem projektu pracuje. Žádný obchodník mezi námi, žádné předávání zadání dál.",
   ],
   en: [
-    "Lowkey Studio was founded by two developers, Denis Řezníček and Ondřej Jansa. We are equal managing directors: one leans towards websites, apps and automation, the other towards design, frontend and AI.",
+    "Lowkey Studio was founded by two developers, Denis Řezníček and Ondřej Jansa. We run it as equals: one leans towards websites, apps and automation, the other towards design, frontend and AI.",
     "Each of us still keeps his own website and his own projects. The studio is where we do our shared work: bigger jobs that need both design and development, and projects where you want to know it isn't resting on one person alone.",
     "You talk directly to the person working on your project. No salesperson in between, no brief passed down the line.",
   ],

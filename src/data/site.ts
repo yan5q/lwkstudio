@@ -39,7 +39,7 @@ export const people: Person[] = [
   {
     id: "denis",
     name: "Denis Řezníček",
-    role: { cs: "Jednatel, vývojář", en: "Managing director, developer" },
+    role: { cs: "Jednatel, vývojář", en: "Co-founder, developer" },
     focus: {
       cs: "Weby, webové aplikace, automatizace a backend.",
       en: "Websites, web apps, automation and backend.",
@@ -57,7 +57,7 @@ export const people: Person[] = [
   {
     id: "ondrej",
     name: "Ondřej Jansa",
-    role: { cs: "Jednatel, designér a vývojář", en: "Managing director, designer and developer" },
+    role: { cs: "Jednatel, designér a vývojář", en: "Co-founder, designer and developer" },
     focus: {
       cs: "UI/UX design, frontend a nástroje s umělou inteligencí.",
       en: "UI/UX design, frontend and AI tooling.",

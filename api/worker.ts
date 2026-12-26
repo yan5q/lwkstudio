@@ -22,6 +22,10 @@ app.use('*', async (c, next) => {
 app.route('/', api)
 app.all('/api/*', (c) => c.json({ success: false, error: 'Not found' }, 404))
 
+// Static legal pages (public/*.html). Cloudflare redirects /x.html to /x, so the short address
+// has to go to the static file too, otherwise the React app answers with an empty page.
+const LEGAL_PAGES = ['/zasady-ochrany-osobnich-udaju', '/obchodni-podminky', '/zasady-pouzivani-cookies', '/gdpr-informace']
+
 const isPageRequest = (req: Request, pathname: string) =>
   (req.method === 'GET' || req.method === 'HEAD') &&
   !/\.[a-z0-9]{1,8}$/i.test(pathname) &&
@@ -81,7 +85,7 @@ const dynamicMeta = async (pathname: string): Promise<PageMeta | null> => {
 
 app.on(['GET', 'HEAD'], '*', async (c) => {
   const url = new URL(c.req.url)
-  if (!isPageRequest(c.req.raw, url.pathname)) return c.env.ASSETS.fetch(c.req.raw)
+  if (LEGAL_PAGES.includes(url.pathname) || !isPageRequest(c.req.raw, url.pathname)) return c.env.ASSETS.fetch(c.req.raw)
   const index = await c.env.ASSETS.fetch(new Request(new URL('/', url), { headers: { accept: 'text/html' } }))
   if (!index.ok) return index
   const dynamic = await dynamicMeta(url.pathname).catch((err) => {

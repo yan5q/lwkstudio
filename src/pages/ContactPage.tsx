@@ -12,7 +12,7 @@ export function ContactPage() {
       {en ? (
         <SEO
           title="Contact"
-          description="Lowkey Studio, Prague. Talk directly to the two managing directors, Denis Řezníček and Ondřej Jansa. Book a 15-minute call, see a ballpark price or send a short brief. We reply within 24 hours."
+          description="Lowkey Studio, Prague. Talk directly to the two founders, Denis Řezníček and Ondřej Jansa. Book a 15-minute call, see starting prices or send a short brief. We reply within 24 hours."
           keywords="contact, web studio Prague, website quote, web app, mobile app, Lowkey Studio"
         />
       ) : (

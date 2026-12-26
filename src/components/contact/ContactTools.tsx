@@ -9,9 +9,18 @@ import { Tile, iconProps, type KitIcon } from "@/components/brand";
 import type { Accent } from "@/data/site";
 import type { Lang } from "@/lib/contract";
 import { KINDS, KIND_ACCENT, KIND_EN, typical, type Kind } from "@/lib/estimate";
+import { enPricing, usd } from "@/data/pricing.en";
 import { RadioCell } from "./form";
 
 const n = (v: number) => v.toLocaleString("cs-CZ");
+
+/** English visitors see the dollar prices of the English price list; the rest is quoted. */
+const EN_PRICE: Record<Kind, number | null> = {
+  web: enPricing.website,
+  eshop: null,
+  app: enPricing.mobileApp,
+  system: enPricing.custom ?? null,
+};
 
 const copy = {
   cs: {
@@ -24,10 +33,10 @@ const copy = {
   },
   en: {
     call: { title: "Book a call", text: "15 minutes by phone or video. Pick a time in the form below, Prague time.", cta: "Pick a time" },
-    calc: { title: "See the price", text: "Five questions and you know roughly what it costs.", cta: "Open the calculator", from: "from", typical: "Typically", kind: "What you need" },
+    calc: { title: "See the price", text: "Starting prices in US dollars for the most common projects.", cta: "Get a quote", from: "from", typical: "Typically", kind: "What you need" },
     zone: { title: "Client zone", text: "Project status, invoices and files. Sign in with an email link, no password.", cta: "Sign in" },
     brief: { title: "Write to us", text: "Your brief in one sentence, a few details, and a call time if you like.", cta: "Go to the form" },
-    note: "Prices are a ballpark in Czech crowns; you get an exact quote after a short call.",
+    note: "These are starting prices; you get an exact fixed quote after a short call.",
     czech: " (in Czech)",
   },
 };
@@ -79,6 +88,7 @@ export function ContactTools({ lang, briefAnchor = "#brief" }: { lang: Lang; bri
   const [kind, setKind] = useState<Kind>("web");
   const base = KINDS.find((k) => k.id === kind)!.base;
   const range = typical(kind);
+  const enPrice = EN_PRICE[kind];
   const label = (k: Kind) => (lang === "en" ? KIND_EN[k].label : KINDS.find((x) => x.id === k)!.label);
 
   return (
@@ -93,7 +103,7 @@ export function ContactTools({ lang, briefAnchor = "#brief" }: { lang: Lang; bri
           cta={t.call.cta}
           {...(lang === "en" ? { href: `${briefAnchor}-call` } : { to: "/rezervace" })}
         />
-        <ToolCard num="02" accent="butter" icon="sparkle" title={t.calc.title} text={t.calc.text} cta={t.calc.cta + t.czech} to={`/poptavka?typ=${kind}`}>
+        <ToolCard num="02" accent="butter" icon="sparkle" title={t.calc.title} text={t.calc.text} cta={t.calc.cta} {...(lang === "en" ? { href: briefAnchor } : { to: `/poptavka?typ=${kind}` })}>
           <fieldset className="mt-4">
             <legend className="label mb-2">{t.calc.kind}</legend>
             <div className="grid grid-cols-2 gap-1">
@@ -105,13 +115,22 @@ export function ContactTools({ lang, briefAnchor = "#brief" }: { lang: Lang; bri
               ))}
             </div>
           </fieldset>
-          <p className="mt-4 font-mono text-[13px] uppercase text-muted-foreground" aria-live="polite">
-            {t.calc.from}{" "}
-            <span className="tabular text-xl normal-case text-foreground">{n(base)}&nbsp;Kč</span>
-          </p>
-          <p className="mt-1 font-mono text-[12px] uppercase text-muted-foreground">
-            {t.calc.typical} <span className="tabular text-foreground">{n(range.low)}–{n(range.high)}&nbsp;Kč</span>
-          </p>
+          {lang === "en" ? (
+            <p className="mt-4 font-mono text-[13px] uppercase text-muted-foreground" aria-live="polite">
+              {enPrice !== null && <>{t.calc.from}{" "}</>}
+              <span className="tabular text-xl normal-case text-foreground">{enPrice !== null ? usd(enPrice) : "Custom quote"}</span>
+            </p>
+          ) : (
+            <>
+              <p className="mt-4 font-mono text-[13px] uppercase text-muted-foreground" aria-live="polite">
+                {t.calc.from}{" "}
+                <span className="tabular text-xl normal-case text-foreground">{n(base)}&nbsp;Kč</span>
+              </p>
+              <p className="mt-1 font-mono text-[12px] uppercase text-muted-foreground">
+                {t.calc.typical} <span className="tabular text-foreground">{n(range.low)}–{n(range.high)}&nbsp;Kč</span>
+              </p>
+            </>
+          )}
         </ToolCard>
         <ToolCard num="03" accent="cobalt" icon="globe" title={t.zone.title} text={t.zone.text} cta={t.zone.cta + t.czech} to="/klient" />
         <ToolCard num="04" accent="pool" icon="arrow" title={t.brief.title} text={t.brief.text} cta={t.brief.cta} href={briefAnchor} />
