@@ -16,6 +16,8 @@ export const company = {
   /** Who runs the studio on paper: Denis's trade licence. */
   operator: "Denis Řezníček",
   ico: "29606144",
+  /** Not registered for VAT, so prices are final. Change this once that is no longer true. */
+  vat: { cs: "neplátce DPH", en: "not registered for VAT" },
 } as const;
 
 export interface Person {

@@ -102,7 +102,7 @@ export const services: ServicePage[] = [
       { q: "Kolik stojí web?", a: "Jednoduchý prezentační web začíná na 8 000 Kč. Cena roste s počtem stránek, napojením na další systémy a funkcemi jako rezervace nebo katalog. Pevnou cenu znáte předem." },
       { q: "Budu si moct web upravovat sám?", a: "Ano. Podle potřeby dostanete jednoduchou administraci nebo napojení na systém pro správu obsahu, například WordPress, Sanity nebo Strapi." },
       { q: "Postaráte se i o doménu a hosting?", a: "Ano, pomůžeme s výběrem i nastavením. Doména a hosting jsou vždy vedené na vás, takže o přístupy nepřijdete." },
-      { q: "Jak dlouho tvorba trvá?", a: "Jednoduchý prezentační web do tří týdnů. Větší weby, e-shopy a weby s rezervacemi trvají déle podle rozsahu. Přesný termín domluvíme hned na začátku a je součástí nabídky." },
+      { q: "Jak dlouho tvorba trvá?", a: "Jednoduchý prezentační web do týdne. Větší weby, e-shopy a weby s rezervacemi trvají déle podle rozsahu. Přesný termín domluvíme hned na začátku a je součástí nabídky." },
     ],
     projects: ["Hodinový manžel", "Vojta Tuturil", "Autíčkadíly"],
     inquiry: "/poptavka?typ=web",

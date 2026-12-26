@@ -115,7 +115,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-x-6 gap-y-3 text-[15px] md:flex-row md:items-center md:justify-between lg:mt-14">
-          <p>© {year} {company.name}, {company.city[lang]}. {t.operator} {company.operator}, {t.ico} {company.ico}</p>
+          <p>© {year} {company.name}, {company.city[lang]}. {t.operator} {company.operator}, {t.ico} {company.ico}, {company.vat[lang]}</p>
           <nav aria-label={t.legalNav} className="flex flex-wrap gap-x-6">
             {legalLinks.map((l) => (
               <a key={l.href} href={l.href} hrefLang="cs" className="footer-link">{l[lang]}</a>

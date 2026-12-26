@@ -98,6 +98,10 @@ export const priceFaq: Faq[] = [
     a: "Záloha 40 % před začátkem prací, zbytek po dokončení a předání. Platíte převodem na fakturu.",
   },
   {
+    q: "Jsou ceny s DPH?",
+    a: "Nejsme plátci DPH. Cena, kterou vidíte, je konečná a žádná daň se k ní nepřičítá.",
+  },
+  {
     q: "Může se cena během práce změnit?",
     a: "Pevná cena z nabídky platí pro domluvený rozsah. Když budete chtít něco navíc, řekneme vám cenu dřív, než na tom začneme pracovat.",
   },

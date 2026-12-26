@@ -82,7 +82,7 @@ const offersEn: Offer[] = [
     description: "Custom, responsive websites that load fast on a phone and are ready for Google.",
     features: ["Mobile-first design", "React and TypeScript", "Content management (CMS)", "SEO basics", "Fast loading", "Support and maintenance"],
     price: `from ${usd(enPricing.website)}`,
-    priceNote: "a simple business website",
+    priceNote: "a simple business website, done within a week",
     popular: true,
     action: { to: "/en/contact?topic=website", label: "Get a quote" },
   },
