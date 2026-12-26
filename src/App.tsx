@@ -93,9 +93,9 @@ function App() {
     <ThemeProvider>
       <div className="min-h-screen bg-background text-foreground overflow-x-clip">
         <JsonLd />
-        <Analytics />
         <Router>
           <HtmlLang />
+          <Analytics />
           <ScrollManager />
           <Suspense fallback={<LoadingFallback />}>
             <Routes>

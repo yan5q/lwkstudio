@@ -1,3 +1,4 @@
+import { trackLead } from "@/lib/analytics";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Phone, Video } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
@@ -84,6 +85,7 @@ export function BookingPage() {
       });
       const r = await res.json().catch(() => ({}));
       if (r?.success) {
+        trackLead("rezervace");
         setBooked(r.data?.when || slotLabel(slot, "cs"));
         setStatus("success");
         return;

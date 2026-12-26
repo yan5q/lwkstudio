@@ -3,6 +3,7 @@
  * the fields, then name / email / phone / message, who you want to talk to, and an optional
  * 15-minute call slot. POST /api/contact with a ContactRequest (+ `slot`, `person`).
  */
+import { trackLead } from "@/lib/analytics";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { CalendarClock, X } from "lucide-react";
@@ -220,6 +221,7 @@ export function ContactBrief({ lang, idPrefix = "brief" }: { lang: Lang; idPrefi
       });
       const r = await res.json().catch(() => ({}));
       if (r?.success) {
+        trackLead("kontakt");
         setSent({ email: body.email, phone: body.phone ?? "", slot });
         setStatus("success");
         form.reset();

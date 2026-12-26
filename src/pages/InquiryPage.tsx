@@ -1,3 +1,4 @@
+import { trackLead } from "@/lib/analytics";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLeft, Check } from "lucide-react";
@@ -149,8 +150,10 @@ export function InquiryPage() {
         body: JSON.stringify(body),
       });
       const result = await res.json().catch(() => ({}));
-      if (result?.success) setStatus("success");
-      else {
+      if (result?.success) {
+        trackLead("poptavka");
+        setStatus("success");
+      } else {
         setStatus("error");
         setError("Poptávku se nepodařilo odeslat. Zkuste to prosím znovu, nebo se ozvěte napřímo:");
       }

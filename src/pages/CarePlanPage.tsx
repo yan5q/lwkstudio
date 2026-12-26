@@ -1,3 +1,4 @@
+import { trackLead } from "@/lib/analytics";
 import { useRef, useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -56,8 +57,10 @@ export function CarePlanPage() {
         }),
       });
       const result = await res.json().catch(() => ({}));
-      if (result.success) setStatus("success");
-      else {
+      if (result.success) {
+        trackLead("pece-o-web");
+        setStatus("success");
+      } else {
         setStatus("error");
         setError(result.error || "Objednávku se nepodařilo odeslat.");
       }

@@ -5,6 +5,7 @@
 import { Link } from "react-router-dom";
 import { lp, useLang } from "@/lib/i18n";
 import { company, people } from "@/data/site";
+import { openCookieSettings } from "@/lib/analytics";
 import { container } from "./brand";
 import { KeyWordmark } from "./footer/KeyWordmark";
 
@@ -32,6 +33,7 @@ const copy = {
       { label: "Péče o web", href: "/sluzby/pece-o-web" },
       { label: "Klientská zóna", href: "/klient" },
     ],
+    cookies: "Nastavení cookies",
     legalNav: "Právní dokumenty",
     footerNav: "Odkazy v patičce",
   },
@@ -51,6 +53,7 @@ const copy = {
       { label: "Czech version", href: "/" },
       { label: "Client zone (CZ)", href: "/klient" },
     ],
+    cookies: "Cookie settings",
     legalNav: "Legal documents, in Czech",
     footerNav: "Footer links",
   },
@@ -115,6 +118,7 @@ export function Footer() {
             {legalLinks.map((l) => (
               <a key={l.href} href={l.href} hrefLang="cs" className="footer-link">{l[lang]}</a>
             ))}
+            <button type="button" onClick={openCookieSettings} className="footer-link">{t.cookies}</button>
           </nav>
         </div>
 
