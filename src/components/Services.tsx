@@ -95,7 +95,7 @@ const servicesEn: Offer[] = [
     title: "Custom system",
     description: "Timesheets, shifts, jobs or invoices in one place. No more spreadsheets and retyping.",
     features: ["Everyone sees only what they should", "Download your data to Excel", "Connected to the tools you already use"],
-    price: enPricing.custom ? `from ${usd(enPricing.custom)}` : "Custom quote",
+    price: `from ${usd(enPricing.custom)}`,
     popular: false,
     link: "/en/contact?topic=custom",
     page: "/en/contact?topic=custom",

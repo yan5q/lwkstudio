@@ -71,11 +71,11 @@ const BUDGETS: Opts = {
   ],
   en: [
     { id: "open", label: "not sure yet" },
-    { id: "20", label: "up to CZK 20k" },
-    { id: "40", label: "up to CZK 40k" },
-    { id: "80", label: "up to CZK 80k" },
-    { id: "150", label: "up to CZK 150k" },
-    { id: "150+", label: "over CZK 150k" },
+    { id: "20", label: "up to $1,000" },
+    { id: "40", label: "up to $2,500" },
+    { id: "80", label: "up to $5,000" },
+    { id: "150", label: "up to $10,000" },
+    { id: "150+", label: "over $10,000" },
   ],
 };
 

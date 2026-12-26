@@ -12,7 +12,7 @@ export function enRouteMeta(siteUrl: string): RouteMeta[] {
       path: "/en",
       h1: "We design and build websites and apps for small businesses",
       title: "Lowkey Studio | Websites and Apps for Small Businesses",
-      description: "A two-person studio in Prague that designs and builds websites, apps and automations for small businesses. Fixed price up front, websites from $800.",
+      description: `A two-person studio in Prague that designs and builds websites, apps and automations for small businesses. Fixed price up front, websites from ${usd(enPricing.website)}.`,
       ogImage: "/og/home.png",
       jsonLd: [
         {
@@ -31,7 +31,7 @@ export function enRouteMeta(siteUrl: string): RouteMeta[] {
       path: "/en/services",
       h1: "What we can build for you",
       title: "Services and Pricing | Lowkey Studio",
-      description: `Websites from ${usd(enPricing.website)}, mobile apps from ${usd(enPricing.mobileApp)} and custom internal tools. A fixed quote before any work starts.`,
+      description: `Websites from ${usd(enPricing.website)}, online stores from ${usd(enPricing.onlineStore)}, mobile apps from ${usd(enPricing.mobileApp)}. A fixed quote before any work starts.`,
       ogImage: "/og/services.png",
       jsonLd: [
         {

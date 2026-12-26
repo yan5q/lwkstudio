@@ -8,6 +8,7 @@ import { Blinds, Rebus, SplitButton, TicksButton } from "./brand";
 import { Logo } from "./Logo";
 import { isServerPage } from "@/lib/firstPage";
 import { people } from "@/data/site";
+import { enPricing, usd } from "@/data/pricing.en";
 import { lp, useLang } from "@/lib/i18n";
 
 gsap.registerPlugin(useGSAP, SplitText, CustomEase);
@@ -24,7 +25,7 @@ const copy = {
     lead: "Navrhujeme a programujeme weby, aplikace a automatizace pro malé firmy. Cenu víte předem.",
     primary: { label: "Spočítat cenu", to: "/poptavka" },
     secondary: "Ukázat práci",
-    founders: "Jednatelé",
+    founders: "Zakladatelé",
     seoTitle: "Lowkey Studio | Weby a aplikace pro malé firmy, Praha",
     seoDescription:
       "Lowkey Studio z Prahy navrhuje a programuje weby, webové a mobilní aplikace a automatizace pro malé firmy. Cenu víte předem, weby od 8 000 Kč.",
@@ -35,10 +36,10 @@ const copy = {
     lead: "We design and build websites, apps and automations for small businesses. You know the price up front.",
     primary: { label: "Get a quote", to: "/en/contact" },
     secondary: "See our work",
-    founders: "Managing directors",
+    founders: "Founders",
     seoTitle: "Lowkey Studio | Websites and Apps for Small Businesses",
     seoDescription:
-      "A two-person studio in Prague that designs and builds websites, apps and automations for small businesses. Fixed price up front, websites from $800.",
+      `A two-person studio in Prague that designs and builds websites, apps and automations for small businesses. Fixed price up front, websites from ${usd(enPricing.website)}.`,
   },
 };
 

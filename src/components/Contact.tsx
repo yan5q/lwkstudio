@@ -10,7 +10,7 @@ import { ContactBrief } from "./contact/ContactBrief";
 const copy = {
   cs: {
     title: ["Napište nám,", "ozveme se do 24 hodin."],
-    lead: "Lowkey Studio jsme dva jednatelé, Denis a Ondřej. Mluvíte přímo s námi, ne s obchodníkem. Sídlíme v Praze, pracujeme na dálku i osobně.",
+    lead: "Lowkey Studio jsme dva, Denis a Ondřej. Mluvíte přímo s námi, ne s obchodníkem. Sídlíme v Praze, pracujeme na dálku i osobně.",
     people: "Kdo jsme",
     studioMail: "Společný e-mail",
     where: "Kde sídlíme",
@@ -20,7 +20,7 @@ const copy = {
   },
   en: {
     title: ["Tell us what you need,", "we reply within 24 hours."],
-    lead: "Lowkey Studio is two managing directors, Denis and Ondřej. You talk to us directly, not to a salesperson. Based in Prague, working remotely and in person.",
+    lead: "Lowkey Studio is two people, Denis and Ondřej. You talk to us directly, not to a salesperson. Based in Prague, working remotely and in person.",
     people: "Who we are",
     studioMail: "Studio email",
     where: "Where we are",
@@ -66,7 +66,7 @@ export function Contact({ asPage = false }: { asPage?: boolean }) {
           </div>
         </div>
 
-        {/* Two equal managing directors */}
+        {/* The two founders */}
         <div className="mt-16 lg:mt-24">
           <h2 className="sr-only">{t.people}</h2>
           <PeopleGrid lang={lang} headingLevel={3} />

@@ -33,6 +33,8 @@ const copy = {
       { label: "Péče o web", href: "/sluzby/pece-o-web" },
       { label: "Klientská zóna", href: "/klient" },
     ],
+    operator: "Provozuje",
+    ico: "IČO",
     legalNav: "Právní dokumenty",
     footerNav: "Odkazy v patičce",
   },
@@ -52,6 +54,8 @@ const copy = {
       { label: "Czech version", href: "/" },
       { label: "Client zone (CZ)", href: "/klient" },
     ],
+    operator: "Operated by",
+    ico: "company ID",
     legalNav: "Legal documents, in Czech",
     footerNav: "Footer links",
   },
@@ -111,7 +115,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-x-6 gap-y-3 text-[15px] md:flex-row md:items-center md:justify-between lg:mt-14">
-          <p>© {year} {company.name}, {company.city[lang]}</p>
+          <p>© {year} {company.name}, {company.city[lang]}. {t.operator} {company.operator}, {t.ico} {company.ico}</p>
           <nav aria-label={t.legalNav} className="flex flex-wrap gap-x-6">
             {legalLinks.map((l) => (
               <a key={l.href} href={l.href} hrefLang="cs" className="footer-link">{l[lang]}</a>

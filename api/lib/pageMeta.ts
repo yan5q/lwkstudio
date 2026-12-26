@@ -37,6 +37,8 @@ const siteJsonLd = [
     '@id': ORG_ID,
     name: BRAND,
     alternateName: 'lwk studio',
+    legalName: company.operator,
+    identifier: { '@type': 'PropertyValue', name: 'IČO', value: company.ico },
     url: `${SITE}/`,
     logo: `${SITE}/logo-light.png`,
     image: `${SITE}/og/home.png`,
