@@ -91,7 +91,7 @@ export const priceFaq: Faq[] = [
   },
   {
     q: "Co cenu zvyšuje a co ji sníží?",
-    a: `Cenu zvyšuje víc stránek, funkce navíc a přednostní termín do měsíce (o ${pct(TIMELINE[0].factor - 1)}). Sníží ji, když máte vlastní logo a barvy nebo hotový design: návrh od nuly přidává ${pct(DESIGN[0].factor)}, nejméně 3 000 Kč.`,
+    a: `Cenu zvyšuje víc stránek a funkce navíc, u e-shopů, aplikací a systémů i přednostní termín do měsíce (o ${pct(TIMELINE[0].factor - 1)}). Sníží ji, když máte vlastní logo a barvy nebo hotový design: návrh od nuly přidává ${pct(DESIGN[0].factor)}, nejméně 3 000 Kč.`,
   },
   {
     q: "Kdy a jak se platí?",
