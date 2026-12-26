@@ -60,8 +60,6 @@ export interface IndustryPage {
   projectsNote?: string;
   services: ServiceSlug[];
   faq: Faq[];
-  /** Preview image; defaults to /og/obory-<slug>.png */
-  ogImage?: string;
 }
 
 const commonProcess = {
@@ -402,7 +400,6 @@ export const industries: IndustryPage[] = [
   },
   {
     slug: "fitness-a-studia",
-    ogImage: "/og/obory.png",
     name: "Fitness, jóga a studia",
     teaser: "Rozvrh lekcí, rezervace místa a permanentky.",
     h1: "Weby a rezervace pro fitness, jógu a pohybová studia",
@@ -429,7 +426,6 @@ export const industries: IndustryPage[] = [
   },
   {
     slug: "ordinace",
-    ogImage: "/og/obory.png",
     name: "Ordinace a zdravotní praxe",
     teaser: "Ordinační hodiny, objednání a aktuality pro pacienty.",
     h1: "Weby pro ordinace, zubaře a fyzioterapeuty",
@@ -456,7 +452,6 @@ export const industries: IndustryPage[] = [
   },
   {
     slug: "vinoteky",
-    ogImage: "/og/obory.png",
     name: "Vinotéky a specializované obchody",
     teaser: "Nabídka, degustace a e-shop pro malý obchod.",
     h1: "Weby a e-shopy pro vinotéky a specializované obchody",
@@ -534,7 +529,7 @@ export const routeMeta: RouteMeta[] = [
     h1: "Navrhujeme a programujeme weby a aplikace pro malé firmy",
     title: "Lowkey Studio | Weby a aplikace na míru pro malé firmy",
     description: "Weby, mobilní aplikace a interní systémy na míru pro malé firmy. Pevná cena předem, web od 8 000 Kč. Praha a celá ČR.",
-    ogImage: "/og/home.png",
+    ogImage: "/og/home.jpg",
     changefreq: "weekly",
     priority: 1,
   },
@@ -543,7 +538,7 @@ export const routeMeta: RouteMeta[] = [
     h1: "Co pro vás postavíme",
     title: "Služby a ceny | Lowkey Studio",
     description: "Weby od 8 000 Kč, mobilní aplikace od 25 000 Kč, individuální projekty a péče o web. Cenu víte předem.",
-    ogImage: "/og/services.png",
+    ogImage: "/og/services.jpg",
     changefreq: "monthly",
     priority: 0.9,
   },
@@ -552,7 +547,7 @@ export const routeMeta: RouteMeta[] = [
     h1: "Weby a aplikace podle oboru",
     title: "Weby a aplikace podle oboru | Lowkey Studio",
     description: "Weby a aplikace pro řemeslníky, gastro, e-shopy, makléře, autoservisy, dopravu, salony, fitness, ordinace, vinotéky a ubytování. S ukázkami z praxe.",
-    ogImage: "/og/obory.png",
+    ogImage: "/og/obory.jpg",
     changefreq: "monthly",
     priority: 0.8,
   },
@@ -561,7 +556,7 @@ export const routeMeta: RouteMeta[] = [
     h1: "Klikací ukázky webů podle oboru",
     title: "Klikací ukázky webů podle oboru | Lowkey Studio",
     description: "Vyzkoušejte si web pro řemeslníka, hospodu, e-shop, makléře, autoservis, salon nebo penzion. Rezervace, košík i kalkulačka fungují, firmy jsou smyšlené.",
-    ogImage: "/og/obory.png",
+    ogImage: "/og/ukazky.jpg",
     changefreq: "monthly",
     priority: 0.8,
   },
@@ -570,7 +565,7 @@ export const routeMeta: RouteMeta[] = [
     h1: "Weby a aplikace, které jsme postavili",
     title: "Projekty | Lowkey Studio",
     description: "Hotové weby a aplikace: web realitního makléře, docházka pro Prokopský pivovar, plánování směn pro kurýry a další.",
-    ogImage: "/og/home.png",
+    ogImage: "/og/projects.jpg",
     changefreq: "weekly",
     priority: 0.9,
   },
@@ -579,7 +574,7 @@ export const routeMeta: RouteMeta[] = [
     h1: "Dva lidi, jedno studio",
     title: "Studio | Lowkey Studio",
     description: "Lowkey Studio vedou Denis Řezníček a Ondřej Jansa. Navrhujeme a programujeme weby a aplikace pro malé firmy z Prahy i odjinud.",
-    ogImage: "/og/home.png",
+    ogImage: "/og/about.jpg",
     changefreq: "monthly",
     priority: 0.7,
   },
@@ -588,7 +583,7 @@ export const routeMeta: RouteMeta[] = [
     h1: "Pojďme spolu něco postavit",
     title: "Kontakt | Lowkey Studio",
     description: "Napište nebo zavolejte. Do 24 hodin se vám ozveme s orientační cenou.",
-    ogImage: "/og/home.png",
+    ogImage: "/og/contact.jpg",
     changefreq: "monthly",
     priority: 0.7,
   },
@@ -597,7 +592,7 @@ export const routeMeta: RouteMeta[] = [
     h1: "Audit webu zdarma",
     title: "Audit webu zdarma: rychlost, mobil a SEO | Lowkey Studio",
     description: "Zadejte adresu webu a za půl minuty uvidíte, jak rychlý je na mobilu, jak se zobrazí na telefonu a co mu chybí pro Google. Zdarma, bez registrace.",
-    ogImage: "/og/audit-webu.png",
+    ogImage: "/og/audit-webu.jpg",
     changefreq: "monthly",
     priority: 0.8,
     jsonLd: [
@@ -617,7 +612,7 @@ export const routeMeta: RouteMeta[] = [
     h1: "Kolik vás stojí starý web?",
     title: "Kolik vás stojí starý web? Kalkulačka ušlých poptávek | Lowkey Studio",
     description: "Zadejte návštěvnost a počet poptávek a spočítejte si, kolik poptávek a tržeb vám zastaralý web odhadem bere. Zdarma, bez registrace.",
-    ogImage: "/og/kalkulacka.png",
+    ogImage: "/og/kalkulacka.jpg",
     changefreq: "monthly",
     priority: 0.7,
   },
@@ -626,7 +621,7 @@ export const routeMeta: RouteMeta[] = [
     h1: s.h1,
     title: `${s.metaTitle} | ${SITE_NAME}`,
     description: s.description,
-    ogImage: `/og/sluzby-${s.slug}.png`,
+    ogImage: `/og/sluzby-${s.slug}.jpg`,
     changefreq: "monthly",
     priority: 0.9,
     jsonLd: [
@@ -651,7 +646,7 @@ export const routeMeta: RouteMeta[] = [
     h1: careMeta.h1,
     title: `${careMeta.metaTitle} | ${SITE_NAME}`,
     description: careMeta.description,
-    ogImage: "/og/sluzby-pece-o-web.png",
+    ogImage: "/og/sluzby-pece-o-web.jpg",
     changefreq: "monthly",
     priority: 0.8,
     jsonLd: [
@@ -679,7 +674,7 @@ export const routeMeta: RouteMeta[] = [
     h1: i.h1,
     title: `${i.metaTitle} | ${SITE_NAME}`,
     description: i.description,
-    ogImage: i.ogImage ?? `/og/obory-${i.slug}.png`,
+    ogImage: `/og/obory-${i.slug}.jpg`,
     changefreq: "monthly",
     priority: 0.8,
     jsonLd: [

@@ -79,10 +79,10 @@ export function syncAnalytics(path: string) {
   started = true;
   gtag("consent", "default", signals(consent));
   gtag("js", new Date());
-  gtag("config", GA_ID, { send_page_view: false });
-  // The first page by hand; the next ones Google counts itself from the browser history.
-  if (landing) gtag("event", "page_view", { page_location: landing });
-  if (landing !== window.location.href) gtag("event", "page_view");
+  // Google counts this page and the next ones itself. Only the landing page is added by hand,
+  // when the visitor agreed later, on another page.
+  gtag("config", GA_ID);
+  if (landing && landing !== window.location.href) gtag("event", "page_view", { page_location: landing });
   const script = document.createElement("script");
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;

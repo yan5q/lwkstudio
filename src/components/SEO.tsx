@@ -32,7 +32,7 @@ const DEFAULTS = {
   },
 };
 const DEFAULT_TITLE = DEFAULTS.cs.title;
-const DEFAULT_OG_IMAGE = '/og/home.png';
+const DEFAULT_OG_IMAGE = '/og/home.jpg';
 const SITE_URL = 'https://lwkstudio.com';
 
 export function SEO({

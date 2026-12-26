@@ -47,7 +47,7 @@ const dynamicMeta = async (pathname: string): Promise<PageMeta | null> => {
       path: clean,
       title: `${post.title} | Lowkey Studio`,
       description: clip(post.excerpt || post.body.replace(/[#>*_`[\]()!-]/g, ' ').replace(/\s+/g, ' ').trim()),
-      ogImage: post.coverImageUrl || '/og/home.png',
+      ogImage: post.coverImageUrl || '/og/home.jpg',
       h1: post.title,
       type: 'article',
       jsonLd: [{
@@ -76,7 +76,7 @@ const dynamicMeta = async (pathname: string): Promise<PageMeta | null> => {
       path: clean,
       title: `${title} | Lowkey Studio`,
       description: clip(en.summary || p.summary || en.description || p.description),
-      ogImage: p.imageUrl || '/og/home.png',
+      ogImage: p.imageUrl || '/og/home.jpg',
       h1: title,
     }
   }

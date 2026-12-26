@@ -30,7 +30,7 @@ export function DemoPage() {
         rawTitle
         title={`Ukázka: ${demo.kind} | Lowkey Studio`}
         description={`Klikací ukázka webu pro obor ${ind.name}. ${demo.business} je smyšlená firma, ukázka slouží jen jako představa výsledku.`}
-        ogImage={`/og/obory-${ind.slug}.png`}
+        ogImage={`/og/obory-${ind.slug}.jpg`}
         noindex
       />
       <DemoShell industry={ind.name.toLowerCase()} business={demo.business} backTo={`/obory/${ind.slug}`} inquiry={inquiryForIndustry(ind.slug)}>
