@@ -38,6 +38,10 @@ password and signs that person out everywhere. `--print` only prints the SQL.
   (situation, what was built, how it works, results, note, quote) and English overrides
   (empty fields fall back to Czech). The public site shows projects that are *Hotovo* and *Na webu*.
   With an empty database the tab offers to insert the initial portfolio.
+- **Rozesílání**: read-only outreach dashboard: firms, stage, sent e-mails, replies and hourly runs.
+  The outreach engine (separate private repository) sends the data to `POST /api/outreach/sync`
+  with the key made at the bottom of the tab. The key is shown once, stored hashed, and can only
+  write this data. The Worker creates the `outreach_*` tables itself if they are missing.
 - **Blog**: title, slug (made from the title, Czech diacritics stripped), language, author
   (defaults to whoever is logged in), excerpt, tags, cover image, Markdown body with a live
   preview, draft / publish / unpublish, delete. Reading time is computed at ~200 words a minute.
@@ -76,4 +80,5 @@ All need `Authorization: Bearer <token>` except login.
 | POST | `/api/admin/blog/:id/publish`, `/unpublish` | |
 | GET/DELETE | `/api/admin/bookings`, `/api/admin/bookings/:id` | |
 | GET | `/api/admin/outbox`, `/api/admin/outbox/:id` | DELETE `/api/admin/outbox/:id` |
+| GET | `/api/admin/outreach`, `/api/admin/outreach/:slug` | POST `/api/admin/outreach/token` makes a new key |
 | … | `/api/admin/clients…`, `/api/admin/client-…` | client zone |

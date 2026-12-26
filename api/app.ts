@@ -14,6 +14,7 @@ import { MailError } from './lib/mail'
 import { parseLang, postInput, projectInput, toAdminProject, toApiPost, toApiProject, type ProjectRow } from './lib/content'
 import { seedIfEmpty } from './lib/seedData'
 import clientZone from './lib/clientZone'
+import outreach from './lib/outreach'
 
 // All /api routes. Every answer is { success: true, data } or { success: false, error }
 // (see src/lib/contract.ts).
@@ -73,6 +74,8 @@ app.use('/admin/*', async (c, next) => {
 
 // Client zone: /api/klient/* for clients, /api/admin/clients… behind the admin check above
 app.route('/', clientZone)
+// Outreach dashboard: /api/admin/outreach… behind the admin check, /api/outreach/sync with its own key
+app.route('/', outreach)
 
 app.get('/', (c) => c.json({ success: true, data: { name: 'Lowkey Studio API', endpoints: ['/api/projects', '/api/blog'] } }))
 

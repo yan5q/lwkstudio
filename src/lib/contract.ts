@@ -114,3 +114,47 @@ export interface AdminUser {
   name: string;
   person: PersonId;
 }
+
+/* ---------- outreach dashboard (admin) ---------- */
+
+export const OUTREACH_STAGES = ["found", "contacted", "replied", "requested", "built", "call", "offer", "won", "live", "lost", "optout"] as const;
+export type OutreachStage = (typeof OUTREACH_STAGES)[number];
+
+export interface OutreachLead {
+  slug: string;
+  name: string;
+  trade: string;
+  town: string;
+  email: string;
+  phone: string;
+  website: string;
+  stage: OutreachStage;
+  /** how many times the firm was contacted */
+  touches: number;
+  /** ISO date or date-time of each contact, oldest first */
+  sentAt: string[];
+  /** when the firm first answered, in any way */
+  repliedAt: string | null;
+  /** date of the next follow-up */
+  next: string | null;
+  score: number;
+}
+
+export interface OutreachDetail {
+  problems: string[];
+  /** the last e-mail sent or prepared */
+  lastEmail: string;
+  replies: { at: string; text: string }[];
+  history: { at: string; text: string }[];
+}
+
+/** GET /api/admin/outreach */
+export interface OutreachBoard {
+  leads: OutreachLead[];
+  runs: { id: string; note: string; createdAt: string }[];
+  lastSync: string | null;
+  /** when the access key was made; null when there is none */
+  tokenCreated: string | null;
+  /** Gmail address the outreach is sent from */
+  mailbox: string;
+}

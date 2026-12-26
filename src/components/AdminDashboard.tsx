@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { AdminBookings } from "./AdminBookings";
 import { AdminClients } from "./AdminClients";
+import { AdminOutreach } from "./AdminOutreach";
 import { Markdown } from "@/components/blog/Markdown";
 import { SplitButton } from "@/components/brand";
 import { adminApi, adminUser, clearAdminSession, setAdminSession, adminToken, uploadAdminImages } from "@/lib/api";
@@ -56,9 +57,10 @@ const stamp = (iso: string | null) =>
 
 /* ------------------------------------------------------------------ shell */
 
-type Tab = "projects" | "blog" | "bookings" | "clients" | "outbox" | "account";
+type Tab = "projects" | "outreach" | "blog" | "bookings" | "clients" | "outbox" | "account";
 const TABS: { key: Tab; label: string }[] = [
   { key: "projects", label: "Projekty" },
+  { key: "outreach", label: "Rozesílání" },
   { key: "blog", label: "Blog" },
   { key: "bookings", label: "Hovory" },
   { key: "clients", label: "Klienti" },
@@ -122,6 +124,7 @@ function AdminDashboard() {
       </header>
       <main className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6">
         {tab === "projects" && <ProjectsTab />}
+        {tab === "outreach" && <AdminOutreach />}
         {tab === "blog" && <BlogTab me={me} />}
         {tab === "bookings" && <AdminBookings />}
         {tab === "clients" && <AdminClients />}

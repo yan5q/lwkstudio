@@ -8,7 +8,7 @@
  */
 import { relations, sql } from 'drizzle-orm'
 import { index, integer, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core'
-import type { CaseStudyContent, Owner, PersonId, ProjectEn } from '../src/lib/contract'
+import type { CaseStudyContent, OutreachDetail, OutreachLead, Owner, PersonId, ProjectEn } from '../src/lib/contract'
 
 const id = () => text('id').primaryKey().$defaultFn(() => crypto.randomUUID())
 const createdAt = () =>
@@ -238,6 +238,32 @@ export const mailOutbox = sqliteTable('mail_outbox', {
   error: text('error'),
   createdAt: createdAt(),
 }, (t) => [index('mail_outbox_created_idx').on(t.createdAt)])
+
+/* ---------- outreach dashboard ---------- */
+
+// A read-only copy of the outreach engine's leads, pushed by its hourly run to
+// POST /api/outreach/sync. api/lib/outreach.ts also creates these tables when they are missing.
+export const outreachLeads = sqliteTable('outreach_leads', {
+  slug: text('slug').primaryKey(),
+  /** what the list shows (OutreachLead) */
+  summary: text('summary', { mode: 'json' }).$type<OutreachLead>().notNull(),
+  /** the last e-mail, replies and history (OutreachDetail) */
+  detail: text('detail', { mode: 'json' }).$type<OutreachDetail>().notNull(),
+  /** the sync that last contained this lead; older ones are deleted */
+  syncId: text('sync_id').notNull(),
+})
+
+export const outreachRuns = sqliteTable('outreach_runs', {
+  id: id(),
+  note: text('note').notNull(),
+  createdAt: createdAt(),
+}, (t) => [index('outreach_runs_created_idx').on(t.createdAt)])
+
+/** token_hash, token_created, last_sync, mailbox */
+export const outreachMeta = sqliteTable('outreach_meta', {
+  key: text('key').primaryKey(),
+  value: text('value').notNull(),
+})
 
 /* ---------- relations ---------- */
 
