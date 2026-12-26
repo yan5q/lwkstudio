@@ -20,7 +20,7 @@ const TABLES = [
 ]
 let ready = false
 /** Same statements as the migration: deploys from Git do not run migrations by themselves. */
-export const ensureTables = async () => {
+const ensureTables = async () => {
   if (ready) return
   await env.DB.batch(TABLES.map((t) => env.DB.prepare(t)))
   ready = true

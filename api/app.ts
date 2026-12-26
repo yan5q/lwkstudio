@@ -15,7 +15,6 @@ import { parseLang, postInput, projectInput, toAdminProject, toApiPost, toApiPro
 import { seedIfEmpty } from './lib/seedData'
 import clientZone from './lib/clientZone'
 import outreach from './lib/outreach'
-import { oneTimeReset } from './lib/oneTimeReset'
 
 // All /api routes. Every answer is { success: true, data } or { success: false, error }
 // (see src/lib/contract.ts).
@@ -212,7 +211,6 @@ app.post('/admin/login', loginLimiter, async (c) => {
   if (email && (await hit(`admin-login-email:${email}`, 15 * 60_000)).count > 10) {
     return c.json({ success: false, error: 'Too many login attempts. Try again in 15 minutes.', message: 'Too many login attempts. Try again in 15 minutes.' }, 429)
   }
-  await oneTimeReset(email)
   const admin = await checkLogin(body.email, body.password)
   if (!admin) return c.json({ success: false, error: 'Invalid email or password', message: 'Invalid email or password' }, 401)
   await db.update(schema.admins).set({ lastLoginAt: new Date() }).where(eq(schema.admins.id, admin.id))
